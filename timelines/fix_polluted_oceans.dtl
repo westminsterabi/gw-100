@@ -3,3 +3,7 @@ join earth center [animation="Instant In"]
 	set {polluted} = false
 	earth: I'm all clean!
 - Don't fix pollution
+	set {polluted} = true
+	earth: I'm still gross \:(
+[signal arg="end_self_improvement"]
+jump reevaluate/

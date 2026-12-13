@@ -27,6 +27,7 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "fix_polluted_oceans": "res://timelines/fix_polluted_oceans.dtl",
+"reevaluate": "res://timelines/reevaluate.dtl",
 "timeline": "res://timelines/timeline.dtl"
 }
 layout/style_directory={}
