@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bm27yb8vswc1t"]
+
+[ext_resource type="Script" uid="uid://dk2t8s1jiq0hl" path="res://self_improvement.gd" id="1_gjhx4"]
+[ext_resource type="Texture2D" uid="uid://cvmmxpa131ene" path="res://assets/modis_wonderglobe_lrg.jpg" id="1_xhwxb"]
+
+[node name="Self Improvement" type="Node2D" unique_id=1597845604]
+script = ExtResource("1_gjhx4")
+
+[node name="SelfImprovementSprite" type="Sprite2D" parent="." unique_id=637597729]
+position = Vector2(579, 296.60004)
+scale = Vector2(0.08007812, 0.08007812)
+texture = ExtResource("1_xhwxb")

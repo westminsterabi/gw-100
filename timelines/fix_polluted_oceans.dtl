@@ -1,0 +1,5 @@
+join earth center [animation="Instant In"]
+- Fix pollution
+	set {polluted} = false
+	earth: I'm all clean!
+- Don't fix pollution

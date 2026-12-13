@@ -1,0 +1,16 @@
+extends RichTextLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	connect("meta_clicked", _on_meta_clicked)
+	pass # Replace with function body.
+
+func _on_meta_clicked(meta):
+	if meta == "address_event":
+		Dialogic.start("fix_polluted_oceans")
+		print("addressing_event")
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass

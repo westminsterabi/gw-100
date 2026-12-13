@@ -1,16 +1,26 @@
 extends Node2D
 
+var self_improvement = preload("res://self_improvement.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-
 func _on_button_start_game() -> void:
 	print("start game")
-	Dialogic.start('timeline')
+	Dialogic.signal_event.connect(_on_dialogic_signal)
+	Dialogic.start("timeline")
+	Dialogic.timeline_ended.connect(_timeline_ended)
+
+func _on_dialogic_signal(signal_name: String):
+	if signal_name == "enter_self_improvement":
+		var self_improvement_node = self_improvement.instantiate()
+		add_child(self_improvement_node)
+
+func _timeline_ended():
+	print("timeline ended")
+	
