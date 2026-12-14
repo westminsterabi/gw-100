@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvlnb1sj3luo7"]
 
-[ext_resource type="Script" uid="uid://kqt1r0wkqg0l" path="res://crisis.gd" id="1_3db4f"]
+[ext_resource type="Script" uid="uid://kqt1r0wkqg0l" path="res://scripts/crisis.gd" id="1_5vytp"]
 
 [node name="RichTextLabel" type="RichTextLabel" unique_id=1175533294]
 offset_left = 5.0
@@ -8,4 +8,4 @@ offset_right = 134.0
 offset_bottom = 87.0
 bbcode_enabled = true
 text = "[font_size=60][center][outline_size=20][outline_color=black][b][url=address_event]![/url][/b][/outline_color][/outline_size]"
-script = ExtResource("1_3db4f")
+script = ExtResource("1_5vytp")

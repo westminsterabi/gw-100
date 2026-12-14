@@ -1,10 +1,10 @@
 extends Node2D
 
-var alert_scene = preload("res://crisis.tscn")
+var alert_scene = preload("res://scenes/crisis.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_spawn_crisis()
+	_spawn_crisis()	
 	pass # Replace with function body.
 
 
