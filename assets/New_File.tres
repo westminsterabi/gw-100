@@ -34,14 +34,27 @@ scene = ExtResource("5_5pkuy")
 [sub_resource type="Resource" id="Resource_a3v16"]
 script = ExtResource("2_h2g4o")
 scene = ExtResource("6_7oqoc")
+overrides = {
+"bold_font": "\"res://assets/FlatUI4/kenvector_future.ttf\"",
+"bold_italics_font": "\"res://assets/FlatUI4/kenvector_future.ttf\"",
+"italics_font": "\"res://assets/FlatUI4/kenvector_future.ttf\"",
+"name_label_font": "\"res://assets/FlatUI4/kenvector_future.ttf\"",
+"normal_font": "\"res://assets/FlatUI4/kenvector_future.ttf\""
+}
 
 [sub_resource type="Resource" id="Resource_oolsd"]
 script = ExtResource("2_h2g4o")
 scene = ExtResource("7_gea8p")
+overrides = {
+"font_custom": "\"res://assets/FlatUI4/kenvector_future.ttf\""
+}
 
 [sub_resource type="Resource" id="Resource_r1nqx"]
 script = ExtResource("2_h2g4o")
 scene = ExtResource("8_kcsni")
+overrides = {
+"font_custom": "\"res://assets/FlatUI4/kenvector_future.ttf\""
+}
 
 [sub_resource type="Resource" id="Resource_javea"]
 script = ExtResource("2_h2g4o")
@@ -69,4 +82,4 @@ layer_info = {
 "16": SubResource("Resource_javea"),
 "17": SubResource("Resource_uy4vq")
 }
-metadata/_latest_layer = "17"
+metadata/_latest_layer = "13"
