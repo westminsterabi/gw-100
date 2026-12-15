@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://cvlnb1sj3luo7"]
 
 [ext_resource type="Script" uid="uid://kqt1r0wkqg0l" path="res://scripts/crisis.gd" id="1_5vytp"]
+[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="1_mu8xs"]
 
-[node name="RichTextLabel" type="RichTextLabel" unique_id=1175533294]
-offset_left = 5.0
-offset_right = 134.0
-offset_bottom = 87.0
-bbcode_enabled = true
-text = "[font_size=60][center][outline_size=20][outline_color=black][b][url=address_event]![/url][/b][/outline_color][/outline_size]"
+[node name="UI" type="Control" unique_id=288434030]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_mu8xs")
 script = ExtResource("1_5vytp")
+
+[node name="CrisisButton" type="Button" parent="." unique_id=357884886]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 79.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 49
+text = "!"
+
+[connection signal="button_down" from="CrisisButton" to="." method="_on_crisis_button_button_down"]

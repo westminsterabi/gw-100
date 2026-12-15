@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 var TITLE_KEY: String = "title"
 var BODY_KEY: String = "body"
@@ -12,15 +12,17 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	pass
+	
+func _resolve(fixed: bool):
+	hide()
+	fixed_crisis.emit(fixed)
 
 func populate_from_dict(dict: Dictionary) -> void:
-	$CanvasLayer/Panel/Title.text = dict[TITLE_KEY]
-	$CanvasLayer/Panel/Body.text = dict[BODY_KEY]
+	$Panel/Title.text = dict[TITLE_KEY]
+	$Panel/Body.text = dict[BODY_KEY]
 
 func _on_fix_button_down() -> void:
-	$CanvasLayer/Panel.hide()
-	fixed_crisis.emit(true)
+	_resolve(true)
 
 func _on_leave_button_down() -> void:
-	$CanvasLayer/Panel.hide()
-	fixed_crisis.emit(false)
+	_resolve(false)

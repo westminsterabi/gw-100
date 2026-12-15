@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c5yumg0656mj6" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://em38ms4wv5h1" path="res://assets/Untitled_Artwork.jpg" id="2_sugp2"]
 [ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="3_jyhfs"]
-[ext_resource type="Script" uid="uid://75nrn5tq6uvv" path="res://scripts/button.gd" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://75nrn5tq6uvv" path="res://scripts/start_button.gd" id="3_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=495900924]
 script = ExtResource("1_sugp2")
@@ -13,7 +13,7 @@ position = Vector2(585, 394)
 scale = Vector2(0.43064302, 0.4153537)
 texture = ExtResource("2_sugp2")
 
-[node name="Button" type="Button" parent="." unique_id=1339736596]
+[node name="StartButton" type="Button" parent="." unique_id=1339736596]
 offset_left = 460.0
 offset_top = 426.0
 offset_right = 695.0
@@ -25,5 +25,5 @@ text = "Start game
 "
 script = ExtResource("3_tbgi4")
 
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
-[connection signal="start_game" from="Button" to="." method="_on_button_start_game"]
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
+[connection signal="start_game" from="StartButton" to="." method="_on_button_start_game"]

@@ -33,12 +33,6 @@ func _enter_self_improvement():
 		add_child(self_improvement_node)
 	SceneTransition.change_mode(self_improvement_node, conversation_node, 1.0)
 	
-func _exit_self_improvement():
-	if self_improvement_node == null: 
-		push_error("self improvement node not initialized")
-	self_improvement_node.visible = true
-	
-
 func _on_dialogic_signal(signal_name: String):
 	if signal_name == "enter_self_improvement":
 		_enter_self_improvement()

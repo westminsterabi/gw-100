@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2k3mebsashp3" path="res://scripts/resolution.gd" id="1_jbrs2"]
 [ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="2_65ib4"]
-[ext_resource type="Theme" uid="uid://bnhngmri4tfgr" path="res://assets/FlatUI4/kenneyUI-green.tres" id="2_o200b"]
+[ext_resource type="FontFile" uid="uid://db2srl1q1ioq" path="res://assets/oxanium/Oxanium-Bold.ttf" id="3_65ib4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_kyiq4"]
 font_size = 30
@@ -12,48 +12,50 @@ font_color = Color(0.31, 0.31, 0.31, 1)
 font_size = 20
 font_color = Color(0.30980393, 0.30980393, 0.30980393, 1)
 
-[node name="Resolution" type="Node2D" unique_id=631997472]
+[node name="Resolution" type="Control" unique_id=1227760638]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_jbrs2")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1973800884]
-
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=2028481918]
+[node name="Panel" type="Panel" parent="." unique_id=2028481918]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -384.0
-offset_top = -160.0
-offset_right = 384.0
-offset_bottom = 160.0
+offset_left = 192.0
+offset_top = 164.0
+offset_right = 960.0
+offset_bottom = 484.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("2_65ib4")
 
-[node name="Title" type="Label" parent="CanvasLayer/Panel" unique_id=26582138]
+[node name="Title" type="Label" parent="Panel" unique_id=26582138]
 layout_mode = 0
 offset_left = 44.0
 offset_top = 33.0
 offset_right = 281.0
 offset_bottom = 75.0
-theme = ExtResource("2_o200b")
+theme = ExtResource("2_65ib4")
+theme_override_fonts/font = ExtResource("3_65ib4")
 text = "Crisis title"
 label_settings = SubResource("LabelSettings_kyiq4")
 
-[node name="Body" type="Label" parent="CanvasLayer/Panel" unique_id=1083257746]
+[node name="Body" type="Label" parent="Panel" unique_id=1083257746]
 layout_mode = 0
 offset_left = 47.0
 offset_top = 94.0
 offset_right = 199.0
 offset_bottom = 142.0
-theme = ExtResource("2_o200b")
+theme = ExtResource("2_65ib4")
 text = "Crisis text"
 label_settings = SubResource("LabelSettings_jbrs2")
 
-[node name="Fix" type="Button" parent="CanvasLayer/Panel" unique_id=2065135051]
+[node name="Fix" type="Button" parent="Panel" unique_id=2065135051]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 224.0
@@ -61,7 +63,7 @@ offset_right = 191.32413
 offset_bottom = 280.0
 text = "Deal with it"
 
-[node name="Leave" type="Button" parent="CanvasLayer/Panel" unique_id=1604990410]
+[node name="Leave" type="Button" parent="Panel" unique_id=1604990410]
 layout_mode = 0
 offset_left = 216.0
 offset_top = 224.0
@@ -69,5 +71,5 @@ offset_right = 417.32413
 offset_bottom = 280.0
 text = "Leave it it's fine"
 
-[connection signal="button_down" from="CanvasLayer/Panel/Fix" to="." method="_on_fix_button_down"]
-[connection signal="button_down" from="CanvasLayer/Panel/Leave" to="." method="_on_leave_button_down"]
+[connection signal="button_down" from="Panel/Fix" to="." method="_on_fix_button_down"]
+[connection signal="button_down" from="Panel/Leave" to="." method="_on_leave_button_down"]
