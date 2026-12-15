@@ -131,8 +131,7 @@ func get_display_name_translated() -> String:
 ## Returns the best name for this character.
 func get_character_name() -> String:
 	var unique_identifier := get_identifier()
-	if not unique_identifier.is_empty():
-		return unique_identifier
+	if not unique_identifier.is_empty():		return unique_identifier
 	if not resource_path.is_empty():
 		return resource_path.get_file().trim_suffix('.dch')
 	elif not display_name.is_empty():

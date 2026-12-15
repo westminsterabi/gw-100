@@ -1,12 +1,57 @@
 [gd_scene format=3 uid="uid://bm27yb8vswc1t"]
 
 [ext_resource type="Script" uid="uid://dk2t8s1jiq0hl" path="res://scripts/self_improvement.gd" id="1_yueor"]
-[ext_resource type="Texture2D" uid="uid://cvmmxpa131ene" path="res://assets/modis_wonderglobe_lrg.jpg" id="2_c1jfe"]
+[ext_resource type="Texture2D" uid="uid://b7qh6a88avyc7" path="res://assets/Untitled_Artwork 3.png" id="2_yueor"]
+[ext_resource type="Theme" uid="uid://bnhngmri4tfgr" path="res://assets/FlatUI4/kenneyUI-green.tres" id="3_c1jfe"]
 
 [node name="Self Improvement" type="Node2D" unique_id=1597845604]
 script = ExtResource("1_yueor")
 
-[node name="SelfImprovementSprite" type="Sprite2D" parent="." unique_id=637597729]
-position = Vector2(579, 296.60004)
-scale = Vector2(0.08007812, 0.08007812)
-texture = ExtResource("2_c1jfe")
+[node name="Earth" type="Sprite2D" parent="." unique_id=1981807679]
+position = Vector2(608, 296)
+scale = Vector2(0.2783203, 0.2783203)
+texture = ExtResource("2_yueor")
+
+[node name="UI" type="Control" parent="." unique_id=1718791304]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Temp" type="ProgressBar" parent="UI" unique_id=1350904486]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 576.0
+offset_right = 736.0
+offset_bottom = 603.0
+theme = ExtResource("3_c1jfe")
+
+[node name="Pollution" type="ProgressBar" parent="UI" unique_id=1502252709]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 576.0
+offset_right = 384.0
+offset_bottom = 603.0
+theme = ExtResource("3_c1jfe")
+
+[node name="Capitalism" type="ProgressBar" parent="UI" unique_id=1955138479]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 576.0
+offset_right = 1088.0
+offset_bottom = 603.0
+theme = ExtResource("3_c1jfe")
+
+[node name="Date" type="RichTextLabel" parent="UI" unique_id=888920052]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 32.0
+offset_right = 416.0
+offset_bottom = 64.0
+theme = ExtResource("3_c1jfe")
+text = "Date: "
+
+[node name="Timer" type="Timer" parent="." unique_id=843432978]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

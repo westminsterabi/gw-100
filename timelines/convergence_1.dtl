@@ -1,4 +1,7 @@
 join earth right
+- Skip dialogue
+	jump skip
+- Continue
 earth: Oh, hey Mars. Fancy seeing you here. Come here often?
 join mars left
 mars: Ha, you know, every 780 you-days or so. How's everything over in your orbit?
@@ -38,5 +41,6 @@ mars: It’s explicitly not a date. Not that it’ll never be a date, but for no
 earth: It’s an event on the calendar!
 leave mars
 update earth center [move_time="1.0"]
+label skip
 [signal arg="enter_self_improvement"]
 leave earth [animation="Instant Out"]

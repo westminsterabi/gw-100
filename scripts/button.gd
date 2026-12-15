@@ -13,4 +13,3 @@ func _process(delta: float) -> void:
 func _on_pressed() -> void:
 	start_game.emit()
 	queue_free()
-	pass # Replace with function body.

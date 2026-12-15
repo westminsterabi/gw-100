@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://do6o6ivjh25yu"]
 
 [ext_resource type="Script" uid="uid://c5yumg0656mj6" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="Texture2D" uid="uid://bylwkv8qh38de" path="res://assets/shutterstock_264839402-scaled.jpg" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://em38ms4wv5h1" path="res://assets/Untitled_Artwork.jpg" id="2_sugp2"]
+[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://75nrn5tq6uvv" path="res://scripts/button.gd" id="3_tbgi4"]
 
-[node name="Node2D" type="Node2D" unique_id=495900924]
+[node name="Main" type="Node2D" unique_id=495900924]
 script = ExtResource("1_sugp2")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1648986115]
-position = Vector2(597, 346)
-scale = Vector2(0.47293815, 0.47293815)
-texture = ExtResource("2_jyhfs")
+position = Vector2(585, 394)
+scale = Vector2(0.43064302, 0.4153537)
+texture = ExtResource("2_sugp2")
 
 [node name="Button" type="Button" parent="." unique_id=1339736596]
 offset_left = 460.0
@@ -19,6 +20,7 @@ offset_right = 695.0
 offset_bottom = 492.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("3_jyhfs")
 text = "Start game
 "
 script = ExtResource("3_tbgi4")

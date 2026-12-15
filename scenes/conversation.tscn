@@ -3,4 +3,6 @@
 [ext_resource type="Script" uid="uid://omuksg567x8r" path="res://scripts/conversation.gd" id="1_t0f7h"]
 
 [node name="Conversation" type="Node2D" unique_id=274449040]
+z_index = 1
+z_as_relative = false
 script = ExtResource("1_t0f7h")

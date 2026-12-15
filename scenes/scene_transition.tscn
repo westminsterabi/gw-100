@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dd60fvfauksyq"]
+
+[ext_resource type="Script" uid="uid://d2mrivhduaxwq" path="res://scripts/scene_transition.gd" id="1_0wykx"]
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=669762950]
+layer = 128
+script = ExtResource("1_0wykx")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=2015869497]
+offset_right = 1153.0
+offset_bottom = 648.0
+color = Color(1.6845763e-07, 0.0046293843, 0.16085443, 1)

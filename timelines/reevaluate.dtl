@@ -1,4 +1,4 @@
-join earth center [animation="Bounce In"]
+join earth center
 earth: Hey Mars! Come back!
 update earth right [move_time="0.5"]
 join mars left
