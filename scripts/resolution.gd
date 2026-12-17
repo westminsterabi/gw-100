@@ -1,7 +1,8 @@
 extends Control
 
-var TITLE_KEY: String = "title"
-var BODY_KEY: String = "body"
+
+var TITLE_KEY: String = "event"
+var BODY_KEY: String = "Description"
 
 # make this an enum
 signal fixed_crisis(fixed: bool)
