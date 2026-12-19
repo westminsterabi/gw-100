@@ -10,7 +10,7 @@ var world_state: WorldState
 
 var DATE_TEMP: String = "Meetup with Mars in %s me-days!"
 var INCREMENT: int = 1
-var STARTING_DAYS: int = 780
+@export var STARTING_DAYS: int = 780
 
 var days_left: int
 
@@ -41,6 +41,8 @@ func gen_coords() -> Vector2:
 	return Vector2(x_coord, y_coord)
 	
 func _process(delta: float) -> void:
+	if next_event == {}:
+		return
 	var next_event_appear_date: int = int(next_event[APPEAR_DATE_KEY])
 	var next_event_disappear_date: int = int(next_event[DISAPPEAR_DATE_KEY])
 	if next_event_appear_date >= world_state.days_left:
@@ -66,6 +68,8 @@ func _stage_next_event():
 	events_idx += 1 
 	if events_idx < num_events: 
 		next_event = events[events_idx]
+	else: 
+		next_event = {}
 	events_mutex.unlock()
 
 func _spawn_crisis(event_dict: Dictionary, coords: Vector2):

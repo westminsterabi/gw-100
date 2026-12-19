@@ -23,12 +23,12 @@ func _resolve(fixed: bool):
 
 func populate_from_dict(dict: Dictionary) -> void:
 	print("populated from dict")
-	$Panel/Title.text = dict[TITLE_KEY]
-	$Panel/Body.text = dict[BODY_KEY]
+	$Panel/AlignContainer/Title.text = dict[TITLE_KEY]
+	$Panel/AlignContainer/Body.text = dict[BODY_KEY]
 	var countdown_adjustment: int = int(dict[COUNTDOWN_ADJUSTMENT_KEY])
 	var adjustment_notice: String = (DAYS_ADJUSTMENT_STR % countdown_adjustment)
 	print(adjustment_notice)
-	$Panel/DaysAdjustmentNotice.text = (DAYS_ADJUSTMENT_STR % countdown_adjustment)
+	$Panel/AlignContainer/DaysAdjustmentNotice.text = (DAYS_ADJUSTMENT_STR % countdown_adjustment)
 
 func _on_fix_button_down() -> void:
 	_resolve(true)

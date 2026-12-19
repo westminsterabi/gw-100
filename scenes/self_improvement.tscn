@@ -7,6 +7,7 @@
 
 [node name="Self Improvement" type="Node2D" unique_id=1597845604]
 script = ExtResource("1_yueor")
+STARTING_DAYS = 100
 
 [node name="Earth" type="Sprite2D" parent="." unique_id=1981807679]
 position = Vector2(608.00006, 296)
@@ -74,9 +75,11 @@ offset_left = 56.0
 offset_top = 32.0
 offset_right = 384.0
 offset_bottom = 128.0
-theme = ExtResource("3_c1jfe")
+theme = ExtResource("3_2yut2")
+theme_override_colors/default_color = Color(0.89, 0.89, 0.89, 1)
 theme_override_font_sizes/normal_font_size = 24
-text = "Date: "
+text = "Date: 
+"
 
 [node name="Timer" type="Timer" parent="." unique_id=843432978]
 wait_time = 0.1
