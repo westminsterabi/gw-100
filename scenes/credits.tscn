@@ -1,32 +1,24 @@
 [gd_scene format=3 uid="uid://cglakjk6yb0hw"]
 
-[ext_resource type="Script" uid="uid://b5oiahyxaafi" path="res://scripts/credits.gd" id="1_0bpdh"]
+[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="1_0bpdh"]
 
-[node name="Credits" type="Control" unique_id=1366947197]
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1094124079]
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1019172558]
+custom_minimum_size = Vector2(1152, 648)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_0bpdh")
+theme = ExtResource("1_0bpdh")
 
-[node name="Label" type="RichTextLabel" parent="." unique_id=1030892911]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -346.0
-offset_top = -243.0
-offset_right = 346.0
-offset_bottom = 243.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Label" type="RichTextLabel" parent="CenterContainer" unique_id=1030892911]
+custom_minimum_size = Vector2(500, 450)
+layout_mode = 2
 size_flags_horizontal = 0
+theme = ExtResource("1_0bpdh")
+theme_override_colors/default_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
 theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
 text = "[b]Writer & UI Design[/b]

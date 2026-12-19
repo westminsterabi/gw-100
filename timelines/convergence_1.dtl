@@ -1,44 +1,45 @@
 join earth right
-- Skip dialogue
-	jump skip
-- Continue
+if {debug} == true:
+	- Continue
+	- Skip dialogue
+		jump skip
 earth: Oh, hey Mars. Fancy seeing you here. Come here often?
 join mars left
 mars: Ha, you know, every 780 you-days or so. How's everything over in your orbit?
-earth: Oh, you know, my ice caps are melting, sea level is rising, storms everywhere. It's the new normal.
-mars: That's humans for you.
-earth: Totally. So, listen, I was thinking, in the spirit of this eight-day period-
-mars: Eight you-days.
+earth (Earth-sad): Oh, you know, my ice caps are melting, sea level is rising, storms everywhere. It's the new normal.
+mars (Mars-sad): That's humans for you.
+earth (Earth-content): Totally. So, listen, I was thinking, in the spirit of this eight-day period-
+mars (Mars-skeptical): Eight you-days.
 earth: Right, eight me-day period. Where we get to be close by each other. You know. The opposition. Where you, me, and Sol are all in a straight line.
-mars: Uh, are you okay?
-earth: Just fine. Uh, well, so in the spirit of closeness, I was wondering if, at some point during these eight me-days, you'd want to go out sometime?
-mars: Oh, gosh, the thing is-
+mars (Mars-u-ok): Uh, are you okay?
+earth (Earth-embarrassed): Just fine. Uh, well, so in the spirit of closeness, I was wondering if, at some point during these eight me-days, you'd want to go out sometime?
+mars (Mars-embarrassed): Oh, gosh, the thing is-
 earth: You're not seeing someone, are you? Is it Jupiter?
 mars: No way! It was one date, it was forever ago, and I would never get with someone with that many moons. No baggage for me, no thank you.
-earth: Oh! So, you're single? And looking for someone with just one moon?
+earth (Earth-content): Oh! So, you're single? And looking for someone with just one moon?
 mars: I am single, but...
-mars: Look, you're a really great planet. And maybe it's just the wrong time. There's just a couple of dealbreakers for now.
-earth: I don't understand! I have life! LIFE! Who could possibly beat that?
-mars: Well, that's kind of the thing, though. It's not about winning my heart over someone else. There is no one else. It's just...
+mars (Mars-embarrassed): Look, you're a really great planet. And maybe it's just the wrong time. There's just a couple of dealbreakers for now.
+earth (Earth-sad): I don't understand! I have life! LIFE! Who could possibly beat that?
+mars (Mars-skeptical): Well, that's kind of the thing, though. It's not about winning my heart over someone else. There is no one else. It's just...
 mars: For now, I really like being single. I like being unpolluted, I like that it's not too hot and stuffy, I like being free from capitalism.
 mars: And if having that peace means being alone, then, yeah, I'm gonna be alone.
 mars: It gets lonely, of course. I have my moons, and I have a couple rovers.
-mars: I just don't see how I fit into your life right now. I'm sorry, I wish it could be different.
-earth: Oh, I... I understand. Do you think that...
+mars (Mars-sad): I just don't see how I fit into your life right now. I'm sorry, I wish it could be different.
+earth (Earth-sad): Oh, I... I understand. Do you think that...
 earth: That you'd ever be with an inhabited planet? If things were different?
 mars: Different how?
 earth: If you could protect your peace, would you ever consider it?
 mars: I don't know, I mean, I can't say I've never thought about it. It would have to be for the right planet, though.
 mars: Someone who's really thoughtful and has worked on themself. Someone with firm boundaries on how people treat them. Someone who can show up for me.
-earth: Could there ever be a chance that... maybe I could be the right planet?
-mars: Oh, Earth... Listen, I won't lie. You've got a great heart, but you've got a lot to work on.
+earth (Earth-content): Could there ever be a chance that... maybe I could be the right planet?
+mars (Mars-embarrassed): Oh, Earth... Listen, I won't lie. You've got a great heart, but you've got a lot to work on.
 earth: But if I did? Work on it?
 mars: I won't make a promise I'm not sure I'll keep.
-mars: But I think you should work on yourself anyway! Just to see what might happen. You never know how good it might get until you start tackling your own problems.
+mars (Mars-content): But I think you should work on yourself anyway! Just to see what might happen. You never know how good it might get until you start tackling your own problems.
 mars: I'll make you a deal. You work on your pollution, and your climate, and your economic system. And I work on my fear of commitment, and avoidance of things that might be good for me, and phobia of being populated, and in 780 you-days, we'll see if the spark is there.
-earth: It's a date!
+earth (Earth-happy): It's a date!
 mars: It’s explicitly not a date. Not that it’ll never be a date, but for now, it's just… an event on the calendar.
-earth: It’s an event on the calendar!
+earth (Earth-content): It’s an event on the calendar!
 leave mars
 update earth center [move_time="1.0"]
 label skip

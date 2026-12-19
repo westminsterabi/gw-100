@@ -3,9 +3,12 @@ earth: Hey Mars! Come back!
 update earth right [move_time="0.5"]
 join mars left
 mars: Hi again! Did you fix your pollution problem?
-if {polluted} == true:
+if {improved_self} != true:
 	earth: No, I didn't. \:(
 	mars: Sorry, try again in 780 days.
 else:
 	earth: Yes!
 	mars: Well done!
+leave mars
+leave earth
+[signal arg="end_game"]

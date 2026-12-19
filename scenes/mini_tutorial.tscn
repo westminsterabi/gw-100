@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b8l07c8cwohrp"]
+
+[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="1_8qc54"]
+
+[node name="MiniTutorial" type="Node2D" unique_id=501247767]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1011712417]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1504297516]
+custom_minimum_size = Vector2(128, 0)
+offset_right = 152.0
+offset_bottom = 64.0
+theme = ExtResource("1_8qc54")
+theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+text = "Click on an event to resolve it!"
+autowrap_mode = 1

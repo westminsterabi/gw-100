@@ -10,21 +10,21 @@
 "style": "",
 "suffix": ""
 },
-&"default_portrait": "Earth-cont",
+&"default_portrait": "Earth-content",
 &"description": "",
 &"display_name": "Earth",
 &"mirror": false,
 &"nicknames": [""],
 &"offset": Vector2(0, -200),
 &"portraits": {
-"Earth-cont": {
+"Earth-content": {
 "export_overrides": {
 "image": "\"res://assets/earth/Earth_Sprite-content.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
 "scale": 0.5,
-"scene": ""
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
 },
 "Earth-embarrassed": {
 "export_overrides": {
@@ -32,8 +32,8 @@
 },
 "mirror": false,
 "offset": Vector2(0, 0),
-"scale": 1,
-"scene": ""
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
 },
 "Earth-happy": {
 "export_overrides": {
@@ -41,8 +41,8 @@
 },
 "mirror": false,
 "offset": Vector2(0, 0),
-"scale": 1,
-"scene": ""
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
 },
 "Earth-sad": {
 "export_overrides": {
@@ -50,8 +50,8 @@
 },
 "mirror": false,
 "offset": Vector2(0, 0),
-"scale": 1,
-"scene": ""
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
 }
 },
 &"scale": 1.0

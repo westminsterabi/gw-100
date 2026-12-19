@@ -7,6 +7,7 @@
 
 [node name="Main" type="Node2D" unique_id=495900924]
 script = ExtResource("1_sugp2")
+debug_mode = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1648986115]
 position = Vector2(585, 394)
@@ -38,8 +39,10 @@ offset_right = 239.0
 offset_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.82, 0.82, 0.82, 1)
 theme_override_font_sizes/font_size = 100
-text = "Game title"
+text = "Planetary Attraction
+"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]

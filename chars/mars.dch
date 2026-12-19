@@ -10,31 +10,76 @@
 "style": "",
 "suffix": ""
 },
-&"default_portrait": "Mars_happy",
+&"default_portrait": "Mars-content",
 &"description": "",
 &"display_name": "Mars",
 &"mirror": false,
 &"nicknames": [""],
 &"offset": Vector2(0, -200),
 &"portraits": {
-"Mars_happy": {
+"Mars-content": {
 "export_overrides": {
-"image": "\"res://assets/Untitled_Artwork 4.png\""
+"image": "\"res://assets/mars/Mars_Sprite-content.png\""
 },
 "ignore_char_scale": false,
 "mirror": false,
 "offset": Vector2(0, 0),
 "scale": 0.5,
-"scene": ""
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
 },
-"New portrait": {
+"Mars-embarrassed": {
 "export_overrides": {
-"image": ""
+"image": "\"res://assets/mars/Mars_Sprite-embarrassed.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
-"scale": 1,
-"scene": ""
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"Mars-happy": {
+"export_overrides": {
+"image": "\"res://assets/mars/Mars_Sprite-happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"Mars-sad": {
+"export_overrides": {
+"image": "\"res://assets/mars/Mars_Sprite-sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"Mars-skeptical": {
+"export_overrides": {
+"image": "\"res://assets/mars/Mars_Sprite-skeptical.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"Mars-surprised": {
+"export_overrides": {
+"image": "\"res://assets/mars/Mars_Sprite-surprised.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"Mars-u-ok": {
+"export_overrides": {
+"image": "\"res://assets/mars/Mars_Sprite-u-ok.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.5,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
 }
 },
 &"scale": 1.0

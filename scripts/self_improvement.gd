@@ -20,59 +20,89 @@ var events_mutex: Mutex
 var events_idx: int = 0
 var num_events: int
 var events: Array
-var next_event: Dictionary 
+var next_event: WorldEvent
+var tutorial_active: bool = true
 
-var APPEAR_DATE_KEY: String = "appear date"
-var DISAPPEAR_DATE_KEY: String = "disappear date"
+@export var pollution_threshold: int 
+@export var warming_threshold: int
+@export var capitalism_threshold: int
 
+signal end_self_improvement
 
 func _ready() -> void:
 	events = load_events()
 	num_events = len(events)
+	
 	mutex = Mutex.new()
 	events_mutex = Mutex.new()
 	world_state = WorldState.new()
+	
 	world_state.days_left = STARTING_DAYS
-	next_event = events[events_idx]
+	next_event = WorldEvent.new()
+	next_event.setup_from_dict(events[events_idx])
+	_start_mini_tutorial()
+	
+func _start_mini_tutorial():
+	tutorial_active = true
+	_init_resolution_panel()
+	resolution_scene.connect("fixed_crisis", _end_tutorial)
+	_maybe_advance_events()
+
+func _end_tutorial(_fixed_crisis: bool):
+	tutorial_active = false
+	$Timer.start()
 
 func gen_coords() -> Vector2: 
 	var x_coord = randi_range(448, 750)
 	var y_coord = randi_range(128, 400)
 	return Vector2(x_coord, y_coord)
-	
+
 func _process(delta: float) -> void:
-	if next_event == {}:
+	if world_state.days_left <= 0: 
+		_finish()
 		return
-	var next_event_appear_date: int = int(next_event[APPEAR_DATE_KEY])
-	var next_event_disappear_date: int = int(next_event[DISAPPEAR_DATE_KEY])
+	_update_ui()
+	if tutorial_active: 
+		return
+	_maybe_advance_events()
+	
+# Ending
+	
+func _evaluate_progress():
+	var met_pollution_thresh = world_state.get_pollution_level() < pollution_threshold
+	var met_capitalism_thresh = world_state.get_capitalism_level() < capitalism_threshold
+	var met_warming_thresh = world_state.get_warming_level() < warming_threshold
+	if met_capitalism_thresh and met_pollution_thresh and met_warming_thresh: 
+		Dialogic.VAR.improved_self = true
+	
+func _finish():
+	_evaluate_progress()
+	end_self_improvement.emit()
+	
+# Event State Management
+
+func _maybe_advance_events():
+	if next_event == null:
+		return
+	var next_event_appear_date: int = next_event.appear_date
+	var next_event_disappear_date: int = next_event.disappear_date
 	if next_event_appear_date >= world_state.days_left:
 		# if the event has passed, just skip it
 		if next_event_disappear_date <= world_state.days_left:
 			_spawn_crisis(next_event, gen_coords())
-		_stage_next_event()
-	
-func _init_resolution_panel():
-	resolution_scene = resolution_dialog.instantiate()
-	resolution_scene.hide()
-	add_child(resolution_scene)
-
-func _handle_resolution(fixed: bool, crisis: Control):
-	mutex.lock()
-	if fixed: 
-		crisis._handle_fixed_crisis(true)
-		crisis.queue_free()
-	mutex.unlock()
+		_stage_next_event()	
 
 func _stage_next_event():
 	events_mutex.lock()
 	events_idx += 1 
 	if events_idx < num_events: 
-		next_event = events[events_idx]
+		next_event = WorldEvent.new()
+		next_event.setup_from_dict(events[events_idx])
 	else: 
-		next_event = {}
+		next_event = null 
 	events_mutex.unlock()
 
-func _spawn_crisis(event_dict: Dictionary, coords: Vector2):
+func _spawn_crisis(event_dict: WorldEvent, coords: Vector2):
 	alert_node = alert_scene.instantiate()
 	alert_node.setup(event_dict, world_state, coords)
 	alert_node.connect("start_resolution", _open_resolution_dialogue.bind(event_dict, alert_node))
@@ -86,9 +116,13 @@ func _update_bars():
 func _update_ui_date():
 	$UI/Date.text = (DATE_TEMP % world_state.days_left)
 
-func advance_time():
-	_update_ui_date()
+func _update_ui():
 	_update_bars()
+	_update_ui_date()
+	
+# Time Management
+
+func advance_time():
 	_update_world_state()
 
 func _update_world_state(): 
@@ -96,16 +130,31 @@ func _update_world_state():
 	world_state.advance_levels_one_day(INCREMENT)
 
 func _on_timer_timeout() -> void:
-	if world_state.days_left > 0:
+	if world_state.days_left >= 0:
 		advance_time()
 		$Timer.start()
-	
-func _open_resolution_dialogue(event_details: Dictionary, crisis_node: Control):
+
+# Resolution Dialog Handlers
+
+func _open_resolution_dialogue(event_details: WorldEvent, crisis_node: Control):
 	if resolution_scene == null:
 		_init_resolution_panel()
 	resolution_scene.populate_from_dict(event_details)
 	resolution_scene.connect("fixed_crisis", _handle_resolution.bind(crisis_node), CONNECT_ONE_SHOT)
 	resolution_scene.show()
+
+func _init_resolution_panel():
+	resolution_scene = resolution_dialog.instantiate()
+	resolution_scene.hide()
+	add_child(resolution_scene)
+
+func _handle_resolution(fixed: bool, crisis: Control):
+	mutex.lock()
+	if fixed: 
+		crisis._handle_fixed_crisis(true)
+		crisis.queue_free()
+	mutex.unlock()
+	
 	
 # event loading code
 

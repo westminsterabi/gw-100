@@ -7,7 +7,9 @@
 
 [node name="Self Improvement" type="Node2D" unique_id=1597845604]
 script = ExtResource("1_yueor")
-STARTING_DAYS = 100
+pollution_threshold = 60
+warming_threshold = 60
+capitalism_threshold = 60
 
 [node name="Earth" type="Sprite2D" parent="." unique_id=1981807679]
 position = Vector2(608.00006, 296)
@@ -41,11 +43,13 @@ offset_top = -24.0
 offset_right = 184.0
 offset_bottom = -7.0
 rotation = 0.0014254958
+theme_override_colors/font_color = Color(0.76, 0.76, 0.76, 1)
 text = "Temperature"
 
 [node name="Pollution" type="ProgressBar" parent="UI/ProgressBars" unique_id=1502252709]
 custom_minimum_size = Vector2(250, 30)
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("3_c1jfe")
 
 [node name="Label" type="Label" parent="UI/ProgressBars/Pollution" unique_id=1255796088]
@@ -54,6 +58,7 @@ offset_left = 90.0
 offset_top = -24.0
 offset_right = 156.0
 offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
 text = "Pollution"
 
 [node name="Capitalism" type="ProgressBar" parent="UI/ProgressBars" unique_id=1955138479]
@@ -67,6 +72,7 @@ offset_left = 84.0
 offset_top = -24.0
 offset_right = 228.0
 offset_bottom = 9.0
+theme_override_colors/font_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
 text = "Capitalism"
 
 [node name="Date" type="RichTextLabel" parent="UI" unique_id=888920052]
@@ -82,7 +88,5 @@ text = "Date:
 "
 
 [node name="Timer" type="Timer" parent="." unique_id=843432978]
-wait_time = 0.1
-autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
