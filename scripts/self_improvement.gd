@@ -3,6 +3,9 @@ extends Node2D
 var alert_scene = preload("res://scenes/crisis.tscn")
 var alert_node: Control 
 
+var mini_tutorial = preload("res://scenes/mini_tutorial.tscn")
+var mini_tutorial_node: CanvasLayer
+
 var resolution_dialog: Resource = preload("res://scenes/resolution.tscn")
 var resolution_scene: Control
 
@@ -44,9 +47,17 @@ func _ready() -> void:
 	
 func _start_mini_tutorial():
 	tutorial_active = true
+	mini_tutorial_node = mini_tutorial.instantiate()
+	$UI.add_child(mini_tutorial_node)
 	_init_resolution_panel()
-	resolution_scene.connect("fixed_crisis", _end_tutorial)
+	resolution_scene.connect("fixed_crisis", _end_tutorial, CONNECT_ONE_SHOT)
 	_maybe_advance_events()
+	alert_node.connect("start_resolution", mini_tutorial_node.queue_free)
+	var alert_node_pos = alert_node.global_position
+	var tutorial_pos = alert_node_pos - Vector2(50, 75)
+	var panel = mini_tutorial_node.get_node("Panel")
+	panel.global_position = tutorial_pos
+	
 
 func _end_tutorial(_fixed_crisis: bool):
 	tutorial_active = false
@@ -142,11 +153,14 @@ func _open_resolution_dialogue(event_details: WorldEvent, crisis_node: Control):
 	resolution_scene.populate_from_dict(event_details)
 	resolution_scene.connect("fixed_crisis", _handle_resolution.bind(crisis_node), CONNECT_ONE_SHOT)
 	resolution_scene.show()
+	resolution_scene.move_to_front()
+
 
 func _init_resolution_panel():
 	resolution_scene = resolution_dialog.instantiate()
 	resolution_scene.hide()
-	add_child(resolution_scene)
+	$UI.add_child(resolution_scene)
+	resolution_scene.move_to_front()
 
 func _handle_resolution(fixed: bool, crisis: Control):
 	mutex.lock()

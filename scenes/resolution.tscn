@@ -18,7 +18,7 @@ anchors_preset = 0
 script = ExtResource("1_jbrs2")
 
 [node name="Panel" type="Panel" parent="." unique_id=2028481918]
-z_index = 2
+z_index = 100
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
