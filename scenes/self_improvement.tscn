@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bm27yb8vswc1t"]
 
 [ext_resource type="Script" uid="uid://dk2t8s1jiq0hl" path="res://scripts/self_improvement.gd" id="1_yueor"]
-[ext_resource type="Texture2D" uid="uid://b7qh6a88avyc7" path="res://assets/Untitled_Artwork 3.png" id="2_yueor"]
+[ext_resource type="Texture2D" uid="uid://cnpbu1imosrxe" path="res://assets/earth/Earth_Sprite-content.png" id="2_2yut2"]
 [ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="3_2yut2"]
 [ext_resource type="Theme" uid="uid://bnhngmri4tfgr" path="res://assets/FlatUI4/kenneyUI-green.tres" id="3_c1jfe"]
 
@@ -9,9 +9,9 @@
 script = ExtResource("1_yueor")
 
 [node name="Earth" type="Sprite2D" parent="." unique_id=1981807679]
-position = Vector2(608, 296)
+position = Vector2(608.00006, 296)
 scale = Vector2(0.2783203, 0.2783203)
-texture = ExtResource("2_yueor")
+texture = ExtResource("2_2yut2")
 
 [node name="UI" type="Control" parent="." unique_id=1718791304]
 layout_mode = 3
@@ -20,36 +20,60 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("3_2yut2")
 
-[node name="Temp" type="ProgressBar" parent="UI" unique_id=1350904486]
+[node name="ProgressBars" type="HBoxContainer" parent="UI" unique_id=48330313]
 layout_mode = 0
-offset_left = 480.0
-offset_top = 576.0
-offset_right = 736.0
-offset_bottom = 603.0
+offset_left = 168.0
+offset_top = 560.0
+offset_right = 1096.0
+offset_bottom = 720.0
+theme_override_constants/separation = 50
+
+[node name="Temp" type="ProgressBar" parent="UI/ProgressBars" unique_id=1350904486]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
 theme = ExtResource("3_c1jfe")
 
-[node name="Pollution" type="ProgressBar" parent="UI" unique_id=1502252709]
+[node name="Label" type="Label" parent="UI/ProgressBars/Temp" unique_id=459500869]
 layout_mode = 0
-offset_left = 128.0
-offset_top = 576.0
-offset_right = 384.0
-offset_bottom = 603.0
+offset_left = 79.99999
+offset_top = -24.0
+offset_right = 184.0
+offset_bottom = -7.0
+rotation = 0.0014254958
+text = "Temperature"
+
+[node name="Pollution" type="ProgressBar" parent="UI/ProgressBars" unique_id=1502252709]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
 theme = ExtResource("3_c1jfe")
 
-[node name="Capitalism" type="ProgressBar" parent="UI" unique_id=1955138479]
+[node name="Label" type="Label" parent="UI/ProgressBars/Pollution" unique_id=1255796088]
 layout_mode = 0
-offset_left = 832.0
-offset_top = 576.0
-offset_right = 1088.0
-offset_bottom = 603.0
+offset_left = 90.0
+offset_top = -24.0
+offset_right = 156.0
+offset_bottom = -7.0
+text = "Pollution"
+
+[node name="Capitalism" type="ProgressBar" parent="UI/ProgressBars" unique_id=1955138479]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
 theme = ExtResource("3_c1jfe")
+
+[node name="Label" type="Label" parent="UI/ProgressBars/Capitalism" unique_id=1682737623]
+layout_mode = 0
+offset_left = 84.0
+offset_top = -24.0
+offset_right = 228.0
+offset_bottom = 9.0
+text = "Capitalism"
 
 [node name="Date" type="RichTextLabel" parent="UI" unique_id=888920052]
 layout_mode = 0
 offset_left = 56.0
 offset_top = 32.0
-offset_right = 416.0
-offset_bottom = 64.0
+offset_right = 384.0
+offset_bottom = 128.0
 theme = ExtResource("3_c1jfe")
 theme_override_font_sizes/normal_font_size = 24
 text = "Date: "

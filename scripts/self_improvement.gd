@@ -8,10 +8,8 @@ var resolution_scene: Control
 
 var world_state: WorldState
 
-var pollution_resolved: bool 
-
-var DATE_TEMP: String = "Date with Mars in %s me-days!"
-var INCREMENT: int = 10
+var DATE_TEMP: String = "Meetup with Mars in %s me-days!"
+var INCREMENT: int = 1
 var STARTING_DAYS: int = 780
 
 var days_left: int
@@ -20,13 +18,17 @@ var mutex: Mutex
 var events_mutex: Mutex
 
 var events_idx: int = 0
+var num_events: int
 var events: Array
 var next_event: Dictionary 
 
 var APPEAR_DATE_KEY: String = "appear date"
+var DISAPPEAR_DATE_KEY: String = "disappear date"
+
 
 func _ready() -> void:
 	events = load_events()
+	num_events = len(events)
 	mutex = Mutex.new()
 	events_mutex = Mutex.new()
 	world_state = WorldState.new()
@@ -39,8 +41,13 @@ func gen_coords() -> Vector2:
 	return Vector2(x_coord, y_coord)
 	
 func _process(delta: float) -> void:
-	if int(next_event[APPEAR_DATE_KEY]) >= world_state.days_left:
-		_spawn_crisis(next_event, gen_coords())
+	var next_event_appear_date: int = int(next_event[APPEAR_DATE_KEY])
+	var next_event_disappear_date: int = int(next_event[DISAPPEAR_DATE_KEY])
+	if next_event_appear_date >= world_state.days_left:
+		# if the event has passed, just skip it
+		if next_event_disappear_date <= world_state.days_left:
+			_spawn_crisis(next_event, gen_coords())
+		_stage_next_event()
 	
 func _init_resolution_panel():
 	resolution_scene = resolution_dialog.instantiate()
@@ -50,55 +57,50 @@ func _init_resolution_panel():
 func _handle_resolution(fixed: bool, crisis: Control):
 	mutex.lock()
 	if fixed: 
-		print("fixed crisis")
+		crisis._handle_fixed_crisis(true)
 		crisis.queue_free()
-	pollution_resolved = fixed
 	mutex.unlock()
 
-func _spawn_crisis(event_dict: Dictionary, coords: Vector2):
+func _stage_next_event():
 	events_mutex.lock()
-	print("spawning_crisis")
+	events_idx += 1 
+	if events_idx < num_events: 
+		next_event = events[events_idx]
+	events_mutex.unlock()
+
+func _spawn_crisis(event_dict: Dictionary, coords: Vector2):
 	alert_node = alert_scene.instantiate()
 	alert_node.setup(event_dict, world_state, coords)
 	alert_node.connect("start_resolution", _open_resolution_dialogue.bind(event_dict, alert_node))
 	add_child(alert_node)
-	
-	events_idx += 1 
-	next_event = events[events_idx]
-	events_mutex.unlock()
 
 func _update_bars():
-	$UI/Temp.value += INCREMENT
-	$UI/Capitalism.value += INCREMENT
-	if pollution_resolved: 
-		$UI/Pollution.value -= INCREMENT
-		mutex.lock()
-		pollution_resolved = false
-		mutex.unlock()
-	else: 
-		$UI/Pollution.value += INCREMENT
+	$UI/ProgressBars/Temp.value = world_state.levels_map[world_state.qualities.WARMING]
+	$UI/ProgressBars/Capitalism.value = world_state.levels_map[world_state.qualities.CAPITALISM]
+	$UI/ProgressBars/Pollution.value = world_state.levels_map[world_state.qualities.POLLUTION]
 	
-
-func _update_date():
+func _update_ui_date():
 	$UI/Date.text = (DATE_TEMP % world_state.days_left)
-	world_state.days_left -= 1
 
 func advance_time():
-	_update_date()
+	_update_ui_date()
 	_update_bars()
+	_update_world_state()
+
+func _update_world_state(): 
+	world_state.decrement_days()
+	world_state.advance_levels_one_day(INCREMENT)
 
 func _on_timer_timeout() -> void:
-	if world_state.days_left <= 0:
-		pass
-	advance_time()
-	$Timer.start()
+	if world_state.days_left > 0:
+		advance_time()
+		$Timer.start()
 	
 func _open_resolution_dialogue(event_details: Dictionary, crisis_node: Control):
 	if resolution_scene == null:
 		_init_resolution_panel()
 	resolution_scene.populate_from_dict(event_details)
-	var err = resolution_scene.connect("fixed_crisis", _handle_resolution.bind(crisis_node), CONNECT_ONE_SHOT)
-	print(err)
+	resolution_scene.connect("fixed_crisis", _handle_resolution.bind(crisis_node), CONNECT_ONE_SHOT)
 	resolution_scene.show()
 	
 # event loading code

@@ -11,7 +11,7 @@ func _ready() -> void:
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	
-func change_mode(new_node: Node2D, old_node: Node2D, duration: float = 0.3) -> void:
+func change_node(new_node: Node2D, old_node: Node2D, duration: float = 0.3) -> void:
 	# Fade to black
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween := create_tween()

@@ -24,14 +24,14 @@ func _enter_conversation() -> void:
 		conversation_node = conversation.instantiate()
 		conversation_node.visible = false
 		add_child(conversation_node)
-	SceneTransition.change_mode(conversation_node, self_improvement_node, 1.0)
+	SceneTransition.change_node(conversation_node, self_improvement_node, 1.0)
 	
 func _enter_self_improvement():
 	if self_improvement_node == null:
 		self_improvement_node = self_improvement.instantiate()
 		self_improvement_node.visible = false
 		add_child(self_improvement_node)
-	SceneTransition.change_mode(self_improvement_node, conversation_node, 1.0)
+	SceneTransition.change_node(self_improvement_node, conversation_node, 1.0)
 	
 func _on_dialogic_signal(signal_name: String):
 	if signal_name == "enter_self_improvement":

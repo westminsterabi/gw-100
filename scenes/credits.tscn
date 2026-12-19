@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cglakjk6yb0hw"]
+
+[ext_resource type="Script" uid="uid://b5oiahyxaafi" path="res://scripts/credits.gd" id="1_0bpdh"]
+
+[node name="Credits" type="Control" unique_id=1366947197]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0bpdh")
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=1030892911]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -346.0
+offset_top = -243.0
+offset_right = 346.0
+offset_bottom = 243.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[b]Writer & UI Design[/b]
+thekatreturns
+
+[b]Programmer & Artist[/b]
+wesmin
+
+[b]UI Theme[/b]
+Kenney
+
+[b]Font[/b]
+Oxanium"
+horizontal_alignment = 1

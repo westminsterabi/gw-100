@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bmtai2hkgy2qr"]
+
+[ext_resource type="Script" uid="uid://ejqpptrebkhk" path="res://scripts/better_event_alert.gd" id="1_usn7n"]
+[ext_resource type="Texture2D" uid="uid://dr8toxsh0duy2" path="res://assets/alert_bottom_left.png" id="2_n8vnb"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jyhfs"]
+radius = 136.0
+height = 432.0
+
+[node name="BetterEventAlert" type="Node2D" unique_id=1134347404]
+script = ExtResource("1_usn7n")
+
+[node name="AlertClickable" type="StaticBody2D" parent="." unique_id=44434120]
+input_pickable = true
+
+[node name="Node2D" type="CollisionShape2D" parent="AlertClickable" unique_id=1054275032]
+position = Vector2(200.00002, 168.00002)
+rotation = 1.5707964
+scale = Vector2(0.73333395, 0.7989607)
+shape = SubResource("CapsuleShape2D_jyhfs")
+
+[node name="AlertBottomLeft" type="Sprite2D" parent="AlertClickable" unique_id=691669296]
+position = Vector2(192, 191)
+scale = Vector2(0.18359375, 0.18359375)
+texture = ExtResource("2_n8vnb")
+
+[connection signal="input_event" from="AlertClickable" to="." method="_on_alert_clickable_input_event"]

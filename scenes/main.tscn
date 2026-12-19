@@ -25,5 +25,22 @@ text = "Start game
 "
 script = ExtResource("3_tbgi4")
 
+[node name="Title" type="Label" parent="StartButton" unique_id=1471908557]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -239.0
+offset_top = -206.5
+offset_right = 239.0
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Game title"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
 [connection signal="start_game" from="StartButton" to="." method="_on_button_start_game"]
