@@ -7,6 +7,7 @@
 
 [node name="Main" type="Node2D" unique_id=495900924]
 script = ExtResource("1_sugp2")
+debug_mode = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1648986115]
 position = Vector2(585, 394)

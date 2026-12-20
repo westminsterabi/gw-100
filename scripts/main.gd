@@ -2,18 +2,18 @@ extends Node2D
 
 var self_improvement: PackedScene = preload("res://scenes/self_improvement.tscn")
 var self_improvement_node: Node 
+
 var conversation: PackedScene = preload("res://scenes/conversation.tscn")
 var conversation_node: Node
+
 var credits: PackedScene = preload("res://scenes/credits.tscn")
 var credits_node: Node 
 
 @export var debug_mode: bool 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
@@ -33,6 +33,7 @@ func _enter_self_improvement():
 	if self_improvement_node == null:
 		self_improvement_node = self_improvement.instantiate()
 		self_improvement_node.visible = false
+		self_improvement_node.debug = debug_mode
 		self_improvement_node.end_self_improvement.connect(
 			_on_end_self_improvement, CONNECT_ONE_SHOT
 			)
@@ -41,7 +42,12 @@ func _enter_self_improvement():
 
 func _on_end_self_improvement(): 
 	_enter_conversation()
-	conversation_node.start_conversation("reevaluate")
+	var convo_name: String
+	if Dialogic.VAR.improved_self: 
+		convo_name = "reevaluate"
+	else: 
+		convo_name = "bad_ending"
+	conversation_node.start_conversation(convo_name)
 
 func _init_credits_scene():
 	credits_node = credits.instantiate()

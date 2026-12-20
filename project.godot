@@ -27,6 +27,7 @@ directories/dch_directory={
 "mars": "res://chars/mars.dch"
 }
 directories/dtl_directory={
+"bad_ending": "res://timelines/bad_ending.dtl",
 "convergence_1": "res://timelines/convergence_1.dtl",
 "fix_polluted_oceans": "res://timelines/fix_polluted_oceans.dtl",
 "reevaluate": "res://timelines/convergence_2_good.dtl",
@@ -40,7 +41,10 @@ layout/style_list=["res://assets/New_File.tres"]
 layout/default_style="res://assets/New_File.tres"
 variables={
 "debug": true,
-"improved_self": true
+"failed_capitalism_highest": false,
+"failed_climate_highest": false,
+"failed_pollution_highest": false,
+"improved_self": false
 }
 glossary/default_case_sensitive=true
 text/letter_speed=0.01

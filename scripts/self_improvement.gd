@@ -15,8 +15,6 @@ var DATE_TEMP: String = "Meetup with Mars in %s me-days!"
 var INCREMENT: int = 1
 @export var STARTING_DAYS: int = 780
 
-@export var MARGIN: int
-
 var days_left: int
 
 var mutex: Mutex 
@@ -27,6 +25,8 @@ var num_events: int
 var events: Array
 var next_event: WorldEvent
 var tutorial_active: bool = true
+
+var debug: bool
 
 @export var pollution_threshold: int 
 @export var warming_threshold: int
@@ -45,6 +45,9 @@ func _ready() -> void:
 	world_state.days_left = STARTING_DAYS
 	next_event = WorldEvent.new()
 	next_event.setup_from_dict(events[events_idx])
+	if debug: 
+		$Timer.start()
+		return
 	SceneTransition.connect("blacked_out", _reveal_tutorial_node, CONNECT_ONE_SHOT)
 	_start_mini_tutorial()
 	
@@ -100,12 +103,27 @@ func _process(delta: float) -> void:
 # Ending
 	
 func _evaluate_progress():
-	var met_pollution_thresh = world_state.get_pollution_level() < pollution_threshold
-	var met_capitalism_thresh = world_state.get_capitalism_level() < capitalism_threshold
-	var met_warming_thresh = world_state.get_warming_level() < warming_threshold
+	var pollution_level = world_state.get_pollution_level()
+	var capitalism_level = world_state.get_capitalism_level()
+	var warming_level = world_state.get_warming_level()
+	
+	var met_pollution_thresh = pollution_level < pollution_threshold
+	var met_capitalism_thresh = capitalism_level < capitalism_threshold
+	var met_warming_thresh = warming_level < warming_threshold
 	if met_capitalism_thresh and met_pollution_thresh and met_warming_thresh: 
 		Dialogic.VAR.improved_self = true
-	
+		return
+	var max_level = max(pollution_level, capitalism_level, warming_level)
+	if max_level == pollution_level: 
+		Dialogic.VAR.failed_pollution_highest = true
+		return
+	if max_level == capitalism_level: 
+		Dialogic.VAR.failed_capitalism_highest = true
+		return
+	if max_level == warming_level: 
+		Dialogic.VAR.failed_climate_highest = true
+		return
+
 func _finish():
 	_evaluate_progress()
 	end_self_improvement.emit()

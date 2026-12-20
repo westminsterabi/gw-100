@@ -17,7 +17,10 @@ mars: You’re the one who did the work. And I wanted to tell you, I've done som
 earth: Yes?
 mars: I think I might be up for that date. I'm free any time in the next eight days.
 earth: Are you sure? I know I came on too strong last time we talked.
-mars: I’ve had a lot of time to think
+mars: I’ve had a lot of time to think.
+mars: And that whole time, all I was thinking of was how much I hoped we could make it work.
+mars: I'd really like to go stargazing with you, Earth.
+earth: I'd really like to go stargazing with you, Mars.
 leave mars
 leave earth
 [signal arg="end_game"]
