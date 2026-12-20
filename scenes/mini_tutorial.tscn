@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="1_8qc54"]
 
 [node name="MiniTutorial" type="CanvasLayer" unique_id=1011712417]
+visible = false
 
 [node name="Panel" type="Panel" parent="." unique_id=1990738972]
 z_index = -1

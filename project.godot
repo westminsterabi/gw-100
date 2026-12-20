@@ -29,7 +29,7 @@ directories/dch_directory={
 directories/dtl_directory={
 "convergence_1": "res://timelines/convergence_1.dtl",
 "fix_polluted_oceans": "res://timelines/fix_polluted_oceans.dtl",
-"reevaluate": "res://timelines/reevaluate.dtl",
+"reevaluate": "res://timelines/convergence_2_good.dtl",
 "timeline": "res://timelines/timeline.dtl"
 }
 layout/style_directory={
@@ -75,6 +75,11 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
+
+[display]
+
+window/size/resizable=false
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 

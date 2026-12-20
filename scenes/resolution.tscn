@@ -50,9 +50,10 @@ theme = ExtResource("2_65ib4")
 theme_override_fonts/font = ExtResource("3_65ib4")
 text = "Crisis title"
 label_settings = SubResource("LabelSettings_kyiq4")
+autowrap_mode = 2
 
 [node name="Body" type="Label" parent="Panel/AlignContainer" unique_id=1083257746]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 mouse_filter = 0
 theme = ExtResource("2_65ib4")
@@ -73,11 +74,11 @@ theme_override_constants/separation = 20
 
 [node name="Fix" type="Button" parent="Panel/AlignContainer/Buttons" unique_id=2065135051]
 layout_mode = 2
-text = "Deal with it"
+text = "Do it."
 
 [node name="Leave" type="Button" parent="Panel/AlignContainer/Buttons" unique_id=1604990410]
 layout_mode = 2
-text = "Leave it it's fine"
+text = "Back to Planet View"
 
 [connection signal="button_down" from="Panel/AlignContainer/Buttons/Fix" to="." method="_on_fix_button_down"]
 [connection signal="button_down" from="Panel/AlignContainer/Buttons/Leave" to="." method="_on_leave_button_down"]

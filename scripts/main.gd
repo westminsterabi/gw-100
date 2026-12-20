@@ -58,6 +58,6 @@ func _on_dialogic_signal(signal_name: String):
 		_enter_self_improvement()
 	if signal_name == "end_self_improvement":
 		_enter_conversation()
-		conversation_node.start_conversation("reevaluate")
+		conversation_node.start_conversation("convergence_2_good")
 	if signal_name == "end_game":
 		end_game()

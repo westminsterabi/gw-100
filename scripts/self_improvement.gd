@@ -1,7 +1,7 @@
 extends Node2D
 
 var alert_scene = preload("res://scenes/crisis.tscn")
-var alert_node: Control 
+var alert_node: Node2D 
 
 var mini_tutorial = preload("res://scenes/mini_tutorial.tscn")
 var mini_tutorial_node: CanvasLayer
@@ -14,6 +14,8 @@ var world_state: WorldState
 var DATE_TEMP: String = "Meetup with Mars in %s me-days!"
 var INCREMENT: int = 1
 @export var STARTING_DAYS: int = 780
+
+@export var MARGIN: int
 
 var days_left: int
 
@@ -43,6 +45,7 @@ func _ready() -> void:
 	world_state.days_left = STARTING_DAYS
 	next_event = WorldEvent.new()
 	next_event.setup_from_dict(events[events_idx])
+	SceneTransition.connect("blacked_out", _reveal_tutorial_node, CONNECT_ONE_SHOT)
 	_start_mini_tutorial()
 	
 func _start_mini_tutorial():
@@ -52,20 +55,37 @@ func _start_mini_tutorial():
 	_init_resolution_panel()
 	resolution_scene.connect("fixed_crisis", _end_tutorial, CONNECT_ONE_SHOT)
 	_maybe_advance_events()
-	alert_node.connect("start_resolution", mini_tutorial_node.queue_free)
+	alert_node.connect("start_resolution", mini_tutorial_node.queue_free, CONNECT_ONE_SHOT)
 	var alert_node_pos = alert_node.global_position
 	var tutorial_pos = alert_node_pos - Vector2(50, 75)
 	var panel = mini_tutorial_node.get_node("Panel")
 	panel.global_position = tutorial_pos
-	
+
+func _reveal_tutorial_node():
+	mini_tutorial_node.show()
 
 func _end_tutorial(_fixed_crisis: bool):
 	tutorial_active = false
 	$Timer.start()
+	
+func check_coords(generated_coords: Vector2) -> bool:
+	var active_alerts = $Alerts.get_children()
+	for child in active_alerts:
+		var x_in_margin: bool = false
+		var y_in_margin: bool = false
+		var global_pos: Vector2 = child.global_position
+		if generated_coords.x > global_pos.x -128 and generated_coords.x < global_pos.x + 128:
+			x_in_margin = true
+		if generated_coords.y > global_pos.y - 64 and generated_coords.y < global_pos.y + 64:
+			y_in_margin = true
+		if x_in_margin and y_in_margin:
+			return false
+		
+	return true
 
 func gen_coords() -> Vector2: 
-	var x_coord = randi_range(448, 750)
-	var y_coord = randi_range(128, 400)
+	var x_coord = randi_range(448, 725)
+	var y_coord = randi_range(128, 375)
 	return Vector2(x_coord, y_coord)
 
 func _process(delta: float) -> void:
@@ -100,7 +120,12 @@ func _maybe_advance_events():
 	if next_event_appear_date >= world_state.days_left:
 		# if the event has passed, just skip it
 		if next_event_disappear_date <= world_state.days_left:
-			_spawn_crisis(next_event, gen_coords())
+			var coords
+			var coords_are_good = false
+			while not coords_are_good:
+				coords = gen_coords()
+				coords_are_good = check_coords(coords)
+			_spawn_crisis(next_event, coords)
 		_stage_next_event()	
 
 func _stage_next_event():
@@ -117,7 +142,7 @@ func _spawn_crisis(event_dict: WorldEvent, coords: Vector2):
 	alert_node = alert_scene.instantiate()
 	alert_node.setup(event_dict, world_state, coords)
 	alert_node.connect("start_resolution", _open_resolution_dialogue.bind(event_dict, alert_node))
-	add_child(alert_node)
+	$Alerts.add_child(alert_node)
 
 func _update_bars():
 	$UI/ProgressBars/Temp.value = world_state.levels_map[world_state.qualities.WARMING]
@@ -147,7 +172,7 @@ func _on_timer_timeout() -> void:
 
 # Resolution Dialog Handlers
 
-func _open_resolution_dialogue(event_details: WorldEvent, crisis_node: Control):
+func _open_resolution_dialogue(event_details: WorldEvent, crisis_node: Node2D):
 	if resolution_scene == null:
 		_init_resolution_panel()
 	resolution_scene.populate_from_dict(event_details)
@@ -162,7 +187,7 @@ func _init_resolution_panel():
 	$UI.add_child(resolution_scene)
 	resolution_scene.move_to_front()
 
-func _handle_resolution(fixed: bool, crisis: Control):
+func _handle_resolution(fixed: bool, crisis: Node2D):
 	mutex.lock()
 	if fixed: 
 		crisis._handle_fixed_crisis(true)

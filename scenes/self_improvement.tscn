@@ -89,4 +89,6 @@ text = "Date:
 
 [node name="Timer" type="Timer" parent="." unique_id=843432978]
 
+[node name="Alerts" type="Node2D" parent="." unique_id=543736136]
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

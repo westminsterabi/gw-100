@@ -1,7 +1,7 @@
 [
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Strike Three",
+		"Description": "Lightning strikes the headquarters of an e-commerce megacorporation. While they scramble to get their consumption machine back online, people start buying local and it\u2019s not a huge deal. ",
 		"appear date": "780",
 		"disappear date": "720",
 		"countdown adjustment": "75",
@@ -12,8 +12,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "March of the Penguins",
+		"Description": "Penguins strategically position themselves to create a layer of insulation between sea ice and warm summer water, staving off the worst of the melting.",
 		"appear date": "740",
 		"disappear date": "690",
 		"countdown adjustment": "125",
@@ -36,8 +36,8 @@
 		"Note": "not sure whether we should show players the adjustments beforehand or let them infer from the descriptions?"
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Lock Down Drill",
+		"Description": "The electromagnetic field shifts slightly around oil drilling operations to keep all equipment from rotating in the correct direction. All drilling pauses to adjust for the lefty-loosey state of affairs.",
 		"appear date": "680",
 		"disappear date": "605",
 		"countdown adjustment": "40",
@@ -60,8 +60,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Bear With Me",
+		"Description": "Black bears mount a full attack on tourist towns, from ski resorts to theme parks. Travel goes way down for the season.",
 		"appear date": "600",
 		"disappear date": "505",
 		"countdown adjustment": "55",
@@ -81,7 +81,7 @@
 		"climate adjustment": "-10",
 		"capitalism adjustment": "-10",
 		"Romance pts": "",
-		"Note": "maybe there could be a separate romance tracking, that the player can\u2019t see, that assigns whether mars likes what it says about earth that they chose to do this action over others. To disincentivize eco fascism? or maybe i'm overthinking this and i can just not write any ecofascist prompts lol"
+		"Note": ""
 	},
 	{
 		"event": "What the Frack",
@@ -120,8 +120,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Reasonably Paced Fashion",
+		"Description": "Being an outfit repeater becomes cool, actually, as demand for shoddily made clothing grinds to a halt.",
 		"appear date": "495",
 		"disappear date": "425",
 		"countdown adjustment": "100",
@@ -132,8 +132,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "That Sinking Feeling",
+		"Description": "Someone forgets to check whether the ground they\u2019re building a semiconductor factory on is prone to sinkholes. Oops.",
 		"appear date": "485",
 		"disappear date": "440",
 		"countdown adjustment": "100",
@@ -144,8 +144,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "",
+		"Description": "Tech workers unionize en masse and the CEOS do NOT like that.",
 		"appear date": "445",
 		"disappear date": "350",
 		"countdown adjustment": "85",
@@ -156,8 +156,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Gender? I Hardly Know Her",
+		"Description": "Gender reveal parties fall out of fashion, thereby reducing the risk of wildfires.",
 		"appear date": "435",
 		"disappear date": "390",
 		"countdown adjustment": "120",
@@ -168,8 +168,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Prepper\u2019s Prenup",
+		"Description": "A billionaire\u2019s doomsday bunker is given to his ex in the divorce. She redistributes all the resources he had been hogging, from canned goods to geothermal energy.",
 		"appear date": "415",
 		"disappear date": "320",
 		"countdown adjustment": "45",
@@ -192,8 +192,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Om Nom Nom",
+		"Description": "A soil microbe evolves to withstand even the most aggressive desertification. It prevents soil degradation, but more importantly, develops a taste for invasive plants. ",
 		"appear date": "395",
 		"disappear date": "355",
 		"countdown adjustment": "140",
@@ -204,8 +204,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Volcano! At the Deep Sea Mine",
+		"Description": "Just like that, some of the world\u2019s most expensive equipment gets buried under layers of fresh lava. And they didn't even have a chance to use it for evil!",
 		"appear date": "370",
 		"disappear date": "270",
 		"countdown adjustment": "90",
@@ -216,8 +216,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "",
+		"Description": "",
 		"appear date": "360",
 		"disappear date": "285",
 		"countdown adjustment": "80",
@@ -228,8 +228,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Dangerous Crow Boy",
+		"Description": "New species dropped, and it\u2019s the dangerous crow boy whose job it is to destroy plastic. This creature\u2019s digestion is remarkably effective at filtering microplastics out of the water supply. ",
 		"appear date": "330",
 		"disappear date": "220",
 		"countdown adjustment": "55",
@@ -276,8 +276,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Tsunami! At the Undersea Pipeline Construction Site",
+		"Description": "Nothing was running through the pipes before the storm hit, but it sure can\u2019t run through them now.",
 		"appear date": "240",
 		"disappear date": "155",
 		"countdown adjustment": "150",
@@ -288,8 +288,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Animal Farm",
+		"Description": "Livestock animals rebel against unsustainable farming practices. The agricultural industry is forced to reduce deforestation and methane output in a treaty they sign with the animals.",
 		"appear date": "210",
 		"disappear date": "115",
 		"countdown adjustment": "115",
@@ -312,8 +312,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "Only We Can Prevent Forest Fires",
+		"Description": "Woodland creatures form a fire brigade, led by beavers who control the flow of rivers and thereby stop wildfires from spreading.",
 		"appear date": "175",
 		"disappear date": "85",
 		"countdown adjustment": "60",
@@ -324,8 +324,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "In My Public Transit Era",
+		"Description": "A pop star sells her private jet and invests in high-speed trains. Her rabid fanbase follows and drastically swings passenger numbers from air to rail.",
 		"appear date": "130",
 		"disappear date": "100",
 		"countdown adjustment": "45",
@@ -336,8 +336,8 @@
 		"Note": ""
 	},
 	{
-		"event": "placeholder",
-		"Description": "placeholder",
+		"event": "#NotAllBillionaires",
+		"Description": "A reasonable human being crosses the billion dollar net worth mark and decides \u201dnah, I\u2019m good.\" All of this person's future earnings, and the large majority of existing savings, are immediately funneled into social safety net programs.",
 		"appear date": "65",
 		"disappear date": "30",
 		"countdown adjustment": "30",

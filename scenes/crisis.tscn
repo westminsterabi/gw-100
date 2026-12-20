@@ -1,28 +1,11 @@
 [gd_scene format=3 uid="uid://cvlnb1sj3luo7"]
 
 [ext_resource type="Script" uid="uid://kqt1r0wkqg0l" path="res://scripts/crisis.gd" id="1_5vytp"]
-[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="1_mu8xs"]
 [ext_resource type="PackedScene" uid="uid://bmtai2hkgy2qr" path="res://scenes/better_event_alert.tscn" id="3_lxtss"]
 
-[node name="UI" type="Control" unique_id=288434030]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme = ExtResource("1_mu8xs")
+[node name="UI" type="Node2D" unique_id=1784379445]
 script = ExtResource("1_5vytp")
 
-[node name="CrisisButton" type="Button" parent="." unique_id=357884886]
-visible = false
-layout_mode = 0
-offset_left = 1.0
-offset_right = 79.0
-offset_bottom = 80.0
-theme_override_font_sizes/font_size = 49
-text = "!"
-
 [node name="BetterEventAlert" parent="." unique_id=1134347404 instance=ExtResource("3_lxtss")]
-position = Vector2(-4.7683716e-07, -16)
+position = Vector2(7.9999995, -16)
 scale = Vector2(0.29140565, 0.29140565)
-
-[connection signal="button_down" from="CrisisButton" to="." method="_on_crisis_button_button_down"]

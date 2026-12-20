@@ -1,4 +1,4 @@
-extends Control
+extends Node2D
 
 var resolution_dialog: Resource = preload("res://scenes/resolution.tscn")
 var resolution_scene: Node2D

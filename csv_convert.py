@@ -1,7 +1,9 @@
 import csv 
 import json
 
-with open("godot game - events.csv", mode='r', newline='') as csvfile: 
+events_file = "/Users/abihunter/Downloads/godot game - events.csv"
+
+with open(events_file, mode='r', newline='') as csvfile: 
     data = list(csv.DictReader(csvfile))
 
 with open("events.json", mode='w', encoding="utf-8") as jsonfile:

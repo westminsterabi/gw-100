@@ -14,7 +14,7 @@ grow_vertical = 2
 theme = ExtResource("1_0bpdh")
 
 [node name="Label" type="RichTextLabel" parent="CenterContainer" unique_id=1030892911]
-custom_minimum_size = Vector2(500, 450)
+custom_minimum_size = Vector2(500, 325)
 layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("1_0bpdh")
@@ -31,5 +31,7 @@ wesmin
 Kenney
 
 [b]Font[/b]
-Oxanium"
+Oxanium
+
+"
 horizontal_alignment = 1
