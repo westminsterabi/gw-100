@@ -1,12 +1,13 @@
-extends Node2D
+extends CanvasLayer
 
+signal reset_game 
 
-func _enter_tree() -> void:
-	hide()
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var debug: bool
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _ready() -> void: 
+	if debug: 
+		$CreditsTimer.wait_time = 5
+	$CreditsTimer.start()
+
+func _on_credits_timer_timeout() -> void:
+	reset_game.emit()

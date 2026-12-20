@@ -1,22 +1,22 @@
 join mars left
 join earth right
-earth: Hey Mars! I thought about what you said last opposition.
+earth (Earth-content): Hey Mars! I thought about what you said last opposition.
 mars: Oh, hey Earth. How did that go?
-earth: Well, you tell me! I think I'm new and improved.
+earth (Earth-happy): Well, you tell me! I think I'm new and improved.
 if {failed_pollution_highest} == true:
-	mars: Hmmm… the thing is, though, I can tell you're still pretty polluted.
-	earth: How polluted is "pretty" polluted?
-	mars: Anything above about 20% is a dealbreaker for me. It just makes me think of little square robots cleaning you up someday and I don't want that for you!
+	mars (Mars-skeptical): Hmmm… the thing is, though, I can tell you're still pretty polluted.
+	earth (Earth-embarrassed): How polluted is "pretty" polluted?
+	mars: Anything above about 40% is a dealbreaker for me. It just makes me think of little square robots cleaning you up someday and I don't want that for you!
 elif {failed_climate_highest} == true:
-	mars: Hmmm… the thing is, though, I can tell your climate still needs work.
+	mars (Mars-skeptical): Hmmm… the thing is, though, I can tell your climate still needs work.
 	earth: How much work?
-	mars: Anything above about 20% of the maximum is a dealbreaker for me.  I know nobody's perfect, but I have to look out for my own polar ice caps.
+	mars: Anything above about 40% of the maximum is a dealbreaker for me.  I know nobody's perfect, but I have to look out for my own polar ice caps.
 elif {failed_capitalism_highest} == true:
-	mars: Hmmm… the thing is, though, I can tell your economic system is still putting profits over people too often.
-	earth: How often is too often?
-	mars: Anything above about 20% of the maximum is a dealbreaker for me.  I know nobody's perfect, but any reform you make is just surface level if you can't keep corporations from bleeding you dry in the long term.
-mars: I still really want to make this work. How about you try managing your time differently next opposition?
-earth: I understand. I'll see you in 780 me-days.
+	mars (Mars-skeptical): Hmmm… the thing is, though, I can tell your economic system is still putting profits over people too often.
+	earth (Earth-embarrassed): How often is too often?
+	mars: Anything above about 40% of the maximum is a dealbreaker for me.  I know nobody's perfect, but any reform you make is just surface level if you can't keep corporations from bleeding you dry in the long term.
+mars (Mars-content): I still really want to make this work. How about you try managing your time differently next opposition?
+earth (Earth-content): I understand. I'll see you in 780 me-days.
 leave earth
 leave mars
 [signal arg="end_game"]

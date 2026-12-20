@@ -7,10 +7,9 @@
 
 [node name="Self Improvement" type="Node2D" unique_id=1597845604]
 script = ExtResource("1_yueor")
-STARTING_DAYS = 50
-pollution_threshold = 60
-warming_threshold = 60
-capitalism_threshold = 60
+pollution_threshold = 40
+warming_threshold = 40
+capitalism_threshold = 40
 
 [node name="Earth" type="Sprite2D" parent="." unique_id=1981807679]
 position = Vector2(608.00006, 296)
@@ -89,7 +88,6 @@ text = "Date:
 "
 
 [node name="Timer" type="Timer" parent="." unique_id=843432978]
-wait_time = 0.1
 
 [node name="Alerts" type="Node2D" parent="." unique_id=543736136]
 

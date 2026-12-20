@@ -1,5 +1,6 @@
 extends Node2D
 
+# scene imports 
 var alert_scene = preload("res://scenes/crisis.tscn")
 var alert_node: Node2D 
 
@@ -13,9 +14,6 @@ var world_state: WorldState
 
 var DATE_TEMP: String = "Meetup with Mars in %s me-days!"
 var INCREMENT: int = 1
-@export var STARTING_DAYS: int = 780
-
-var days_left: int
 
 var mutex: Mutex 
 var events_mutex: Mutex
@@ -28,6 +26,9 @@ var tutorial_active: bool = true
 
 var debug: bool
 
+# configurable settings
+
+@export var STARTING_DAYS: int = 780
 @export var pollution_threshold: int 
 @export var warming_threshold: int
 @export var capitalism_threshold: int
@@ -35,22 +36,44 @@ var debug: bool
 signal end_self_improvement
 
 func _ready() -> void:
+	if debug: 
+		STARTING_DAYS = 50
 	events = load_events()
 	num_events = len(events)
 	
 	mutex = Mutex.new()
 	events_mutex = Mutex.new()
-	world_state = WorldState.new()
-	
-	world_state.days_left = STARTING_DAYS
-	next_event = WorldEvent.new()
-	next_event.setup_from_dict(events[events_idx])
+	_set_up_world_state_and_events()
 	if debug: 
+		_configure_debug_timer()
 		$Timer.start()
 		return
 	SceneTransition.connect("blacked_out", _reveal_tutorial_node, CONNECT_ONE_SHOT)
 	_start_mini_tutorial()
+
+func _process(_delta: float) -> void:
+	if world_state.days_left <= 0: 
+		_finish()
+		return
+	_update_ui()
+	if tutorial_active: 
+		return
+	_maybe_advance_events()
+
+func _configure_debug_timer():
+	$Timer.wait_time = 0.1
+
+func _set_up_world_state_and_events():
+	world_state = WorldState.new()
+	world_state.days_left = STARTING_DAYS
+	events_idx = 0
+	next_event = WorldEvent.new()
+	next_event.setup_from_dict(events[events_idx])
+	_maybe_advance_events()
 	
+func reset():
+	_set_up_world_state_and_events()
+
 func _start_mini_tutorial():
 	tutorial_active = true
 	mini_tutorial_node = mini_tutorial.instantiate()
@@ -86,22 +109,12 @@ func check_coords(generated_coords: Vector2) -> bool:
 		
 	return true
 
-func gen_coords() -> Vector2: 
+func gen_random_coords() -> Vector2: 
 	var x_coord = randi_range(448, 725)
 	var y_coord = randi_range(128, 375)
 	return Vector2(x_coord, y_coord)
-
-func _process(delta: float) -> void:
-	if world_state.days_left <= 0: 
-		_finish()
-		return
-	_update_ui()
-	if tutorial_active: 
-		return
-	_maybe_advance_events()
 	
 # Ending
-	
 func _evaluate_progress():
 	var pollution_level = world_state.get_pollution_level()
 	var capitalism_level = world_state.get_capitalism_level()
@@ -127,6 +140,7 @@ func _evaluate_progress():
 func _finish():
 	_evaluate_progress()
 	end_self_improvement.emit()
+	$Timer.stop()
 	
 # Event State Management
 
@@ -141,7 +155,7 @@ func _maybe_advance_events():
 			var coords
 			var coords_are_good = false
 			while not coords_are_good:
-				coords = gen_coords()
+				coords = gen_random_coords()
 				coords_are_good = check_coords(coords)
 			_spawn_crisis(next_event, coords)
 		_stage_next_event()	
@@ -188,6 +202,9 @@ func _on_timer_timeout() -> void:
 		advance_time()
 		$Timer.start()
 
+func start_timer():
+	$Timer.start()
+
 # Resolution Dialog Handlers
 
 func _open_resolution_dialogue(event_details: WorldEvent, crisis_node: Node2D):
@@ -197,7 +214,6 @@ func _open_resolution_dialogue(event_details: WorldEvent, crisis_node: Node2D):
 	resolution_scene.connect("fixed_crisis", _handle_resolution.bind(crisis_node), CONNECT_ONE_SHOT)
 	resolution_scene.show()
 	resolution_scene.move_to_front()
-
 
 func _init_resolution_panel():
 	resolution_scene = resolution_dialog.instantiate()
@@ -212,16 +228,13 @@ func _handle_resolution(fixed: bool, crisis: Node2D):
 		crisis.queue_free()
 	mutex.unlock()
 	
-	
 # event loading code
-
 func load_events(file_name: String = "res://events.json") -> Array:
 	if not FileAccess.file_exists(file_name):
 		push_error("Events file not found.")
 		return []
 	
 	var json_text := FileAccess.get_file_as_string(file_name)
-	
 	var parsed_events = JSON.parse_string(json_text)
 	
 	if parsed_events is Array: 

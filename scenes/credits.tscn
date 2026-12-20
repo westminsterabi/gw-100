@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cglakjk6yb0hw"]
 
-[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://ciya4u2sjfxts" path="res://scripts/credits.gd" id="1_0bpdh"]
+[ext_resource type="Theme" uid="uid://6shp5ck1tnja" path="res://assets/FlatUI4/kenneyUI.tres" id="2_2ckv8"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1094124079]
+script = ExtResource("1_0bpdh")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1019172558]
 custom_minimum_size = Vector2(1152, 648)
@@ -11,13 +13,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_0bpdh")
+theme = ExtResource("2_2ckv8")
 
 [node name="Label" type="RichTextLabel" parent="CenterContainer" unique_id=1030892911]
 custom_minimum_size = Vector2(500, 410)
 layout_mode = 2
 size_flags_horizontal = 0
-theme = ExtResource("1_0bpdh")
+theme = ExtResource("2_2ckv8")
 theme_override_colors/default_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
 theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
@@ -35,4 +37,11 @@ Oxanium
 
 [b]Plugins[/b]
 Dialogic"
+fit_content = true
 horizontal_alignment = 1
+
+[node name="CreditsTimer" type="Timer" parent="." unique_id=1867941851]
+wait_time = 15.0
+one_shot = true
+
+[connection signal="timeout" from="CreditsTimer" to="." method="_on_credits_timer_timeout"]

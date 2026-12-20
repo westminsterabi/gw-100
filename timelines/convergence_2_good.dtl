@@ -1,19 +1,17 @@
-join mars center
-mars: Oh wow, hey Earth! Two more revolutions looks good on you!
-update mars left
+join mars left
 join earth right
-mars: Oh wow, hey Earth! Two more revolutions looks good on you!
-earth: Hey! Thanks, just some new things I’m trying.
+mars (Mars-content): Oh wow, hey Earth! Two more revolutions looks good on you!
+earth (Earth-happy): Hey! Thanks, just some new things I’m trying.
 mars: So, did you think about what we talked about last time?
-earth: Absolutely! It was really tough, but I took some big swings self-improvement wise.
+earth (Earth-content): Absolutely! It was really tough, but I took some big swings self-improvement wise.
 mars: Well, you definitely smell better. I’m glad you invested in de-polluting yourself!
 earth (Earth-happy): The climate feels better all the way over here, too!
-mars: And, wow! The global economic system of your planet has even improved!
-mars: I‘m amazed that you did all of this. I wasn't sure it was possible, but you've shown me that a populated planet can be good.
-earth: Honestly, I'm amazed too. I feel lighter and fresher than I ever thought I could be!
-mars: If anyone could do it, it would be you.
-earth: Thanks for believing in me, Mars.
-mars: You’re the one who did the work. And I wanted to tell you, I've done some work too.
+mars (Mars-surprised): And, wow! The global economic system of your planet has even improved!
+mars (Mars-happy): I‘m amazed that you did all of this. I wasn't sure it was possible, but you've shown me that a populated planet can be good.
+earth (Earth-happy): Honestly, I'm amazed too. I feel lighter and fresher than I ever thought I could be!
+mars (Mars-happy): If anyone could do it, it would be you.
+earth (Earth-content): Thanks for believing in me, Mars.
+mars (Mars-content): You’re the one who did the work. And I wanted to tell you, I've done some work too.
 earth: Yes?
 mars: I think I might be up for that date. I'm free any time in the next eight days.
 earth: Are you sure? I know I came on too strong last time we talked.

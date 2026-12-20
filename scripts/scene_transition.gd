@@ -21,9 +21,9 @@ func change_node(new_node: Node, old_node: Node, duration: float = 0.3) -> void:
 	
 	# Swap the scene while the screen is black
 	if new_node != null:
-		new_node.visible = true
+		new_node.show()
 	if old_node != null:
-		old_node.visible = false 
+		old_node.hide()
 	# Fade back in
 	tween = create_tween()
 	tween.tween_property(fade, "modulate:a", 0.0, duration)
