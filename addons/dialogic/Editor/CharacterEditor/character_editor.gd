@@ -3,9 +3,8 @@ extends DialogicEditor
 
 ## Editor for editing character resources.
 
-signal character_loaded(resource_path:String)
-signal portrait_selected()
-
+signal character_loaded(resource_path: String)
+signal portrait_selected
 
 # Current state
 var loading := false
@@ -14,11 +13,13 @@ var current_scene_path: String = ""
 
 # References
 var selected_item: TreeItem
-var def_portrait_path: String = DialogicUtil.get_module_path('Character').path_join('default_portrait.tscn')
-
+var def_portrait_path: String = DialogicUtil.get_module_path("Character").path_join(
+	"default_portrait.tscn"
+)
 
 #region EDITOR STUFF and LOADING/SAVING
 ################################################################################
+
 
 ## Method is called once editors manager is ready to accept registers.
 func _register() -> void:
@@ -28,10 +29,12 @@ func _register() -> void:
 
 	## Add an "add character" button
 	var add_character_button: Button = editors_manager.add_button(
-			load("res://addons/dialogic/Editor/Images/Toolbar/add-character.svg"),
-			"",
-			"New Character",
-			self, editors_manager.ButtonPlacement.SIDEBAR_LEFT_OF_FILTER)
+		load("res://addons/dialogic/Editor/Images/Toolbar/add-character.svg"),
+		"",
+		"New Character",
+		self,
+		editors_manager.ButtonPlacement.SIDEBAR_LEFT_OF_FILTER
+	)
 	add_character_button.pressed.connect(_on_create_character_button_pressed)
 	add_character_button.shortcut = Shortcut.new()
 	add_character_button.shortcut.events.append(InputEventKey.new())
@@ -52,7 +55,7 @@ func _get_icon() -> Texture:
 
 
 ## Called when a character is opened somehow
-func _open_resource(resource:Resource) -> void:
+func _open_resource(resource: Resource) -> void:
 	if resource == null:
 		$NoCharacterScreen.show()
 		return
@@ -82,11 +85,13 @@ func _open_resource(resource:Resource) -> void:
 
 
 ## Called when the character is opened.
-func _open(_extra_info:Variant="") -> void:
+func _open(_extra_info: Variant = "") -> void:
 	if not ProjectSettings.get_setting("dialogic/portraits/default_portrait", "").is_empty():
 		def_portrait_path = ProjectSettings.get_setting("dialogic/portraits/default_portrait", "")
 	else:
-		def_portrait_path = DialogicUtil.get_module_path("Character").path_join("default_portrait.tscn")
+		def_portrait_path = DialogicUtil.get_module_path("Character").path_join(
+			"default_portrait.tscn"
+		)
 
 	if current_resource == null:
 		$NoCharacterScreen.show()
@@ -126,20 +131,21 @@ func new_character(path: String) -> void:
 		path += ".dch"
 	var resource := DialogicCharacter.new()
 	resource.resource_path = path
-	resource.display_name = path.get_file().trim_suffix("."+path.get_extension()).capitalize()
-	resource.color = Color(1,1,1,1)
+	resource.display_name = path.get_file().trim_suffix("." + path.get_extension()).capitalize()
+	resource.color = Color(1, 1, 1, 1)
 	resource.default_portrait = ""
 	resource.custom_info = {}
 	ResourceSaver.save(resource, path)
 	EditorInterface.get_resource_filesystem().update_file(path)
-	DialogicResourceUtil.update_directory('dch')
+	DialogicResourceUtil.update_directory("dch")
 	editors_manager.edit_resource(resource)
+
 
 #endregion
 
-
 #region INTERFACE
 ################################################################################
+
 
 func _ready() -> void:
 	if get_parent() is SubViewport:
@@ -150,35 +156,85 @@ func _ready() -> void:
 	if DialogicUtil.get_dialogic_plugin().has_signal("scene_saved"):
 		DialogicUtil.get_dialogic_plugin().scene_saved.connect(_on_some_resource_saved)
 
-	$NoCharacterScreen.add_theme_stylebox_override("panel", get_theme_stylebox("Background", "EditorStyles"))
+	$NoCharacterScreen.add_theme_stylebox_override(
+		"panel", get_theme_stylebox("Background", "EditorStyles")
+	)
 	$NoCharacterScreen.show()
 	setup_portrait_list_tab()
 
 	%CloseButton.icon = get_theme_icon("Back", "EditorIcons")
 	%OpenButton.icon = get_theme_icon("Forward", "EditorIcons")
 
-	_on_fit_preview_toggle_toggled(DialogicUtil.get_editor_setting('character_preview_fit', true))
-	%PreviewLabel.add_theme_color_override("font_color", get_theme_color("readonly_color", "Editor"))
+	_on_fit_preview_toggle_toggled(DialogicUtil.get_editor_setting("character_preview_fit", true))
+	%PreviewLabel.add_theme_color_override(
+		"font_color", get_theme_color("readonly_color", "Editor")
+	)
 
-	%PortraitChangeWarning.add_theme_color_override("font_color", get_theme_color("warning_color", "Editor"))
+	%PortraitChangeWarning.add_theme_color_override(
+		"font_color", get_theme_color("warning_color", "Editor")
+	)
 
 	%RealPreviewPivot.texture = get_theme_icon("EditorPivot", "EditorIcons")
 
+	set_portrait_settings_position(
+		DialogicUtil.get_editor_setting("portrait_settings_position", true)
+	)
 
-	set_portrait_settings_position(DialogicUtil.get_editor_setting('portrait_settings_position', true))
-
-	await find_parent('EditorView').ready
+	await find_parent("EditorView").ready
 
 	## Add general tabs
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/char_edit_section_general.tscn").instantiate(), %MainSettingsSections)
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/char_edit_section_portraits.tscn").instantiate(), %MainSettingsSections)
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/character_prefix_suffix.tscn").instantiate(), %MainSettingsSections)
+	add_settings_section(
+		(
+			load("res://addons/dialogic/Editor/CharacterEditor/char_edit_section_general.tscn")
+			. instantiate()
+		),
+		%MainSettingsSections
+	)
+	add_settings_section(
+		(
+			load("res://addons/dialogic/Editor/CharacterEditor/char_edit_section_portraits.tscn")
+			. instantiate()
+		),
+		%MainSettingsSections
+	)
+	add_settings_section(
+		(
+			load("res://addons/dialogic/Editor/CharacterEditor/character_prefix_suffix.tscn")
+			. instantiate()
+		),
+		%MainSettingsSections
+	)
 
-
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_main_exports.tscn").instantiate(), %PortraitSettingsSection)
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_exports.tscn").instantiate(), %PortraitSettingsSection)
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_main.tscn").instantiate(), %PortraitSettingsSection)
-	add_settings_section(load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_layout.tscn").instantiate(), %PortraitSettingsSection)
+	add_settings_section(
+		(
+			load(
+				"res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_main_exports.tscn"
+			)
+			. instantiate()
+		),
+		%PortraitSettingsSection
+	)
+	add_settings_section(
+		(
+			load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_exports.tscn")
+			. instantiate()
+		),
+		%PortraitSettingsSection
+	)
+	add_settings_section(
+		(
+			load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_main.tscn")
+			. instantiate()
+		),
+		%PortraitSettingsSection
+	)
+	add_settings_section(
+		(
+			load("res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_layout.tscn")
+			. instantiate()
+		),
+		%PortraitSettingsSection
+	)
 
 	## Load custom sections from modules
 	for indexer in DialogicUtil.get_indexers():
@@ -193,18 +249,18 @@ func _ready() -> void:
 ## Add a section (a control) either to the given settings section (Main or Portraits)
 ## - sets up the title of the section
 ## - connects to various signals
-func add_settings_section(edit:Control, parent:Node) ->  void:
+func add_settings_section(edit: Control, parent: Node) -> void:
 	edit.changed.connect(something_changed)
 	edit.character_editor = self
 
-	if edit.has_signal('update_preview'):
+	if edit.has_signal("update_preview"):
 		edit.update_preview.connect(update_preview)
 
 	var button: Button
 
 	if edit._show_title():
 		var hbox := HBoxContainer.new()
-		hbox.name = edit._get_title()+"BOX"
+		hbox.name = edit._get_title() + "BOX"
 		button = Button.new()
 		button.flat = true
 		button.theme_type_variation = "DialogicSection"
@@ -215,13 +271,17 @@ func add_settings_section(edit:Control, parent:Node) ->  void:
 		button.pressed.connect(_on_section_button_pressed.bind(button))
 		button.focus_mode = Control.FOCUS_NONE
 		button.icon = get_theme_icon("CodeFoldDownArrow", "EditorIcons")
-		button.add_theme_color_override('icon_normal_color', get_theme_color("font_color", "DialogicSection"))
+		button.add_theme_color_override(
+			"icon_normal_color", get_theme_color("font_color", "DialogicSection")
+		)
 
 		hbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hbox.add_child(button)
 
 		if !edit.hint_text.is_empty():
-			var hint: Node = load("res://addons/dialogic/Editor/Common/hint_tooltip_icon.tscn").instantiate()
+			var hint: Node = (
+				load("res://addons/dialogic/Editor/Common/hint_tooltip_icon.tscn").instantiate()
+			)
 			hint.hint_text = edit.hint_text
 			hbox.add_child(hint)
 
@@ -232,22 +292,22 @@ func add_settings_section(edit:Control, parent:Node) ->  void:
 		_on_section_button_pressed(button)
 
 
-func get_settings_section_by_name(section_name:String, main:=true) -> Node:
+func get_settings_section_by_name(section_name: String, main := true) -> Node:
 	var parent := %MainSettingsSections
 	if not main:
 		parent = %PortraitSettingsSection
 
 	if parent.has_node(section_name):
 		return parent.get_node(section_name)
-	elif parent.has_node(section_name+"BOX/"+section_name):
-		return parent.get_node(section_name+"BOX/"+section_name)
+	elif parent.has_node(section_name + "BOX/" + section_name):
+		return parent.get_node(section_name + "BOX/" + section_name)
 	else:
 		return null
 
 
-func _on_section_button_pressed(button:Button) -> void:
+func _on_section_button_pressed(button: Button) -> void:
 	var section_header := button.get_parent()
-	var section := section_header.get_parent().get_child(section_header.get_index()+1)
+	var section := section_header.get_parent().get_child(section_header.get_index() + 1)
 	if section.visible:
 		button.icon = get_theme_icon("CodeFoldedRightArrow", "EditorIcons")
 		section.visible = false
@@ -255,8 +315,13 @@ func _on_section_button_pressed(button:Button) -> void:
 		button.icon = get_theme_icon("CodeFoldDownArrow", "EditorIcons")
 		section.visible = true
 
-	if section_header.get_parent().get_child_count() > section_header.get_index()+2 and section_header.get_parent().get_child(section_header.get_index()+2) is Separator:
-		section_header.get_parent().get_child(section_header.get_index()+2).visible = section_header.get_parent().get_child(section_header.get_index()+1).visible
+	if (
+		section_header.get_parent().get_child_count() > section_header.get_index() + 2
+		and section_header.get_parent().get_child(section_header.get_index() + 2) is Separator
+	):
+		section_header.get_parent().get_child(section_header.get_index() + 2).visible = (
+			section_header.get_parent().get_child(section_header.get_index() + 1).visible
+		)
 
 
 func something_changed(_fake_argument = "", _fake_arg2 = null) -> void:
@@ -282,18 +347,23 @@ func _on_switch_portrait_settings_position_pressed() -> void:
 	set_portrait_settings_position(!%RightSection.vertical)
 
 
-func set_portrait_settings_position(is_below:bool) -> void:
+func set_portrait_settings_position(is_below: bool) -> void:
 	%RightSection.vertical = is_below
-	DialogicUtil.set_editor_setting('portrait_settings_position', is_below)
+	DialogicUtil.set_editor_setting("portrait_settings_position", is_below)
 	if is_below:
-		%SwitchPortraitSettingsPosition.icon = get_theme_icon("ControlAlignRightWide", "EditorIcons")
+		%SwitchPortraitSettingsPosition.icon = get_theme_icon(
+			"ControlAlignRightWide", "EditorIcons"
+		)
 	else:
-		%SwitchPortraitSettingsPosition.icon = get_theme_icon("ControlAlignBottomWide", "EditorIcons")
+		%SwitchPortraitSettingsPosition.icon = get_theme_icon(
+			"ControlAlignBottomWide", "EditorIcons"
+		)
+
 
 #endregion
 
-
 ########## PORTRAIT SECTION ####################################################
+
 
 #region Portrait Section
 func setup_portrait_list_tab() -> void:
@@ -316,14 +386,21 @@ func setup_portrait_list_tab() -> void:
 
 func open_portrait_folder_select() -> void:
 	find_parent("EditorView").godot_file_dialog(
-		import_portraits_from_file_list, "*.svg, *.png",
-		EditorFileDialog.FILE_MODE_OPEN_FILES, "Import Images From Folder")
+		import_portraits_from_file_list,
+		"*.svg, *.png",
+		EditorFileDialog.FILE_MODE_OPEN_FILES,
+		"Import Images From Folder"
+	)
 
 
-func import_portraits_from_file_list(files:Array) -> void:
+func import_portraits_from_file_list(files: Array) -> void:
 	var parent: TreeItem = %PortraitTree.get_root()
 
-	if %PortraitTree.get_selected() and %PortraitTree.get_selected() != parent and %PortraitTree.get_selected().get_metadata(0).has('group'):
+	if (
+		%PortraitTree.get_selected()
+		and %PortraitTree.get_selected() != parent
+		and %PortraitTree.get_selected().get_metadata(0).has("group")
+	):
 		parent = %PortraitTree.get_selected()
 
 	var prefix: String = files[0]
@@ -333,19 +410,34 @@ func import_portraits_from_file_list(files:Array) -> void:
 				break
 			if prefix.is_empty():
 				break
-			prefix = prefix.substr(0, len(prefix)-1)
+			prefix = prefix.substr(0, len(prefix) - 1)
 
 	if len(files) == 1:
-		prefix = prefix.get_base_dir()+"/"
+		prefix = prefix.get_base_dir() + "/"
 
 	for file in files:
 		if not file.get_extension() in ["tscn", "scn", "png", "webp", "jpg", "jpeg", "svg"]:
 			continue
-		var portrait_name: String = file.trim_prefix(prefix).trim_suffix('.'+file.get_extension()).capitalize()
+		var portrait_name: String = (
+			file.trim_prefix(prefix).trim_suffix("." + file.get_extension()).capitalize()
+		)
 		var scene: String = file if file.get_extension() in ["tscn", "scn"] else ""
-		var export_overrides: Dictionary = {"image":var_to_str(file)} if file.get_extension() in ["png", "webp", "jpg", "jpeg", "svg"] else {}
-		var item : TreeItem = %PortraitTree.add_portrait_item(portrait_name,
-			{"scene":scene,"export_overrides":export_overrides, "scale":1, "offset":Vector2(), "mirror":false}, parent)
+		var export_overrides: Dictionary = (
+			{"image": var_to_str(file)}
+			if file.get_extension() in ["png", "webp", "jpg", "jpeg", "svg"]
+			else {}
+		)
+		var item: TreeItem = %PortraitTree.add_portrait_item(
+			portrait_name,
+			{
+				"scene": scene,
+				"export_overrides": export_overrides,
+				"scale": 1,
+				"offset": Vector2(),
+				"mirror": false
+			},
+			parent
+		)
 		item.set_meta("new", true)
 
 	## Handle selection
@@ -358,30 +450,46 @@ func import_portraits_from_file_list(files:Array) -> void:
 	something_changed()
 
 
-func add_portrait(portrait_name:String='New portrait', portrait_data:Dictionary={'scene':"", 'export_overrides':{'image':''}, 'scale':1, 'offset':Vector2(), 'mirror':false}) -> void:
+func add_portrait(
+	portrait_name: String = "New portrait",
+	portrait_data: Dictionary = {
+		"scene": "",
+		"export_overrides": {"image": ""},
+		"scale": 1,
+		"offset": Vector2(),
+		"mirror": false
+	}
+) -> void:
 	var parent: TreeItem = %PortraitTree.get_root()
 	if %PortraitTree.get_selected():
-		if %PortraitTree.get_selected().get_metadata(0) and %PortraitTree.get_selected().get_metadata(0).has('group'):
+		if (
+			%PortraitTree.get_selected().get_metadata(0)
+			and %PortraitTree.get_selected().get_metadata(0).has("group")
+		):
 			parent = %PortraitTree.get_selected()
 		else:
 			parent = %PortraitTree.get_selected().get_parent()
 	var item: TreeItem = %PortraitTree.add_portrait_item(portrait_name, portrait_data, parent)
-	item.set_meta('new', true)
+	item.set_meta("new", true)
 	item.set_editable(0, true)
 	item.select(0)
-	%PortraitTree.call_deferred('edit_selected')
+	%PortraitTree.call_deferred("edit_selected")
 	something_changed()
 
 
 func add_portrait_group() -> void:
 	var parent_item: TreeItem = %PortraitTree.get_root()
-	if %PortraitTree.get_selected() and %PortraitTree.get_selected().get_metadata(0) and %PortraitTree.get_selected().get_metadata(0).has('group'):
+	if (
+		%PortraitTree.get_selected()
+		and %PortraitTree.get_selected().get_metadata(0)
+		and %PortraitTree.get_selected().get_metadata(0).has("group")
+	):
 		parent_item = %PortraitTree.get_selected()
 	var item: TreeItem = %PortraitTree.add_portrait_group("Group", parent_item)
-	item.set_meta('new', true)
+	item.set_meta("new", true)
 	item.set_editable(0, true)
 	item.select(0)
-	%PortraitTree.call_deferred('edit_selected')
+	%PortraitTree.call_deferred("edit_selected")
 
 
 func load_portrait_tree() -> void:
@@ -391,11 +499,13 @@ func load_portrait_tree() -> void:
 	for portrait in current_resource.portraits.keys():
 		var portrait_label: String = portrait
 		var parent: TreeItem = %PortraitTree.get_root()
-		if '/' in portrait:
+		if "/" in portrait:
 			parent = %PortraitTree.create_necessary_group_items(portrait)
-			portrait_label = portrait.split('/')[-1]
+			portrait_label = portrait.split("/")[-1]
 
-		%PortraitTree.add_portrait_item(portrait_label, current_resource.portraits[portrait], parent)
+		%PortraitTree.add_portrait_item(
+			portrait_label, current_resource.portraits[portrait], parent
+		)
 
 	update_default_portrait_star(current_resource.default_portrait)
 
@@ -415,7 +525,7 @@ func filter_portrait_list(filter_term := "") -> void:
 func filter_branch(parent: TreeItem, filter_term: String) -> bool:
 	var anything_visible := false
 	for item in parent.get_children():
-		if item.get_metadata(0).has('group'):
+		if item.get_metadata(0).has("group"):
 			item.visible = filter_branch(item, filter_term)
 			anything_visible = item.visible
 		elif filter_term.is_empty() or filter_term.to_lower() in item.get_text(0).to_lower():
@@ -433,10 +543,10 @@ func get_updated_portrait_dict() -> Dictionary:
 
 func list_portraits(tree_items: Array[TreeItem], dict := {}, path_prefix := "") -> Dictionary:
 	for item in tree_items:
-		if item.get_metadata(0).has('group'):
-			dict = list_portraits(item.get_children(), dict, path_prefix+item.get_text(0)+"/")
+		if item.get_metadata(0).has("group"):
+			dict = list_portraits(item.get_children(), dict, path_prefix + item.get_text(0) + "/")
 		else:
-			dict[path_prefix +item.get_text(0)] = item.get_metadata(0)
+			dict[path_prefix + item.get_text(0)] = item.get_metadata(0)
 	return dict
 
 
@@ -446,10 +556,16 @@ func load_selected_portrait() -> void:
 
 	selected_item = %PortraitTree.get_selected()
 
-	if selected_item and selected_item.get_metadata(0) != null and !selected_item.get_metadata(0).has('group'):
+	if (
+		selected_item
+		and selected_item.get_metadata(0) != null
+		and !selected_item.get_metadata(0).has("group")
+	):
 		%PortraitSettingsSection.show()
 		var current_portrait_data: Dictionary = selected_item.get_metadata(0)
-		portrait_selected.emit(%PortraitTree.get_full_item_name(selected_item), current_portrait_data)
+		portrait_selected.emit(
+			%PortraitTree.get_full_item_name(selected_item), current_portrait_data
+		)
 
 		update_preview()
 
@@ -474,20 +590,32 @@ func delete_portrait_item(item: TreeItem) -> void:
 
 
 func duplicate_item(item: TreeItem) -> void:
-	var new_item: TreeItem = %PortraitTree.add_portrait_item(item.get_text(0)+'_duplicated', item.get_metadata(0).duplicate(true), item.get_parent())
-	new_item.set_meta('new', true)
+	var new_item: TreeItem = %PortraitTree.add_portrait_item(
+		item.get_text(0) + "_duplicated", item.get_metadata(0).duplicate(true), item.get_parent()
+	)
+	new_item.set_meta("new", true)
 	new_item.select(0)
 
 
 func _input(event: InputEvent) -> void:
-	if !is_visible_in_tree() or (get_viewport().gui_get_focus_owner()!= null and !name+'/' in str(get_viewport().gui_get_focus_owner().get_path())):
+	if (
+		!is_visible_in_tree()
+		or (
+			get_viewport().gui_get_focus_owner() != null
+			and !name + "/" in str(get_viewport().gui_get_focus_owner().get_path())
+		)
+	):
 		return
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_F2 and %PortraitTree.get_selected():
 			%PortraitTree.get_selected().set_editable(0, true)
 			%PortraitTree.edit_selected()
 			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_DELETE and get_viewport().gui_get_focus_owner() is Tree and %PortraitTree.get_selected():
+		elif (
+			event.keycode == KEY_DELETE
+			and get_viewport().gui_get_focus_owner() is Tree
+			and %PortraitTree.get_selected()
+		):
 			delete_portrait_item(%PortraitTree.get_selected())
 			get_viewport().set_input_as_handled()
 
@@ -503,7 +631,9 @@ func _on_portrait_right_click_menu_index_pressed(id: int) -> void:
 	elif id == 1:
 		duplicate_item(%PortraitTree.get_selected())
 	elif id == 4:
-		get_settings_section_by_name("Portraits").set_default_portrait(%PortraitTree.get_full_item_name(%PortraitTree.get_selected()))
+		get_settings_section_by_name("Portraits").set_default_portrait(
+			%PortraitTree.get_full_item_name(%PortraitTree.get_selected())
+		)
 
 
 ## This removes/and adds the DEFAULT star on the portrait list
@@ -525,11 +655,20 @@ func _on_item_edited() -> void:
 	selected_item = %PortraitTree.get_selected()
 	something_changed()
 	if selected_item:
-		if %PreviewLabel.text.trim_prefix('Preview of "').trim_suffix('"') == current_resource.default_portrait:
+		if (
+			%PreviewLabel.text.trim_prefix('Preview of "').trim_suffix('"')
+			== current_resource.default_portrait
+		):
 			current_resource.default_portrait = %PortraitTree.get_full_item_name(selected_item)
 		selected_item.set_editable(0, false)
 
-		if !selected_item.has_meta('new') and %PortraitTree.get_full_item_name(selected_item) != selected_item.get_meta('previous_name'):
+		if (
+			!selected_item.has_meta("new")
+			and (
+				%PortraitTree.get_full_item_name(selected_item)
+				!= selected_item.get_meta("previous_name")
+			)
+		):
 			report_name_change(selected_item)
 			%PortraitChangeInfo.show()
 	update_preview()
@@ -543,45 +682,56 @@ func _on_item_activated() -> void:
 
 
 func report_name_change(item: TreeItem) -> void:
-	if item.get_metadata(0).has('group'):
+	if item.get_metadata(0).has("group"):
 		for s_item in item.get_children():
-			if s_item.get_metadata(0).has('group') or !s_item.has_meta('new'):
+			if s_item.get_metadata(0).has("group") or !s_item.has_meta("new"):
 				report_name_change(s_item)
 	else:
 		if item.has_meta("new"):
 			return
-		if item.get_meta('previous_name') == %PortraitTree.get_full_item_name(item):
+		if item.get_meta("previous_name") == %PortraitTree.get_full_item_name(item):
 			return
 		editors_manager.reference_manager.add_portrait_ref_change(
-			item.get_meta('previous_name'),
+			item.get_meta("previous_name"),
 			%PortraitTree.get_full_item_name(item),
-			[current_resource.get_identifier()])
-	item.set_meta('previous_name', %PortraitTree.get_full_item_name(item))
+			[current_resource.get_identifier()]
+		)
+	item.set_meta("previous_name", %PortraitTree.get_full_item_name(item))
 	%PortraitChangeInfo.show()
 
-#endregion
 
+#endregion
 
 #region PREVIEW
 ################################################################################
 
+
 func update_preview(force := false, ignore_settings_reload := false) -> void:
 	%ScenePreviewWarning.hide()
 
-	if selected_item and is_instance_valid(selected_item) and selected_item.get_metadata(0) != null and !selected_item.get_metadata(0).has('group'):
-		%PreviewLabel.text = 'Preview of "'+%PortraitTree.get_full_item_name(selected_item)+'"'
+	if (
+		selected_item
+		and is_instance_valid(selected_item)
+		and selected_item.get_metadata(0) != null
+		and !selected_item.get_metadata(0).has("group")
+	):
+		%PreviewLabel.text = 'Preview of "' + %PortraitTree.get_full_item_name(selected_item) + '"'
 
 		var current_portrait_data: Dictionary = selected_item.get_metadata(0)
 
-		if not force and current_previewed_scene != null \
-			and scene_file_path == current_portrait_data.get('scene') \
-			and current_previewed_scene.has_method('_should_do_portrait_update') \
-			and is_instance_valid(current_previewed_scene.get_script()) \
-			and current_previewed_scene._should_do_portrait_update(current_resource, selected_item.get_text(0)):
+		if (
+			not force
+			and current_previewed_scene != null
+			and scene_file_path == current_portrait_data.get("scene")
+			and current_previewed_scene.has_method("_should_do_portrait_update")
+			and is_instance_valid(current_previewed_scene.get_script())
+			and current_previewed_scene._should_do_portrait_update(
+				current_resource, selected_item.get_text(0)
+			)
+		):
 			# We keep the same scene.
 			pass
 		else:
-
 			for node in %RealPreviewPivot.get_children():
 				node.queue_free()
 
@@ -589,8 +739,8 @@ func update_preview(force := false, ignore_settings_reload := false) -> void:
 			current_scene_path = ""
 
 			var scene_path := def_portrait_path
-			if not current_portrait_data.get('scene', '').is_empty():
-				scene_path = current_portrait_data.get('scene')
+			if not current_portrait_data.get("scene", "").is_empty():
+				scene_path = current_portrait_data.get("scene")
 
 			if ResourceLoader.exists(scene_path):
 				current_previewed_scene = load(scene_path).instantiate()
@@ -603,44 +753,57 @@ func update_preview(force := false, ignore_settings_reload := false) -> void:
 			var scene: Node = current_previewed_scene
 
 			scene.show_behind_parent = true
-			DialogicUtil.apply_scene_export_overrides(scene, current_portrait_data.get('export_overrides', {}))
+			DialogicUtil.apply_scene_export_overrides(
+				scene, current_portrait_data.get("export_overrides", {})
+			)
 
-			var mirror: bool = current_portrait_data.get('mirror', false) != current_resource.mirror
-			var scale: float = current_portrait_data.get('scale', 1) * current_resource.scale
+			var mirror: bool = current_portrait_data.get("mirror", false) != current_resource.mirror
+			var scale: float = current_portrait_data.get("scale", 1) * current_resource.scale
 
-			if current_portrait_data.get('ignore_char_scale', false):
-				scale = current_portrait_data.get('scale', 1)
+			if current_portrait_data.get("ignore_char_scale", false):
+				scale = current_portrait_data.get("scale", 1)
 
-			var offset: Vector2 = current_portrait_data.get('offset', Vector2()) + current_resource.offset
+			var offset: Vector2 = (
+				current_portrait_data.get("offset", Vector2()) + current_resource.offset
+			)
 
 			if is_instance_valid(scene.get_script()) and scene.script.is_tool():
-
-				if scene.has_method('_update_portrait'):
+				if scene.has_method("_update_portrait"):
 					## Create a fake duplicate resource that has all the portrait changes applied already
 					var preview_character := current_resource.duplicate()
 					preview_character.portraits = get_updated_portrait_dict()
-					scene._update_portrait(preview_character, %PortraitTree.get_full_item_name(selected_item))
+					scene._update_portrait(
+						preview_character, %PortraitTree.get_full_item_name(selected_item)
+					)
 
-				if scene.has_method('_set_mirror'):
+				if scene.has_method("_set_mirror"):
 					scene._set_mirror(mirror)
 
 			if !%FitPreview_Toggle.button_pressed:
 				scene.position = Vector2() + offset
-				scene.scale = Vector2(1,1)*scale
+				scene.scale = Vector2(1, 1) * scale
 			else:
-
-				if not scene.get_script() == null and scene.script.is_tool() and scene.has_method('_get_covered_rect'):
+				if (
+					not scene.get_script() == null
+					and scene.script.is_tool()
+					and scene.has_method("_get_covered_rect")
+				):
 					var rect: Rect2 = scene._get_covered_rect()
 					var available_rect: Rect2 = %FullPreviewAvailableRect.get_rect()
-					scene.scale = Vector2(1,1) * min(available_rect.size.x/rect.size.x, available_rect.size.y/rect.size.y)
-					%RealPreviewPivot.position = (rect.position)*-1*scene.scale
-					%RealPreviewPivot.position.x = %FullPreviewAvailableRect.size.x/2
+					scene.scale = (
+						Vector2(1, 1)
+						* min(
+							available_rect.size.x / rect.size.x, available_rect.size.y / rect.size.y
+						)
+					)
+					%RealPreviewPivot.position = (rect.position) * -1 * scene.scale
+					%RealPreviewPivot.position.x = %FullPreviewAvailableRect.size.x / 2
 					scene.position = Vector2()
 
 				else:
 					%ScenePreviewWarning.show()
 		else:
-			%PreviewLabel.text = 'Nothing to preview'
+			%PreviewLabel.text = "Nothing to preview"
 
 		if not ignore_settings_reload:
 			for child in %PortraitSettingsSection.get_children():
@@ -648,7 +811,7 @@ func update_preview(force := false, ignore_settings_reload := false) -> void:
 					child._recheck(current_portrait_data)
 
 	else:
-		%PreviewLabel.text = 'No portrait to preview.'
+		%PreviewLabel.text = "No portrait to preview."
 
 		for node in %RealPreviewPivot.get_children():
 			node.queue_free()
@@ -657,7 +820,7 @@ func update_preview(force := false, ignore_settings_reload := false) -> void:
 		current_scene_path = ""
 
 
-func _on_some_resource_saved(file:Variant) -> void:
+func _on_some_resource_saved(file: Variant) -> void:
 	if current_previewed_scene == null:
 		return
 
@@ -674,12 +837,15 @@ func _on_full_preview_available_rect_resized() -> void:
 
 
 func _on_create_character_button_pressed() -> void:
-	editors_manager.show_add_resource_dialog(
+	(
+		editors_manager
+		. show_add_resource_dialog(
 			new_character,
-			'*.dch; DialogicCharacter',
-			'Create new character',
-			'character',
-			)
+			"*.dch; DialogicCharacter",
+			"Create new character",
+			"character",
+		)
+	)
 
 
 func _on_fit_preview_toggle_toggled(button_pressed):
@@ -690,8 +856,9 @@ func _on_fit_preview_toggle_toggled(button_pressed):
 	else:
 		%FitPreview_Toggle.tooltip_text = "Fit into preview"
 		%FitPreview_Toggle.icon = get_theme_icon("CenterContainer", "EditorIcons")
-	DialogicUtil.set_editor_setting('character_preview_fit', button_pressed)
+	DialogicUtil.set_editor_setting("character_preview_fit", button_pressed)
 	update_preview(false, true)
+
 
 #endregion
 

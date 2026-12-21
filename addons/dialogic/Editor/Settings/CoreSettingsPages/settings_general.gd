@@ -2,7 +2,8 @@
 extends DialogicSettingsPage
 
 ## Settings tab that holds genreal dialogic settings.
-var DIALOGIC_RESERVED_WORDS : Array[String] = []
+var DIALOGIC_RESERVED_WORDS: Array[String] = []
+
 
 func _get_title() -> String:
 	return "General"
@@ -11,11 +12,11 @@ func _get_title() -> String:
 func _get_priority() -> int:
 	return 99
 
+
 func _ready() -> void:
-	var s := DCSS.inline({
-		'padding': 5,
-		'background': Color(0.545098, 0.545098, 0.545098, 0.211765)
-	})
+	var s := DCSS.inline(
+		{"padding": 5, "background": Color(0.545098, 0.545098, 0.545098, 0.211765)}
+	)
 	%ExtensionsFolderPicker.resource_icon = get_theme_icon("Folder", "EditorIcons")
 
 	# Signals
@@ -26,7 +27,7 @@ func _ready() -> void:
 
 	# Extension creator
 	%ExtensionCreator.hide()
-	
+
 	# Grab subsystems that exist for later use
 	for indexer in DialogicUtil.get_indexers():
 		for sub in indexer._get_subsystems():
@@ -35,31 +36,33 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	%PhysicsTimerButton.button_pressed = DialogicUtil.is_physics_timer()
-	%LayoutNodeEndBehaviour.select(ProjectSettings.get_setting('dialogic/layout/end_behaviour', 0))
-	%ExtensionsFolderPicker.set_value(ProjectSettings.get_setting('dialogic/extensions_folder', 'res://addons/dialogic_additions'))
-
+	%LayoutNodeEndBehaviour.select(ProjectSettings.get_setting("dialogic/layout/end_behaviour", 0))
+	%ExtensionsFolderPicker.set_value(
+		ProjectSettings.get_setting("dialogic/extensions_folder", "res://addons/dialogic_additions")
+	)
 
 
 func _on_physics_timer_button_toggled(is_toggled: bool) -> void:
-	ProjectSettings.set_setting('dialogic/timer/process_in_physics', is_toggled)
+	ProjectSettings.set_setting("dialogic/timer/process_in_physics", is_toggled)
 	ProjectSettings.save()
 
 
-func _on_ExtensionsFolder_value_changed(property:String, value:String) -> void:
+func _on_ExtensionsFolder_value_changed(property: String, value: String) -> void:
 	if value == null or value.is_empty():
-		value = 'res://addons/dialogic_additions'
-	ProjectSettings.set_setting('dialogic/extensions_folder', value)
+		value = "res://addons/dialogic_additions"
+	ProjectSettings.set_setting("dialogic/extensions_folder", value)
 	ProjectSettings.save()
 
 
-func _on_layout_node_end_behaviour_item_selected(index:int) -> void:
-	ProjectSettings.set_setting('dialogic/layout/end_behaviour', index)
+func _on_layout_node_end_behaviour_item_selected(index: int) -> void:
+	ProjectSettings.set_setting("dialogic/layout/end_behaviour", index)
 	ProjectSettings.save()
 
 
 ################################################################################
 ## 					EXTENSION CREATOR
 ################################################################################
+
 
 func _on_create_extension_button_pressed() -> void:
 	%CreateExtensionButton.hide()
@@ -72,8 +75,10 @@ func _on_create_extension_button_pressed() -> void:
 func _on_submit_extension_button_pressed() -> void:
 	if %NameEdit.text.is_empty():
 		return
-	
-	var extensions_folder: String = ProjectSettings.get_setting('dialogic/extensions_folder', 'res://addons/dialogic_additions')
+
+	var extensions_folder: String = ProjectSettings.get_setting(
+		"dialogic/extensions_folder", "res://addons/dialogic_additions"
+	)
 
 	extensions_folder = extensions_folder.path_join(%NameEdit.text.to_pascal_case())
 	DirAccess.make_dir_recursive_absolute(extensions_folder)
@@ -81,16 +86,27 @@ func _on_submit_extension_button_pressed() -> void:
 
 	var file: FileAccess
 	var indexer_content := "@tool\nextends DialogicIndexer\n\n"
-	if mode != 2: # don't add event in Subsystem Only mode
-		indexer_content += """func _get_events() -> Array:
-	return [this_folder.path_join('event_"""+%NameEdit.text.to_snake_case()+""".gd')]\n\n"""
-		file = FileAccess.open(extensions_folder.path_join('event_'+%NameEdit.text.to_snake_case()+'.gd'), FileAccess.WRITE)
-		file.store_string(
-
-#region EXTENDED EVENT SCRIPT
-"""@tool
+	if mode != 2:  # don't add event in Subsystem Only mode
+		indexer_content += (
+			"""func _get_events() -> Array:
+	return [this_folder.path_join('event_"""
+			+ %NameEdit.text.to_snake_case()
+			+ """.gd')]\n\n"""
+		)
+		file = FileAccess.open(
+			extensions_folder.path_join("event_" + %NameEdit.text.to_snake_case() + ".gd"),
+			FileAccess.WRITE
+		)
+		(
+			file
+			. store_string(
+				#region EXTENDED EVENT SCRIPT
+				(
+					"""@tool
 extends DialogicEvent
-class_name Dialogic"""+%NameEdit.text.to_pascal_case()+"""Event
+class_name Dialogic"""
+					+ %NameEdit.text.to_pascal_case()
+					+ """Event
 
 # Define properties of the event here
 
@@ -103,7 +119,9 @@ func _execute() -> void:
 ################################################################################
 # Set fixed settings of this event
 func _init() -> void:
-	event_name = \""""+%NameEdit.text.capitalize()+"""\"
+	event_name = \""""
+					+ %NameEdit.text.capitalize()
+					+ """\"
 	event_category = "Other"
 
 \n
@@ -112,7 +130,9 @@ func _init() -> void:
 #region SAVING/LOADING
 ################################################################################
 func get_shortcode() -> String:
-	return \""""+%NameEdit.text.to_snake_case()+"""\"
+	return \""""
+					+ %NameEdit.text.to_snake_case()
+					+ """\"
 
 func get_shortcode_parameters() -> Dictionary:
 	return {
@@ -131,17 +151,30 @@ func build_event_editor() -> void:
 	pass
 
 #endregion
-""")
+"""
+				)
+			)
+		)
 
 #endregion
-	if mode != 0: # don't add subsystem in event only mode
-		indexer_content += """func _get_subsystems() -> Array:
-	return [{'name':'"""+%NameEdit.text.to_pascal_case()+"""', 'script':this_folder.path_join('subsystem_"""+%NameEdit.text.to_snake_case()+""".gd')}]"""
-		file = FileAccess.open(extensions_folder.path_join('subsystem_'+%NameEdit.text.to_snake_case()+'.gd'), FileAccess.WRITE)
-		file.store_string(
-
-# region EXTENDED SUBSYSTEM SCRIPT
-"""extends DialogicSubsystem
+	if mode != 0:  # don't add subsystem in event only mode
+		indexer_content += (
+			"""func _get_subsystems() -> Array:
+	return [{'name':'"""
+			+ %NameEdit.text.to_pascal_case()
+			+ """', 'script':this_folder.path_join('subsystem_"""
+			+ %NameEdit.text.to_snake_case()
+			+ """.gd')}]"""
+		)
+		file = FileAccess.open(
+			extensions_folder.path_join("subsystem_" + %NameEdit.text.to_snake_case() + ".gd"),
+			FileAccess.WRITE
+		)
+		(
+			file
+			. store_string(
+				# region EXTENDED SUBSYSTEM SCRIPT
+				"""extends DialogicSubsystem
 
 ## Describe the subsystems purpose here.
 
@@ -164,8 +197,10 @@ func _load_state(load_flag:=LoadFlags.FULL_LOAD) -> void:
 # Add some useful methods here.
 
 #endregion
-""")
-	file = FileAccess.open(extensions_folder.path_join('index.gd'), FileAccess.WRITE)
+"""
+			)
+		)
+	file = FileAccess.open(extensions_folder.path_join("index.gd"), FileAccess.WRITE)
 	file.store_string(indexer_content)
 
 	%ExtensionCreator.hide()
@@ -176,7 +211,13 @@ func _load_state(load_flag:=LoadFlags.FULL_LOAD) -> void:
 
 
 func force_event_button_list_reload() -> void:
-	find_parent('EditorsManager').editors['Timeline'].node.get_node('%VisualEditor').load_event_buttons()
+	(
+		find_parent("EditorsManager")
+		. editors["Timeline"]
+		. node
+		. get_node("%VisualEditor")
+		. load_event_buttons()
+	)
 
 
 func _on_reload_pressed() -> void:
@@ -184,10 +225,13 @@ func _on_reload_pressed() -> void:
 
 
 func _on_name_edit_changed(new_text: String) -> void:
-		if new_text in DIALOGIC_RESERVED_WORDS:
-			%WarningMessage.text = str("[color=yellow]Warning: Extension ",new_text," is the same as an existing subsystem. \
-			If you do not intend to override the base subsystem, choose a new name.")
-			%WarningMessage.visible = true
-		else:
-			%WarningMessage.visible = false
-			
+	if new_text in DIALOGIC_RESERVED_WORDS:
+		%WarningMessage.text = str(
+			"[color=yellow]Warning: Extension ",
+			new_text,
+			" is the same as an existing subsystem. \
+			If you do not intend to override the base subsystem, choose a new name."
+		)
+		%WarningMessage.visible = true
+	else:
+		%WarningMessage.visible = false

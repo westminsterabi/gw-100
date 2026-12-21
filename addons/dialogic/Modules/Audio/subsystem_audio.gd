@@ -5,7 +5,6 @@ extends DialogicSubsystem
 ## in your timeline.
 ## For instance, you can listen to audio changes via [signal audio_started].
 
-
 ## Whenever a new audio event is started, this signal is emitted and
 ## contains a dictionary with the following keys: [br]
 ## [br]
@@ -18,10 +17,8 @@ extends DialogicSubsystem
 ## `loop`      | [type bool]   | Whether the audio resource will loop or not once it finishes playing. [br]
 signal audio_started(info: Dictionary)
 
-
 @export_group("State")
 @export var info := {}
-
 
 ## Audio node for holding audio players
 var audio_node := Node.new()
@@ -33,6 +30,7 @@ var current_audio_channels: Dictionary = {}
 #region STATE
 ####################################################################################################
 
+
 ## Clears the state on this subsystem and stops all audio.
 func _clear_state(_clear_flag := DialogicGameHandler.ClearFlags.FULL_CLEAR) -> void:
 	stop_all_channels()
@@ -40,7 +38,7 @@ func _clear_state(_clear_flag := DialogicGameHandler.ClearFlags.FULL_CLEAR) -> v
 
 
 ## Loads the state on this subsystem from the current state info.
-func _load_state(load_flag:=LoadFlags.FULL_LOAD) -> void:
+func _load_state(load_flag := LoadFlags.FULL_LOAD) -> void:
 	if load_flag == LoadFlags.ONLY_DNODES:
 		return
 
@@ -48,7 +46,9 @@ func _load_state(load_flag:=LoadFlags.FULL_LOAD) -> void:
 		if info[channel_name].path.is_empty():
 			update_audio(channel_name)
 		else:
-			update_audio(channel_name, info[channel_name].path, info[channel_name].settings_overrides)
+			update_audio(
+				channel_name, info[channel_name].path, info[channel_name].settings_overrides
+			)
 
 
 ## Pauses playing audio.
@@ -71,11 +71,12 @@ func _on_dialogic_timeline_ended() -> void:
 	if not dialogic.Styles.get_layout_node():
 		_clear_state()
 
-#endregion
 
+#endregion
 
 #region MAIN METHODS
 ####################################################################################################
+
 
 func _ready() -> void:
 	dialogic.timeline_ended.connect(_on_dialogic_timeline_ended)
@@ -89,7 +90,7 @@ func _ready() -> void:
 ## Plays the given file (or nothing) on the given channel.
 ## No channel given defaults to the "One-Shot SFX" channel,
 ##   which does not save audio but can have multiple audios playing simultaneously.
-func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> void:
+func update_audio(channel_name := "", path := "", settings_overrides := {}) -> void:
 	#volume := 0.0, audio_bus := "", fade_time := 0.0, loop := true, sync_channel := "") -> void:
 	if not is_channel_playing(channel_name) and path.is_empty():
 		return
@@ -98,7 +99,7 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 	## TODO use .merged after dropping 4.2 support
 	var audio_settings: Dictionary = DialogicUtil.get_audio_channel_defaults().get(channel_name, {})
 	audio_settings.merge(
-		{"volume":0, "audio_bus":"", "fade_length":0.0, "loop":true, "sync_channel":""}
+		{"volume": 0, "audio_bus": "", "fade_length": 0.0, "loop": true, "sync_channel": ""}
 	)
 	audio_settings.merge(settings_overrides, true)
 
@@ -112,7 +113,8 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 				interpolate_volume_linearly.bind(prev_audio_node),
 				db_to_linear(prev_audio_node.volume_db),
 				0.0,
-				audio_settings.fade_length)
+				audio_settings.fade_length
+			)
 			fade_out_tween.tween_callback(prev_audio_node.queue_free)
 
 		else:
@@ -123,7 +125,7 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 		info.erase(channel_name)
 		return
 
-	info[channel_name] = {'path':path, 'settings_overrides':settings_overrides}
+	info[channel_name] = {"path": path, "settings_overrides": settings_overrides}
 	audio_started.emit(info[channel_name])
 
 	var new_player := AudioStreamPlayer.new()
@@ -136,7 +138,7 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 
 	var file := load(path)
 	if file == null:
-		printerr("[Dialogic] Audio file \"%s\" failed to load." % path)
+		printerr('[Dialogic] Audio file "%s" failed to load.' % path)
 		return
 
 	new_player.stream = load(path)
@@ -151,7 +153,8 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 			interpolate_volume_linearly.bind(new_player),
 			0.0,
 			db_to_linear(audio_settings.volume),
-			audio_settings.fade_length)
+			audio_settings.fade_length
+		)
 
 	else:
 		new_player.volume_db = audio_settings.volume
@@ -172,12 +175,19 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 
 	## Sync & start player
 	if audio_settings.sync_channel and is_channel_playing(audio_settings.sync_channel):
-		var play_position: float = current_audio_channels[audio_settings.sync_channel].get_playback_position()
+		var play_position: float = (
+			current_audio_channels[audio_settings.sync_channel].get_playback_position()
+		)
 		new_player.play(play_position)
 
 		# TODO Remove this once https://github.com/godotengine/godot/issues/18878 is fixed
-		if new_player.stream is AudioStreamWAV and new_player.stream.format == AudioStreamWAV.FORMAT_IMA_ADPCM:
-			printerr("[Dialogic] WAV files using Ima-ADPCM compression cannot be synced. Reimport the file using a different compression mode.")
+		if (
+			new_player.stream is AudioStreamWAV
+			and new_player.stream.format == AudioStreamWAV.FORMAT_IMA_ADPCM
+		):
+			printerr(
+				"[Dialogic] WAV files using Ima-ADPCM compression cannot be synced. Reimport the file using a different compression mode."
+			)
 			dialogic.print_debug_moment()
 	else:
 		new_player.play()
@@ -190,15 +200,17 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 
 ## Returns `true` if any audio is playing on the given [param channel_name].
 func is_channel_playing(channel_name: String) -> bool:
-	return (current_audio_channels.has(channel_name)
+	return (
+		current_audio_channels.has(channel_name)
 		and is_instance_valid(current_audio_channels[channel_name])
-		and current_audio_channels[channel_name].is_playing())
+		and current_audio_channels[channel_name].is_playing()
+	)
 
 
 ## Stops audio on all channels.
 func stop_all_channels(fade := 0.0) -> void:
 	for channel_name in current_audio_channels.keys():
-		update_audio(channel_name, '', {"fade_length":fade})
+		update_audio(channel_name, "", {"fade_length": fade})
 
 
 ### Stops all one-shot sounds.
@@ -216,8 +228,10 @@ func interpolate_volume_linearly(value: float, node: AudioStreamPlayer) -> void:
 ## Returns whether the currently playing audio resource is the same as this
 ## event's [param resource_path], for [param channel_name].
 func is_channel_playing_file(file_path: String, channel_name: String) -> bool:
-	return (is_channel_playing(channel_name)
-		and current_audio_channels[channel_name].stream.resource_path == file_path)
+	return (
+		is_channel_playing(channel_name)
+		and current_audio_channels[channel_name].stream.resource_path == file_path
+	)
 
 
 ## Returns `true` if any channel is playing.
@@ -232,7 +246,7 @@ func _on_audio_finished(player: AudioStreamPlayer, channel_name: String, path: S
 	if current_audio_channels.has(channel_name) and current_audio_channels[channel_name] == player:
 		current_audio_channels.erase(channel_name)
 	player.queue_free()
-	if info.get(channel_name, {}).get('path', '') == path:
+	if info.get(channel_name, {}).get("path", "") == path:
 		info.erase(channel_name)
 
 #endregion

@@ -4,25 +4,26 @@ extends DialogicEvent
 
 ## Event that does nothing right now.
 
-
-
 #region EXECUTE
 ################################################################################
+
 
 func _execute() -> void:
 	pass
 
-#endregion
 
+#endregion
 
 #region INITIALIZE
 ################################################################################
 
+
 func _init() -> void:
 	event_name = "Glossary"
-	set_default_color('Color6')
+	set_default_color("Color6")
 	event_category = "Other"
 	event_sorting_index = 0
+
 
 #endregion
 
@@ -32,15 +33,16 @@ func _init() -> void:
 func get_shortcode() -> String:
 	return "glossary"
 
+
 func get_shortcode_parameters() -> Dictionary:
-	return {
-	}
+	return {}
+
 
 #endregion
 
-
 #region EDITOR REPRESENTATION
 ################################################################################
+
 
 func build_event_editor() -> void:
 	pass

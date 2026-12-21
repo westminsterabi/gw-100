@@ -14,7 +14,7 @@ extends Node
 ## Currently only the Dialogic autoload instance of DialogicGameHandler is supported.
 var dialogic: DialogicGameHandler = null
 
-enum LoadFlags {FULL_LOAD, ONLY_DNODES}
+enum LoadFlags { FULL_LOAD, ONLY_DNODES }
 
 
 ## Called once after every subsystem has been added to the tree.
@@ -26,7 +26,7 @@ func _post_install() -> void:
 ## Reset the subsystem and clear all effects it has had on the scene tree.
 ## Called on DialogicGameHandler ready, clear and before loading a different state.
 ## To be overriden by sub-classes.
-func _clear_state(_clear_flag:=DialogicGameHandler.ClearFlags.FULL_CLEAR) -> void:
+func _clear_state(_clear_flag := DialogicGameHandler.ClearFlags.FULL_CLEAR) -> void:
 	pass
 
 
@@ -45,13 +45,13 @@ func _resume() -> void:
 ## Called when a state is loaded by the DialogicGameHandler.
 ## Calls [method _load_state].
 ## It should usually not be necessary to access this directly.
-func load_state(load_flag:=LoadFlags.FULL_LOAD) -> void:
+func load_state(load_flag := LoadFlags.FULL_LOAD) -> void:
 	_load_state(load_flag)
 
 
 ## Make sure to recreate the state from the exported state variables (have been unpacked before this) and the "extra-state" which you can access with [method get_extra_state].
 ## To be overriden by sub-classes.
-func _load_state(_load_flag:=LoadFlags.FULL_LOAD) -> void:
+func _load_state(_load_flag := LoadFlags.FULL_LOAD) -> void:
 	pass
 
 
@@ -89,7 +89,7 @@ func pack_exported_state() -> Dictionary:
 
 
 ## Unpacks the values from the given info dictionary into the exported variables.
-func unpack_state(info:Dictionary) -> void:
+func unpack_state(info: Dictionary) -> void:
 	var leftovers := info.duplicate()
 	for i in self.script.get_script_property_list():
 		if i.usage & PROPERTY_USAGE_EDITOR == PROPERTY_USAGE_EDITOR:

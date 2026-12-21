@@ -3,14 +3,15 @@ extends CanvasLayer
 @onready var fade: ColorRect = $Fade
 signal blacked_out
 
+
 func _ready() -> void:
 	# Keep running even if the game is paused
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	# Start fully transparent and let clicks pass through
 	fade.modulate.a = 0.0
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	
-	
+
+
 func change_node(new_node: Node, old_node: Node, duration: float = 0.3) -> void:
 	# Fade to black
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -18,7 +19,7 @@ func change_node(new_node: Node, old_node: Node, duration: float = 0.3) -> void:
 	tween.tween_property(fade, "modulate:a", 1.0, duration)
 	await tween.finished
 	blacked_out.emit()
-	
+
 	# Swap the scene while the screen is black
 	if new_node != null:
 		new_node.show()

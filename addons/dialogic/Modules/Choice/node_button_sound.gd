@@ -11,8 +11,9 @@ extends AudioStreamPlayer
 ## Sound to be played on focus. See [sound_pressed] for more.
 @export var sound_focus: AudioStream
 
+
 func _ready() -> void:
-	add_to_group('dialogic_button_sound')
+	add_to_group("dialogic_button_sound")
 	_connect_all_buttons()
 	if bus == "Master":
 		bus = ProjectSettings.get_setting("dialogic/audio/type_sound_bus", "Master")
@@ -23,6 +24,7 @@ func play_sound(sound) -> void:
 	if sound != null:
 		stream = sound
 		play()
+
 
 func _connect_all_buttons() -> void:
 	for child in get_parent().get_children():
@@ -35,11 +37,13 @@ func _connect_all_buttons() -> void:
 #the custom_sound argument comes from the specifec button and get used
 #if none are found, it uses the above sounds
 
+
 func _on_pressed(custom_sound) -> void:
 	if custom_sound != null:
 		play_sound(custom_sound)
 	else:
 		play_sound(sound_pressed)
+
 
 func _on_hover(custom_sound) -> void:
 	if custom_sound != null:
@@ -47,9 +51,9 @@ func _on_hover(custom_sound) -> void:
 	else:
 		play_sound(sound_hover)
 
+
 func _on_focus(custom_sound) -> void:
 	if custom_sound != null:
 		play_sound(custom_sound)
 	else:
 		play_sound(sound_focus)
-

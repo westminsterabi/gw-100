@@ -3,6 +3,7 @@ extends HBoxContainer
 
 # Dialogic Editor toolbar. Works together with editors_mangager.
 
+
 ################################################################################
 ## 					EDITOR BUTTONS/LABELS
 ################################################################################
@@ -16,7 +17,7 @@ func _ready() -> void:
 			child.queue_free()
 
 
-func add_button(icon: Texture, label:String, tooltip: String, placement:int) -> Button:
+func add_button(icon: Texture, label: String, tooltip: String, placement: int) -> Button:
 	var button := Button.new()
 	button.icon = icon
 	button.text = label

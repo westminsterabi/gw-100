@@ -10,6 +10,7 @@ var editor_file_dialog: EditorFileDialog
 
 @onready var sidebar := %Sidebar as DialogicSidebar
 
+
 func _ready() -> void:
 	if get_parent() is SubViewport:
 		return
@@ -45,7 +46,7 @@ func _ready() -> void:
 
 
 func _on_sidebar_toggled(sidebar_shown: bool) -> void:
-	var h_split := (%HSplit as HSplitContainer)
+	var h_split := %HSplit as HSplitContainer
 	if sidebar_shown:
 		h_split.dragger_visibility = SplitContainer.DRAGGER_VISIBLE
 		h_split.split_offset = 150
@@ -58,17 +59,28 @@ func _on_sidebar_toggled(sidebar_shown: bool) -> void:
 
 func update_theme_additions() -> void:
 	var scale := DialogicUtil.get_editor_scale()
-	add_theme_stylebox_override("panel", DCSS.inline({
-		"background": get_theme_color("base_color", "Editor"),
-		"padding":
-		[5 * scale, 5 * scale],
-		}))
-	var holder_panel := (DCSS.inline({
-		"border-radius": 5,
-		"background": get_theme_color("dark_color_2", "Editor"),
-		"padding":
-		[5 * scale, 5 * scale],
-		}))
+	add_theme_stylebox_override(
+		"panel",
+		(
+			DCSS
+			. inline(
+				{
+					"background": get_theme_color("base_color", "Editor"),
+					"padding": [5 * scale, 5 * scale],
+				}
+			)
+		)
+	)
+	var holder_panel := (
+		DCSS
+		. inline(
+			{
+				"border-radius": 5,
+				"background": get_theme_color("dark_color_2", "Editor"),
+				"padding": [5 * scale, 5 * scale],
+			}
+		)
+	)
 
 	holder_panel.border_width_top = 0
 	holder_panel.corner_radius_top_left = 0
@@ -132,7 +144,9 @@ func update_theme_additions() -> void:
 	new_theme.set_stylebox("panel", "DialogicPanelB", side_panel)
 
 	new_theme.set_type_variation("DialogicTabs", "TabBar")
-	new_theme.set_color("icon_selected_color", "DialogicTabs", get_theme_color("accent_color", "Editor"))
+	new_theme.set_color(
+		"icon_selected_color", "DialogicTabs", get_theme_color("accent_color", "Editor")
+	)
 	var selected_tab: StyleBoxFlat = get_theme_stylebox("tab_selected", "TabBar").duplicate()
 	selected_tab.bg_color = get_theme_color("background", "Editor")
 	new_theme.set_stylebox("tab_selected", "DialogicTabs", selected_tab)
@@ -177,7 +191,9 @@ func update_theme_additions() -> void:
 	new_theme.set_stylebox("disabled", "DialogicEventEdit", disabled_edit)
 
 	new_theme.set_type_variation("DialogicHintText", "Label")
-	new_theme.set_color("font_color", "DialogicHintText", get_theme_color("readonly_color", "Editor"))
+	new_theme.set_color(
+		"font_color", "DialogicHintText", get_theme_color("readonly_color", "Editor")
+	)
 	new_theme.set_font("font", "DialogicHintText", get_theme_font("doc_italic", "EditorFonts"))
 
 	new_theme.set_type_variation("DialogicHintText2", "Label")
@@ -188,13 +204,17 @@ func update_theme_additions() -> void:
 
 	new_theme.set_type_variation("DialogicSection", "Label")
 	new_theme.set_font("font", "DialogicSection", get_theme_font("main_msdf", "EditorFonts"))
-	new_theme.set_color("font_color", "DialogicSection", get_theme_color("property_color_z", "Editor"))
+	new_theme.set_color(
+		"font_color", "DialogicSection", get_theme_color("property_color_z", "Editor")
+	)
 	new_theme.set_font_size(
 		"font_size", "DialogicSection", get_theme_font_size("doc_size", "EditorFonts")
 	)
 
 	new_theme.set_type_variation("DialogicSettingsSection", "DialogicSection")
-	new_theme.set_font("font", "DialogicSettingsSection", get_theme_font("main_msdf", "EditorFonts"))
+	new_theme.set_font(
+		"font", "DialogicSettingsSection", get_theme_font("main_msdf", "EditorFonts")
+	)
 	new_theme.set_color(
 		"font_color", "DialogicSettingsSection", get_theme_color("property_color_z", "Editor")
 	)
@@ -203,49 +223,73 @@ func update_theme_additions() -> void:
 	)
 
 	new_theme.set_type_variation("DialogicSectionBig", "DialogicSection")
-	new_theme.set_color("font_color", "DialogicSectionBig", get_theme_color("accent_color", "Editor"))
+	new_theme.set_color(
+		"font_color", "DialogicSectionBig", get_theme_color("accent_color", "Editor")
+	)
 	new_theme.set_font_size(
 		"font_size", "DialogicSectionBig", get_theme_font_size("doc_title_size", "EditorFonts")
 	)
 
 	new_theme.set_type_variation("DialogicLink", "LinkButton")
-	new_theme.set_color("font_hover_color", "DialogicLink", get_theme_color("warning_color", "Editor"))
+	new_theme.set_color(
+		"font_hover_color", "DialogicLink", get_theme_color("warning_color", "Editor")
+	)
 
 	new_theme.set_type_variation("DialogicMegaSeparator", "HSeparator")
-	new_theme.set_stylebox("separator", "DialogicMegaSeparator",
-				DCSS.inline({
+	(
+		new_theme
+		. set_stylebox(
+			"separator",
+			"DialogicMegaSeparator",
+			(
+				DCSS
+				. inline(
+					{
 						"border-radius": 10,
 						"border": 0,
 						"background": get_theme_color("accent_color", "Editor"),
 						"padding": [5, 5],
-					})
+					}
 				)
+			)
+		)
+	)
 	new_theme.set_constant("separation", "DialogicMegaSeparator", 50)
 
 	new_theme.set_type_variation("DialogicTextEventTextEdit", "CodeEdit")
 	var editor_settings := EditorInterface.get_editor_settings()
-	var text_panel := DCSS.inline({
+	var text_panel := (
+		DCSS
+		. inline(
+			{
 				"border-radius": 8,
 				"background":
 				editor_settings.get_setting("text_editor/theme/highlighting/background_color").lerp(
 					editor_settings.get_setting("text_editor/theme/highlighting/text_color"), 0.05
 				),
 				"padding": [8, 8],
-			})
+			}
+		)
+	)
 	text_panel.content_margin_bottom = 5
 	text_panel.content_margin_left = 13
 	new_theme.set_stylebox("normal", "DialogicTextEventTextEdit", text_panel)
 
-	var event_field_group_panel := DCSS.inline({
-		'border-radius': 8,
-		"border":1,
-		"padding":2,
-		"boder-color": get_theme_color("property_color", "Editor"),
-		"background":"none"})
+	var event_field_group_panel := DCSS.inline(
+		{
+			"border-radius": 8,
+			"border": 1,
+			"padding": 2,
+			"boder-color": get_theme_color("property_color", "Editor"),
+			"background": "none"
+		}
+	)
 	new_theme.set_type_variation("DialogicEventEditGroup", "PanelContainer")
 	new_theme.set_stylebox("panel", "DialogicEventEditGroup", event_field_group_panel)
 
-	new_theme.set_icon('Plugin', 'Dialogic', load("res://addons/dialogic/Editor/Images/plugin-icon.svg"))
+	new_theme.set_icon(
+		"Plugin", "Dialogic", load("res://addons/dialogic/Editor/Images/plugin-icon.svg")
+	)
 
 	theme = new_theme
 
@@ -295,14 +339,15 @@ func swap_to_embedded_editor() -> void:
 
 
 func godot_file_dialog(
-		callable: Callable, filter: String, mode := EditorFileDialog.FILE_MODE_OPEN_FILE,
-		window_title := "Save",
-		current_file_name := "New_File",
-		saving_something := false,
-		extra_message: String = "",
-		current_dir := "",
-		) -> EditorFileDialog:
-
+	callable: Callable,
+	filter: String,
+	mode := EditorFileDialog.FILE_MODE_OPEN_FILE,
+	window_title := "Save",
+	current_file_name := "New_File",
+	saving_something := false,
+	extra_message: String = "",
+	current_dir := "",
+) -> EditorFileDialog:
 	for connection in editor_file_dialog.file_selected.get_connections():
 		editor_file_dialog.file_selected.disconnect(connection.callable)
 	for connection in editor_file_dialog.files_selected.get_connections():
@@ -339,7 +384,9 @@ func godot_file_dialog(
 		else:
 			custom_current_dir = true
 			for type in current_dir.split(","):
-				editor_file_dialog.current_dir = DialogicUtil.get_editor_setting("latest_dir_"+type.strip_edges(), "")
+				editor_file_dialog.current_dir = DialogicUtil.get_editor_setting(
+					"latest_dir_" + type.strip_edges(), ""
+				)
 				if editor_file_dialog.current_dir != "res://":
 					break
 	@warning_ignore("incompatible_ternary")
@@ -357,11 +404,10 @@ func godot_file_dialog(
 		editor_file_dialog.get_meta("info_message_label").hide()
 	editor_file_dialog.popup_centered_ratio(0.6)
 
-
 	return editor_file_dialog
 
 
-func _on_file_dialog_selected(file:Variant) -> void:
+func _on_file_dialog_selected(file: Variant) -> void:
 	var dir_types: String = editor_file_dialog.get_meta("current_dir_type", "")
 	if not dir_types:
 		return
@@ -370,4 +416,4 @@ func _on_file_dialog_selected(file:Variant) -> void:
 		new_path = file.get_base_dir()
 
 	for type in dir_types.split(","):
-		DialogicUtil.set_editor_setting("latest_dir_"+type.strip_edges(), new_path)
+		DialogicUtil.set_editor_setting("latest_dir_" + type.strip_edges(), new_path)

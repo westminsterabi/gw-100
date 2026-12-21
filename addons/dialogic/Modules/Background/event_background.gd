@@ -27,10 +27,16 @@ extends DialogicEvent
 @export var await_transition := false
 
 ## Helpers for visual editor
-enum ArgumentTypes {IMAGE, COLOR, STRING}
+enum ArgumentTypes { IMAGE, COLOR, STRING }
 var _arg_type := ArgumentTypes.IMAGE:
 	get:
-		if argument == "res://" or (argument.begins_with("res://") and argument.get_extension().to_lower() in ["png", "svg", "jpg", "jpeg"]):
+		if (
+			argument == "res://"
+			or (
+				argument.begins_with("res://")
+				and argument.get_extension().to_lower() in ["png", "svg", "jpg", "jpeg"]
+			)
+		):
 			return ArgumentTypes.IMAGE
 		elif argument.begins_with("#") and argument.is_valid_html_color():
 			return ArgumentTypes.COLOR
@@ -43,7 +49,7 @@ var _arg_type := ArgumentTypes.IMAGE:
 			argument = ""
 		elif value == ArgumentTypes.COLOR:
 			if not (argument.is_valid_html_color() and argument.begins_with("#")):
-				argument = "#"+Color.BLACK.to_html()
+				argument = "#" + Color.BLACK.to_html()
 		elif value == ArgumentTypes.IMAGE:
 			if ResourceLoader.exists(argument.strip_edges()):
 				argument = argument.strip_edges()
@@ -58,10 +64,10 @@ var _color_arg := Color():
 	set(c):
 		_color_arg = c
 		if _arg_type == ArgumentTypes.COLOR:
-			argument = "#"+c.to_html()
+			argument = "#" + c.to_html()
 
-enum SceneTypes {DEFAULT, CUSTOM}
-var _scene_type := SceneTypes.DEFAULT :
+enum SceneTypes { DEFAULT, CUSTOM }
+var _scene_type := SceneTypes.DEFAULT:
 	get:
 		if scene.is_empty():
 			return _scene_type
@@ -74,6 +80,7 @@ var _scene_type := SceneTypes.DEFAULT :
 
 #region EXECUTION
 ################################################################################
+
 
 func _execute() -> void:
 	var final_fade_duration := fade
@@ -89,24 +96,26 @@ func _execute() -> void:
 
 	finish()
 
-#endregion
 
+#endregion
 
 #region INITIALIZE
 ################################################################################
 
+
 func _init() -> void:
 	event_name = "Background"
 	event_description = "Shows or hides a background image or scene."
-	set_default_color('Color8')
+	set_default_color("Color8")
 	event_category = "Visuals"
 	event_sorting_index = 0
 
-#endregion
 
+#endregion
 
 #region SAVE & LOAD
 ################################################################################
+
 
 func get_shortcode() -> String:
 	return "background"
@@ -115,89 +124,122 @@ func get_shortcode() -> String:
 func get_shortcode_parameters() -> Dictionary:
 	return {
 		#param_name 	: property_info
-		"scene" 		: {"property": "scene", 			"default": "", "ext_file":true},
-		"arg" 			: {"property": "argument", 			"default": "", "ext_file":true},
-		"fade" 			: {"property": "fade", 				"default": 0},
-		"transition"	: {"property": "transition",		"default": "",
-									"suggestions": get_transition_suggestions},
-		"wait": 		{"property": "await_transition",	"default": false}
+		"scene": {"property": "scene", "default": "", "ext_file": true},
+		"arg": {"property": "argument", "default": "", "ext_file": true},
+		"fade": {"property": "fade", "default": 0},
+		"transition":
+		{"property": "transition", "default": "", "suggestions": get_transition_suggestions},
+		"wait": {"property": "await_transition", "default": false}
 	}
 
-#endregion
 
+#endregion
 
 #region EDITOR REPRESENTATION
 ################################################################################
 
+
 func build_event_editor() -> void:
-	add_header_edit('_scene_type', ValueType.FIXED_OPTIONS, {
-		'left_text' :'Show',
-		'options': [
-			{
-				'label': 'Background',
-				'value': SceneTypes.DEFAULT,
-				'icon': ["GuiRadioUnchecked", "EditorIcons"]
-			},
-			{
-				'label': 'Scene',
-				'value': SceneTypes.CUSTOM,
-				'icon': ["PackedScene", "EditorIcons"]
-			}
-		]})
+	add_header_edit(
+		"_scene_type",
+		ValueType.FIXED_OPTIONS,
+		{
+			"left_text": "Show",
+			"options":
+			[
+				{
+					"label": "Background",
+					"value": SceneTypes.DEFAULT,
+					"icon": ["GuiRadioUnchecked", "EditorIcons"]
+				},
+				{
+					"label": "Scene",
+					"value": SceneTypes.CUSTOM,
+					"icon": ["PackedScene", "EditorIcons"]
+				}
+			]
+		}
+	)
 	#add_header_label("from file", "_scene_type == SceneTypes.DEFAULT")
-	add_header_edit("scene", ValueType.FILE,
-			{'file_filter':'*.tscn, *.scn; Scene Files',
-			'placeholder': "Custom scene",
-			'editor_icon': ["PackedScene", "EditorIcons"],
+	add_header_edit(
+		"scene",
+		ValueType.FILE,
+		{
+			"file_filter": "*.tscn, *.scn; Scene Files",
+			"placeholder": "Custom scene",
+			"editor_icon": ["PackedScene", "EditorIcons"],
 			"type": "BackgroundScene, Background, Scene, Asset",
-			}, '_scene_type == SceneTypes.CUSTOM')
-	add_header_edit('_arg_type', ValueType.FIXED_OPTIONS, {
-		'left_text' : 'with',
-		'options': [
-			{
-				'label': 'Image',
-				'value': ArgumentTypes.IMAGE,
-				'icon': ["Image", "EditorIcons"]
-			},
-			{
-				'label': 'Color',
-				'value': ArgumentTypes.COLOR,
-				'icon': ["Color", "EditorIcons"]
-			},
-			{
-				'label': 'Argument',
-				'value': ArgumentTypes.STRING,
-				'icon': ["String", "EditorIcons"]
-			}
-		]})
-	add_header_edit('argument', ValueType.FILE,
-			{'file_filter':'*.jpg, *.jpeg, *.png, *.webp, *.tga, *svg, *.bmp, *.dds, *.exr, *.hdr; Supported Image Files',
-			'placeholder': "No Image",
-			'editor_icon': ["Image", "EditorIcons"],
-			"type":"BackgroundImage, Background, Image, Asset",
-			},
-			'_arg_type == ArgumentTypes.IMAGE')
-	add_header_edit('_color_arg', ValueType.COLOR, {}, '_arg_type == ArgumentTypes.COLOR')
-	add_header_edit('argument', ValueType.SINGLELINE_TEXT, {}, '_arg_type == ArgumentTypes.STRING')
+		},
+		"_scene_type == SceneTypes.CUSTOM"
+	)
+	add_header_edit(
+		"_arg_type",
+		ValueType.FIXED_OPTIONS,
+		{
+			"left_text": "with",
+			"options":
+			[
+				{"label": "Image", "value": ArgumentTypes.IMAGE, "icon": ["Image", "EditorIcons"]},
+				{"label": "Color", "value": ArgumentTypes.COLOR, "icon": ["Color", "EditorIcons"]},
+				{
+					"label": "Argument",
+					"value": ArgumentTypes.STRING,
+					"icon": ["String", "EditorIcons"]
+				}
+			]
+		}
+	)
+	add_header_edit(
+		"argument",
+		ValueType.FILE,
+		{
+			"file_filter":
+			"*.jpg, *.jpeg, *.png, *.webp, *.tga, *svg, *.bmp, *.dds, *.exr, *.hdr; Supported Image Files",
+			"placeholder": "No Image",
+			"editor_icon": ["Image", "EditorIcons"],
+			"type": "BackgroundImage, Background, Image, Asset",
+		},
+		"_arg_type == ArgumentTypes.IMAGE"
+	)
+	add_header_edit("_color_arg", ValueType.COLOR, {}, "_arg_type == ArgumentTypes.COLOR")
+	add_header_edit("argument", ValueType.SINGLELINE_TEXT, {}, "_arg_type == ArgumentTypes.STRING")
 
-	add_body_edit("argument", ValueType.IMAGE_PREVIEW, {'left_text':'Preview:'},
-		'(_arg_type == ArgumentTypes.IMAGE) and !argument.is_empty()')
-	add_body_line_break('(_arg_type == ArgumentTypes.IMAGE) and !argument.is_empty()')
+	add_body_edit(
+		"argument",
+		ValueType.IMAGE_PREVIEW,
+		{"left_text": "Preview:"},
+		"(_arg_type == ArgumentTypes.IMAGE) and !argument.is_empty()"
+	)
+	add_body_line_break("(_arg_type == ArgumentTypes.IMAGE) and !argument.is_empty()")
 
-	add_body_edit("transition", ValueType.DYNAMIC_OPTIONS,
-			{'left_text':'Transition:',
-			'empty_text':'Simple Fade',
-			'suggestions_func':get_transition_suggestions,
-			'editor_icon':["PopupMenu", "EditorIcons"]})
-	add_body_edit("fade", ValueType.NUMBER, {'left_text':'Fade time:'})
-	add_body_edit("await_transition", ValueType.BOOL, {'left_text':'Await Fade:', "tooltip":"If true, will wait for the duration of the transition before continuing."})
+	add_body_edit(
+		"transition",
+		ValueType.DYNAMIC_OPTIONS,
+		{
+			"left_text": "Transition:",
+			"empty_text": "Simple Fade",
+			"suggestions_func": get_transition_suggestions,
+			"editor_icon": ["PopupMenu", "EditorIcons"]
+		}
+	)
+	add_body_edit("fade", ValueType.NUMBER, {"left_text": "Fade time:"})
+	add_body_edit(
+		"await_transition",
+		ValueType.BOOL,
+		{
+			"left_text": "Await Fade:",
+			"tooltip": "If true, will wait for the duration of the transition before continuing."
+		}
+	)
 
 
-func get_transition_suggestions(_filter:String="") -> Dictionary:
+func get_transition_suggestions(_filter: String = "") -> Dictionary:
 	var transitions := DialogicResourceUtil.list_special_resources("BackgroundTransition")
 	var suggestions := {}
 	for i in transitions:
-		suggestions[DialogicUtil.pretty_name(i)] = {'value': DialogicUtil.pretty_name(i), 'editor_icon': ["PopupMenu", "EditorIcons"]}
+		suggestions[DialogicUtil.pretty_name(i)] = {
+			"value": DialogicUtil.pretty_name(i), "editor_icon": ["PopupMenu", "EditorIcons"]
+		}
 	return suggestions
 
 #endregion

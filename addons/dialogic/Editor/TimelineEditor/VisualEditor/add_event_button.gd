@@ -18,11 +18,13 @@ func _ready() -> void:
 	if get_parent() is SubViewport:
 		return
 
-	custom_minimum_size = Vector2(get_theme_font("font", "Label").get_string_size(text).x+35,30) * DialogicUtil.get_editor_scale()
+	custom_minimum_size = (
+		Vector2(get_theme_font("font", "Label").get_string_size(text).x + 35, 30)
+		* DialogicUtil.get_editor_scale()
+	)
 
 	add_theme_color_override("font_color", get_theme_color("font_color", "Editor"))
 	add_theme_color_override("font_color_hover", get_theme_color("accent_color", "Editor"))
-
 
 	var tooltip_box := StyleBoxFlat.new()
 	tooltip_box.bg_color = get_theme_color("background", "Editor")
@@ -43,7 +45,7 @@ func apply_base_button_style() -> void:
 	set_color(resource.event_color)
 
 
-func set_color(color:Color) -> void:
+func set_color(color: Color) -> void:
 	var style := get_theme_stylebox("normal", "Button")
 	style.border_color = color
 	add_theme_stylebox_override("normal", style)
@@ -51,12 +53,12 @@ func set_color(color:Color) -> void:
 	style.border_color = color
 	add_theme_stylebox_override("hover", style)
 
-	var tooltip_box : StyleBoxFlat = theme.get_stylebox("panel", "TooltipPanel")
+	var tooltip_box: StyleBoxFlat = theme.get_stylebox("panel", "TooltipPanel")
 	tooltip_box.border_color = color
 	theme.set_stylebox("panel", "TooltipPanel", tooltip_box)
 
 
-func toggle_name(on:= false) -> void:
+func toggle_name(on := false) -> void:
 	if not on:
 		text = ""
 		custom_minimum_size = Vector2(40, 40) * DialogicUtil.get_editor_scale()
@@ -68,7 +70,10 @@ func toggle_name(on:= false) -> void:
 		add_theme_stylebox_override("hover", style)
 	else:
 		text = visible_name
-		custom_minimum_size = Vector2(get_theme_font("font", "Label").get_string_size(text).x+35,30) * DialogicUtil.get_editor_scale()
+		custom_minimum_size = (
+			Vector2(get_theme_font("font", "Label").get_string_size(text).x + 35, 30)
+			* DialogicUtil.get_editor_scale()
+		)
 		apply_base_button_style()
 
 
@@ -81,5 +86,5 @@ func _make_custom_tooltip(for_text: String) -> Object:
 	rtl.bbcode_enabled = true
 	rtl.text = "[b]{0}[/b]\n{1}".format(Array(for_text.split("\n", false, 2)))
 	rtl.fit_content = true
-	rtl.custom_minimum_size.x = 300*DialogicUtil.get_editor_scale()
+	rtl.custom_minimum_size.x = 300 * DialogicUtil.get_editor_scale()
 	return rtl

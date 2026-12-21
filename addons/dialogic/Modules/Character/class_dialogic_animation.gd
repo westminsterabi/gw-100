@@ -3,7 +3,7 @@ extends Node
 
 ## Class that can be used to animate portraits. Can be extended to create animations.
 
-enum AnimationType {IN=1, OUT=2, ACTION=3, CROSSFADE=4}
+enum AnimationType { IN = 1, OUT = 2, ACTION = 3, CROSSFADE = 4 }
 
 signal finished_once
 signal finished
@@ -22,7 +22,7 @@ var base_scale: Vector2
 
 ## Used to repeate the animation for a number of times.
 var repeats: int
-var repeat_forever : bool = false
+var repeat_forever: bool = false
 
 ## If `true`, the animation will be reversed.
 ## This must be implemented by each animation or it will have no effect.
