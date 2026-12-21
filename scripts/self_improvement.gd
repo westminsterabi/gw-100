@@ -12,7 +12,7 @@ var resolution_scene: Control
 
 var world_state: WorldState
 
-var DATE_TEMP: String = "Meetup with Mars in %s me-days!"
+var date_string_template: String = "Meetup with Mars in %s me-days!"
 var INCREMENT: int = 1
 
 var mutex: Mutex 
@@ -23,6 +23,7 @@ var num_events: int
 var events: Array
 var next_event: WorldEvent
 var tutorial_active: bool = true
+var ended: bool 
 
 var debug: bool
 
@@ -32,6 +33,17 @@ var debug: bool
 @export var pollution_threshold: int 
 @export var warming_threshold: int
 @export var capitalism_threshold: int
+
+var progress_bars: Node
+
+# bounding box for generating events 
+var X_BOUND_LOWER: int = 448
+var X_BOUND_UPPER: int = 725
+var Y_BOUND_LOWER: int = 128
+var Y_BOUND_UPPER: int = 375
+
+var X_EVENT_MARGIN: int = 128
+var Y_EVENT_MARGIN: int = 64
 
 signal end_self_improvement
 
@@ -53,11 +65,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if world_state.days_left <= 0: 
-		_finish()
+		if not ended:
+			_finish_self_improvement()
 		return
 	_update_ui()
-	if tutorial_active: 
-		return
 	_maybe_advance_events()
 
 func _configure_debug_timer():
@@ -72,6 +83,7 @@ func _set_up_world_state_and_events():
 	_maybe_advance_events()
 	
 func reset():
+	ended = false
 	_set_up_world_state_and_events()
 
 func _start_mini_tutorial():
@@ -95,23 +107,29 @@ func _end_tutorial(_fixed_crisis: bool):
 	$Timer.start()
 	
 func check_coords(generated_coords: Vector2) -> bool:
+	# before spawning a new alert, make sure it's not on top of another one
 	var active_alerts = $Alerts.get_children()
 	for child in active_alerts:
 		var x_in_margin: bool = false
 		var y_in_margin: bool = false
 		var global_pos: Vector2 = child.global_position
-		if generated_coords.x > global_pos.x -128 and generated_coords.x < global_pos.x + 128:
+		
+		var x_lower_bound = global_pos.x - X_EVENT_MARGIN
+		var x_upper_bound = global_pos.x + X_EVENT_MARGIN
+		var y_lower_bound = global_pos.y - Y_EVENT_MARGIN
+		var y_upper_bound = global_pos.y + Y_EVENT_MARGIN
+		
+		if generated_coords.x > x_lower_bound and generated_coords.x < x_upper_bound: 
 			x_in_margin = true
-		if generated_coords.y > global_pos.y - 64 and generated_coords.y < global_pos.y + 64:
+		if generated_coords.y > y_lower_bound and generated_coords.y < y_upper_bound: 
 			y_in_margin = true
 		if x_in_margin and y_in_margin:
 			return false
-		
 	return true
 
 func gen_random_coords() -> Vector2: 
-	var x_coord = randi_range(448, 725)
-	var y_coord = randi_range(128, 375)
+	var x_coord = randi_range(X_BOUND_LOWER, X_BOUND_UPPER)
+	var y_coord = randi_range(Y_BOUND_LOWER, X_BOUND_UPPER)
 	return Vector2(x_coord, y_coord)
 	
 # Ending
@@ -123,9 +141,11 @@ func _evaluate_progress():
 	var met_pollution_thresh = pollution_level < pollution_threshold
 	var met_capitalism_thresh = capitalism_level < capitalism_threshold
 	var met_warming_thresh = warming_level < warming_threshold
+	
 	if met_capitalism_thresh and met_pollution_thresh and met_warming_thresh: 
 		Dialogic.VAR.improved_self = true
 		return
+		
 	var max_level = max(pollution_level, capitalism_level, warming_level)
 	if max_level == pollution_level: 
 		Dialogic.VAR.failed_pollution_highest = true
@@ -137,7 +157,8 @@ func _evaluate_progress():
 		Dialogic.VAR.failed_climate_highest = true
 		return
 
-func _finish():
+func _finish_self_improvement():
+	ended = true
 	_evaluate_progress()
 	end_self_improvement.emit()
 	$Timer.stop()
@@ -145,19 +166,21 @@ func _finish():
 # Event State Management
 
 func _maybe_advance_events():
+	# if we're out of events, just return
 	if next_event == null:
 		return
 	var next_event_appear_date: int = next_event.appear_date
 	var next_event_disappear_date: int = next_event.disappear_date
+	# if the next event is on or before today, spawn it
 	if next_event_appear_date >= world_state.days_left:
 		# if the event has passed, just skip it
 		if next_event_disappear_date <= world_state.days_left:
-			var coords
+			var proposed_coords
 			var coords_are_good = false
 			while not coords_are_good:
-				coords = gen_random_coords()
-				coords_are_good = check_coords(coords)
-			_spawn_crisis(next_event, coords)
+				proposed_coords = gen_random_coords()
+				coords_are_good = check_coords(proposed_coords)
+			_spawn_crisis(next_event, proposed_coords)
 		_stage_next_event()	
 
 func _stage_next_event():
@@ -177,12 +200,13 @@ func _spawn_crisis(event_dict: WorldEvent, coords: Vector2):
 	$Alerts.add_child(alert_node)
 
 func _update_bars():
-	$UI/ProgressBars/Temp.value = world_state.levels_map[world_state.qualities.WARMING]
-	$UI/ProgressBars/Capitalism.value = world_state.levels_map[world_state.qualities.CAPITALISM]
-	$UI/ProgressBars/Pollution.value = world_state.levels_map[world_state.qualities.POLLUTION]
+	progress_bars = $UI/ProgressBars
+	progress_bars.get_node("Temp").value = world_state.get_warming_level()
+	progress_bars.get_node("Capitalism").value = world_state.get_capitalism_level()
+	progress_bars.get_node("Pollution").value = world_state.get_warming_level()
 	
 func _update_ui_date():
-	$UI/Date.text = (DATE_TEMP % world_state.days_left)
+	$UI/Date.text = (date_string_template % world_state.days_left)
 
 func _update_ui():
 	_update_bars()
@@ -201,9 +225,6 @@ func _on_timer_timeout() -> void:
 	if world_state.days_left >= 0:
 		advance_time()
 		$Timer.start()
-
-func start_timer():
-	$Timer.start()
 
 # Resolution Dialog Handlers
 

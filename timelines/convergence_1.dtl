@@ -40,8 +40,7 @@ mars: I'll make you a deal. You work on your pollution, and your climate, and yo
 earth (Earth-happy): It's a date!
 mars: It’s explicitly not a date. Not that it’ll never be a date, but for now, it's just… an event on the calendar.
 earth (Earth-content): It’s an event on the calendar!
-leave mars
-update earth center [move_time="1.0"]
 label skip
+leave mars
+leave earth
 [signal arg="enter_self_improvement"]
-leave earth [animation="Instant Out"]
