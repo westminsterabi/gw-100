@@ -18,6 +18,7 @@ var climate_adjustment: int
 var pollution_adjustment: int
 var capitalism_adjustment: int
 
+
 func setup_from_dict(event_dict: Dictionary):
 	event_title = event_dict[TITLE_KEY]
 	event_body = event_dict[BODY_KEY]
