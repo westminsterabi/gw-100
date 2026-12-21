@@ -22,7 +22,6 @@ func _init() -> void:
 #region ACTIVATION & EDITOR SETUP
 ################################################################################
 
-
 ## Activation & Editor Setup
 func _enable_plugin() -> void:
 	add_dialogic_default_action()
@@ -40,7 +39,7 @@ func _enter_tree() -> void:
 	EditorInterface.get_editor_main_screen().add_child(editor_view)
 	_make_visible(false)
 
-	var export_plugin: EditorExportPlugin = load(EDITOR_EXPORT_PLUGIN).new()
+	var export_plugin : EditorExportPlugin = load(EDITOR_EXPORT_PLUGIN).new()
 	add_export_plugin(export_plugin)
 
 	inspector_plugin = load(PLUGIN_INSPECTOR_PATH).new()
@@ -54,12 +53,11 @@ func _exit_tree() -> void:
 	if inspector_plugin:
 		remove_inspector_plugin(inspector_plugin)
 
-
 #endregion
+
 
 #region PLUGIN_INFO
 ################################################################################
-
 
 func _has_main_screen() -> bool:
 	return true
@@ -72,15 +70,14 @@ func _get_plugin_name() -> String:
 func _get_plugin_icon() -> Texture2D:
 	return load(PLUGIN_ICON_PATH)
 
-
 #endregion
+
 
 #region EDITOR INTERACTION
 ################################################################################
 
-
 ## Editor Interaction
-func _make_visible(visible: bool) -> void:
+func _make_visible(visible:bool) -> void:
 	if not editor_view:
 		return
 
@@ -98,7 +95,7 @@ func _save_external_data() -> void:
 		editor_view.editors_manager.save_current_resource()
 
 
-func _get_unsaved_status(for_scene: String) -> String:
+func _get_unsaved_status(for_scene:String) -> String:
 	if for_scene.is_empty():
 		_save_external_data()
 	return ""
@@ -122,12 +119,11 @@ func _edit(object) -> void:
 func _editor_view_and_manager_exist() -> bool:
 	return editor_view and editor_view.editors_manager
 
-
 #endregion
+
 
 #region PROJECT SETUP
 ################################################################################
-
 
 ## Special Setup/Updates
 ## Methods that adds a dialogic_default_action if non exists
@@ -148,15 +144,8 @@ func add_dialogic_default_action() -> void:
 	var input_controller: InputEventJoypadButton = InputEventJoypadButton.new()
 	input_controller.button_index = JOY_BUTTON_A
 
-	ProjectSettings.set_setting(
-		"input/dialogic_default_action",
-		{
-			"deadzone": 0.5,
-			"events": [input_enter, input_left_click, input_space, input_x, input_controller]
-		}
-	)
+	ProjectSettings.set_setting("input/dialogic_default_action", {"deadzone":0.5, "events":[input_enter, input_left_click, input_space, input_x, input_controller]})
 	ProjectSettings.save()
-
 
 # Create cache when project is compiled
 func _build() -> bool:

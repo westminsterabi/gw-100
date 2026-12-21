@@ -3,7 +3,6 @@ extends PopupMenu
 
 var current_event: Node = null
 
-
 func _ready() -> void:
 	if owner.get_parent() is SubViewport:
 		return

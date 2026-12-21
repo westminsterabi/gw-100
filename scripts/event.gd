@@ -1,4 +1,3 @@
-# a convenience dataclass to hold event data
 class_name WorldEvent
 
 const TITLE_KEY: String = "event"
@@ -18,7 +17,6 @@ var disappear_date: int
 var climate_adjustment: int
 var pollution_adjustment: int
 var capitalism_adjustment: int
-
 
 func setup_from_dict(event_dict: Dictionary):
 	event_title = event_dict[TITLE_KEY]

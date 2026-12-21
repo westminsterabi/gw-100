@@ -3,6 +3,7 @@ extends DialogicSubsystem
 ##
 ## This subsystem can be accessed via GDScript: `Dialogic.Inputs`.
 
+
 ## Emitted when [method handle_input] is activated.
 ## You can listen to this and set [member action_was_consumed] to `true`
 ## to use the input and stop dialogic from using it further.
@@ -39,12 +40,10 @@ var manual_advance: DialogicManualAdvance = null
 @export_group("State")
 @export var manual_advance_info := {
 	DialogicManualAdvance.ENABLED_STATE_KEY: true,
-	DialogicManualAdvance.DISABLED_UNTIL_NEXT_EVENT_STATE_KEY: false
-}
+	DialogicManualAdvance.DISABLED_UNTIL_NEXT_EVENT_STATE_KEY: false}
 
 #region SUBSYSTEM METHODS
 ################################################################################
-
 
 func _clear_state(_clear_flag := DialogicGameHandler.ClearFlags.FULL_CLEAR) -> void:
 	if not is_node_ready():
@@ -72,9 +71,7 @@ func _post_install() -> void:
 	auto_advance = DialogicAutoAdvance.new()
 	manual_advance = DialogicManualAdvance.new()
 
-	dialogic.Settings.connect_to_change(
-		"autoadvance_delay_modifier", auto_advance._update_autoadvance_delay_modifier
-	)
+	dialogic.Settings.connect_to_change("autoadvance_delay_modifier", auto_advance._update_autoadvance_delay_modifier)
 	auto_skip.toggled.connect(_on_autoskip_toggled)
 	auto_skip._init()
 	add_child(input_block_timer)
@@ -83,9 +80,9 @@ func _post_install() -> void:
 
 #endregion
 
+
 #region MAIN METHODS
 ################################################################################
-
 
 ## This method is called when the dialogic action is called.
 ## You can call it yourself if you want to simulate a click. [br][br]
@@ -99,15 +96,18 @@ func handle_input() -> void:
 
 	if not action_was_consumed:
 		# We want to stop auto-advancing that cancels on user inputs.
-		if auto_advance.is_enabled() and auto_advance.enabled_until_user_input:
+		if (auto_advance.is_enabled()
+			and auto_advance.enabled_until_user_input):
 			auto_advance.enabled_until_user_input = false
 			action_was_consumed = true
 
 		# We want to stop auto-skipping if it's enabled, we are listening
 		# to user inputs, and it's not instant skipping.
-		if auto_skip.disable_on_user_input and auto_skip.enabled:
+		if (auto_skip.disable_on_user_input
+		and auto_skip.enabled):
 			auto_skip.enabled = false
 			action_was_consumed = true
+
 
 	dialogic_action_priority.emit()
 
@@ -122,7 +122,7 @@ func handle_input() -> void:
 ## All non mouse based input is handled in here.
 ## Mouse based input is handled by the InputCatcher and Textbox nodes calling [method handle_node_gui_input].
 ## Calls [method handle_input].
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(event:InputEvent) -> void:
 	if is_input_pressed(event, true):
 		if event is InputEventMouse or event is InputEventScreenTouch:
 			return
@@ -132,13 +132,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Input is used for all mouse based inputs.
 ## If any DialogicInputNode is present this won't do anything (because that node handles MouseInput then).
-func _input(event: InputEvent) -> void:
+func _input(event:InputEvent) -> void:
 	if is_input_pressed(event):
 		if not event is InputEventMouse:
 			return
-		if get_tree().get_nodes_in_group("dialogic_input").any(
-			func(node): return node.is_visible_in_tree()
-		):
+		if get_tree().get_nodes_in_group("dialogic_input").any(func(node):return node.is_visible_in_tree()):
 			return
 		input_was_mouse_input = true
 		handle_input()
@@ -146,21 +144,14 @@ func _input(event: InputEvent) -> void:
 
 ## Used to quickly check whether the event is the input action that is setup.
 func is_input_pressed(event: InputEvent, exact := false) -> bool:
-	var action: String = ProjectSettings.get_setting(
-		_SETTING_INPUT_ACTION, _SETTING_INPUT_ACTION_DEFAULT
-	)
-	return (
-		(event is InputEventAction and event.action == action)
-		or Input.is_action_just_pressed(action, exact)
-	)
+	var action: String = ProjectSettings.get_setting(_SETTING_INPUT_ACTION, _SETTING_INPUT_ACTION_DEFAULT)
+	return (event is InputEventAction and event.action == action) or Input.is_action_just_pressed(action, exact)
 
 
 ## This is called from the `_gui_input` of the InputCatcher and DialogText nodes.
 ## Calls [method handle_input].
-func handle_node_gui_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed(
-		ProjectSettings.get_setting(_SETTING_INPUT_ACTION, _SETTING_INPUT_ACTION_DEFAULT)
-	):
+func handle_node_gui_input(event:InputEvent) -> void:
+	if Input.is_action_just_pressed(ProjectSettings.get_setting(_SETTING_INPUT_ACTION, _SETTING_INPUT_ACTION_DEFAULT)):
 		if event is InputEventMouseButton and event.pressed:
 			input_was_mouse_input = true
 			handle_input()
@@ -174,13 +165,15 @@ func is_input_blocked() -> bool:
 ## Blocks input for the given time. Dialogic does this at certain moments automatically,
 ## e.g. for a few milliseconds after text finishes revealing.
 ## You can call this yourself as well.
-func block_input(time := 0.1) -> void:
+func block_input(time:=0.1) -> void:
 	if time > 0:
 		input_block_timer.wait_time = max(time, input_block_timer.time_left)
 		input_block_timer.start()
 
 
+
 func _ready() -> void:
+
 	# We use the process method to count down the auto-start_autoskip_timer timer.
 	set_process(false)
 
@@ -191,12 +184,11 @@ func stop_timers() -> void:
 	input_block_timer.stop()
 	_auto_skip_timer_left = 0.0
 
-
 #endregion
+
 
 #region AUTO-SKIP
 ################################################################################
-
 
 ## This method will advance the timeline based on Auto-Skip settings.
 ## The state, whether Auto-Skip is enabled, is ignored.
@@ -226,16 +218,14 @@ func _process(delta: float) -> void:
 		autoskip_timer_finished.emit()
 		set_process(false)
 
-
 #endregion
 
 #region TEXT EFFECTS
 ################################################################################
 
-
 ## The input effect (`[input]`) stops the text until a dialogic input is recieved.
 ## On the surface this seems similar to [n+] but it works quite differently.
-func effect_input(_text_node: Control, skipped: bool, _argument: String) -> void:
+func effect_input(_text_node:Control, skipped:bool, _argument:String) -> void:
 	if skipped:
 		return
 	dialogic.Text.show_next_indicators()
@@ -246,7 +236,7 @@ func effect_input(_text_node: Control, skipped: bool, _argument: String) -> void
 
 ## The noskip effect (`[ns]`) disables skipping and manual advance for one event and enables autoadvance for one event.
 ## An argument can be given to control the timing of the autoadvance.
-func effect_noskip(text_node: Control, skipped: bool, argument: String) -> void:
+func effect_noskip(text_node:Control, skipped:bool, argument:String) -> void:
 	dialogic.Text.set_text_reveal_skippable(false, true)
 	manual_advance.disabled_until_next_event = true
 	effect_autoadvance(text_node, skipped, argument)
@@ -255,7 +245,7 @@ func effect_noskip(text_node: Control, skipped: bool, argument: String) -> void:
 ## The autoadvance effect (`[aa]` enables autoadvance for one event (while still allowing manual advance and skipping).
 ## An argument can be given to control the delay of the autoadvance.
 ## If the argument ends with `?` the effect will not enable auto-advance and only set the delay for an already enable auto advance.
-func effect_autoadvance(_text_node: Control, _skipped: bool, argument: String) -> void:
+func effect_autoadvance(_text_node: Control, _skipped:bool, argument:String) -> void:
 	if argument.ends_with("?"):
 		argument = argument.trim_suffix("?")
 	else:

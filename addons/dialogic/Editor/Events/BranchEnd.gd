@@ -14,7 +14,6 @@ var current_indent_level := 1
 
 var selected := false
 
-
 func _ready() -> void:
 	if get_parent() is SubViewport:
 		return
@@ -32,8 +31,7 @@ func visual_select() -> void:
 
 ## Called by the visual timeline editor
 func visual_deselect() -> void:
-	if !parent_node:
-		return
+	if !parent_node:return
 	selected = false
 	modulate = parent_node.resource.event_color.lerp(get_theme_color("font_color", "Editor"), 0.3)
 
@@ -44,8 +42,7 @@ func is_selected() -> bool:
 
 ## Called by the visual timeline editor
 func highlight() -> void:
-	if !parent_node:
-		return
+	if !parent_node:return
 	modulate = parent_node.resource.event_color.lerp(get_theme_color("font_color", "Editor"), 0.6)
 
 
@@ -64,18 +61,18 @@ func set_indent(indent: int) -> void:
 
 ## Called by the visual timeline editor if something was edited on the parent event block
 func parent_node_changed() -> void:
-	if parent_node and end_control and end_control.has_method("refresh"):
+	if parent_node and end_control and end_control.has_method('refresh'):
 		end_control.refresh()
 
 
 ## Called on creation if the parent event provides an end control
-func add_end_control(control: Control) -> void:
+func add_end_control(control:Control) -> void:
 	if !control:
 		return
 	add_child(control)
 	control.size_flags_vertical = SIZE_SHRINK_CENTER
 	if "parent_resource" in control:
 		control.parent_resource = parent_node.resource
-	if control.has_method("refresh"):
+	if control.has_method('refresh'):
 		control.refresh()
 	end_control = control

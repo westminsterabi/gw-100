@@ -5,10 +5,8 @@ extends DialogicSettingsPage
 func _get_title() -> String:
 	return "Modules"
 
-
 func _get_priority() -> int:
 	return 0
-
 
 func _is_feature_tab() -> bool:
 	return true
@@ -30,9 +28,7 @@ func _ready() -> void:
 	for i in %Filters.get_children():
 		i.add_theme_color_override("icon_pressed_color", i.get_theme_color("font_pressed_color"))
 		i.add_theme_color_override("icon_hover_color", i.get_theme_color("font_hover_color"))
-		i.add_theme_color_override(
-			"icon_hover_pressed_color", i.get_theme_color("font_hover_pressed_color")
-		)
+		i.add_theme_color_override("icon_hover_pressed_color", i.get_theme_color("font_hover_pressed_color"))
 
 	%ExternalLink.icon = get_theme_icon("Help", "EditorIcons")
 	%ShowInFileSystem.icon = get_theme_icon("ShowInFileSystem", "EditorIcons")
@@ -66,7 +62,8 @@ func _on_filter_toggled(toggled_on: bool, source: BaseButton) -> void:
 	load_modules_tree()
 
 
-func _on_collapse_toggled(button_pressed: bool) -> void:
+
+func _on_collapse_toggled(button_pressed:bool) -> void:
 	for item in %Tree.get_root().get_children():
 		item.collapsed = button_pressed
 
@@ -78,7 +75,7 @@ func _on_collapse_toggled(button_pressed: bool) -> void:
 		%Collapse.tooltip_text = "Collapse All"
 
 
-func _on_search_text_changed(new_text: String) -> void:
+func _on_search_text_changed(new_text:String) -> void:
 	for filter in %Filters.get_children():
 		filter.text = ""
 		filter.set_meta("counter", 0)
@@ -87,40 +84,25 @@ func _on_search_text_changed(new_text: String) -> void:
 		if new_text.to_lower() in child.get_text(0).to_lower() or new_text.is_empty():
 			for sub_child in child.get_children():
 				sub_child.visible = sub_child.get_meta("filter_button").button_pressed
-				sub_child.get_meta("filter_button").set_meta(
-					"counter", sub_child.get_meta("filter_button").get_meta("counter") + 1
-				)
-				sub_child.get_meta("filter_button").text = str(
-					sub_child.get_meta("filter_button").get_meta("counter")
-				)
+				sub_child.get_meta("filter_button").set_meta("counter", sub_child.get_meta("filter_button").get_meta("counter")+1)
+				sub_child.get_meta("filter_button").text = str(sub_child.get_meta("filter_button").get_meta("counter"))
 			child.visible = true
 		else:
 			for sub_child in child.get_children():
-				sub_child.visible = (
-					sub_child.get_meta("filter_button").button_pressed
-					and new_text.to_lower() in sub_child.get_text(0).to_lower()
-				)
+				sub_child.visible = sub_child.get_meta("filter_button").button_pressed and new_text.to_lower() in sub_child.get_text(0).to_lower()
 
 				if new_text.to_lower() in sub_child.get_text(0).to_lower():
-					sub_child.get_meta("filter_button").set_meta(
-						"counter", sub_child.get_meta("filter_button").get_meta("counter") + 1
-					)
-					sub_child.get_meta("filter_button").text = str(
-						sub_child.get_meta("filter_button").get_meta("counter")
-					)
+					sub_child.get_meta("filter_button").set_meta("counter", sub_child.get_meta("filter_button").get_meta("counter")+1)
+					sub_child.get_meta("filter_button").text = str(sub_child.get_meta("filter_button").get_meta("counter"))
 
 		for i in range(child.get_button_count(0)):
-			child.erase_button(0, child.get_button_count(0) - 1)
+			child.erase_button(0, child.get_button_count(0)-1)
 		var any_visible := false
 		var counter := 0
 		for sub_child in child.get_children():
 			if sub_child.visible:
 				child.add_button(0, sub_child.get_icon(0), counter, false, sub_child.get_text(0))
-				if (
-					sub_child.get_metadata(0)
-					and sub_child.get_metadata(0)["type"] == "Event"
-					and sub_child.get_metadata(0)["hidden"]
-				):
+				if sub_child.get_metadata(0) and sub_child.get_metadata(0)["type"] == "Event" and sub_child.get_metadata(0)["hidden"]:
 					var color: Color = sub_child.get_icon_modulate(0)
 					color.a = 0.5
 					child.set_button_color(0, counter, color)
@@ -135,15 +117,13 @@ func load_modules_tree() -> void:
 	%Tree.clear()
 	var root: TreeItem = %Tree.create_item()
 	var cached_events := DialogicResourceUtil.get_event_cache()
-	var hidden_events: Array = DialogicUtil.get_editor_setting(
-		"hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT
-	)
+	var hidden_events: Array = DialogicUtil.get_editor_setting("hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT)
 
 	var indexers := DialogicUtil.get_indexers()
 	for i in indexers:
 		var module_item: TreeItem = %Tree.create_item(root)
 		module_item.set_text(0, i.get_script().resource_path.trim_suffix("/index.gd").get_file())
-		module_item.set_metadata(0, {"type": "Module", "info": i})
+		module_item.set_metadata(0, {"type":"Module", "info":i})
 
 		# Events
 		for ev in i._get_events():
@@ -156,20 +136,10 @@ func load_modules_tree() -> void:
 					event_item.set_text(0, cached_event.event_name + " Event")
 					event_item.set_icon_modulate(0, cached_event.event_color)
 					var is_hidden: bool = cached_event.event_name in hidden_events
-					event_item.set_metadata(
-						0, {"type": "Event", "event": cached_event, "hidden": is_hidden}
-					)
-					event_item.add_button(
-						0,
-						get_theme_icon("GuiVisibilityVisible", "EditorIcons"),
-						0,
-						false,
-						"Toggle Event Button Visibility"
-					)
+					event_item.set_metadata(0, {"type":"Event", "event":cached_event, "hidden":is_hidden})
+					event_item.add_button(0, get_theme_icon("GuiVisibilityVisible", "EditorIcons"), 0, false, "Toggle Event Button Visibility")
 					if is_hidden:
-						event_item.set_button(
-							0, 0, get_theme_icon("GuiVisibilityHidden", "EditorIcons")
-						)
+						event_item.set_button(0, 0, get_theme_icon("GuiVisibilityHidden", "EditorIcons"))
 			event_item.set_meta("filter_button", %Filter_Events)
 			event_item.visible = %Filter_Events.button_pressed
 
@@ -179,7 +149,7 @@ func load_modules_tree() -> void:
 			subsys_item.set_icon(0, get_theme_icon("Panels1", "EditorIcons"))
 			subsys_item.set_text(0, subsys.name + " Subsystem")
 			subsys_item.set_icon_modulate(0, get_theme_color("readonly_color", "Editor"))
-			subsys_item.set_metadata(0, {"type": "Subsystem", "info": subsys})
+			subsys_item.set_metadata(0, {"type":"Subsystem", "info":subsys})
 			subsys_item.set_meta("filter_button", %Filter_Subsystems)
 			subsys_item.visible = %Filter_Subsystems.button_pressed
 
@@ -189,7 +159,7 @@ func load_modules_tree() -> void:
 			style_item.set_icon(0, get_theme_icon("PopupMenu", "EditorIcons"))
 			style_item.set_text(0, style.name)
 			style_item.set_icon_modulate(0, get_theme_color("property_color_x", "Editor"))
-			style_item.set_metadata(0, {"type": "Style", "info": style})
+			style_item.set_metadata(0, {"type":"Style", "info":style})
 			style_item.set_meta("filter_button", %Filter_Styles)
 			style_item.visible = %Filter_Styles.button_pressed
 
@@ -197,9 +167,9 @@ func load_modules_tree() -> void:
 		for effect in i._get_text_effects():
 			var effect_item: TreeItem = %Tree.create_item(module_item)
 			effect_item.set_icon(0, get_theme_icon("RichTextEffect", "EditorIcons"))
-			effect_item.set_text(0, "Text effect [" + effect.command + "]")
+			effect_item.set_text(0, "Text effect ["+effect.command+"]")
 			effect_item.set_icon_modulate(0, get_theme_color("property_color_z", "Editor"))
-			effect_item.set_metadata(0, {"type": "Effect", "info": effect})
+			effect_item.set_metadata(0, {"type":"Effect", "info":effect})
 			effect_item.set_meta("filter_button", %Filter_EffectsAndModifiers)
 			effect_item.visible = %Filter_EffectsAndModifiers.button_pressed
 
@@ -209,7 +179,7 @@ func load_modules_tree() -> void:
 			mod_item.set_icon(0, get_theme_icon("RichTextEffect", "EditorIcons"))
 			mod_item.set_text(0, mod.method.capitalize())
 			mod_item.set_icon_modulate(0, get_theme_color("property_color_z", "Editor"))
-			mod_item.set_metadata(0, {"type": "Modifier", "info": mod})
+			mod_item.set_metadata(0, {"type":"Modifier", "info":mod})
 			mod_item.set_meta("filter_button", %Filter_EffectsAndModifiers)
 			mod_item.visible = %Filter_EffectsAndModifiers.button_pressed
 
@@ -219,7 +189,7 @@ func load_modules_tree() -> void:
 			settings_item.set_icon(0, get_theme_icon("PluginScript", "EditorIcons"))
 			settings_item.set_text(0, module_item.get_text(0) + " Settings")
 			settings_item.set_icon_modulate(0, get_theme_color("readonly_color", "Editor"))
-			settings_item.set_metadata(0, {"type": "Settings", "info": settings})
+			settings_item.set_metadata(0, {"type":"Settings", "info":settings})
 			settings_item.set_meta("filter_button", %Filter_Settings)
 			settings_item.visible = %Filter_Settings.button_pressed
 
@@ -229,20 +199,17 @@ func load_modules_tree() -> void:
 			editor_item.set_icon(0, get_theme_icon("ConfirmationDialog", "EditorIcons"))
 			editor_item.set_text(0, editor.get_file().trim_suffix(".tscn").capitalize())
 			editor_item.set_icon_modulate(0, get_theme_color("readonly_color", "Editor"))
-			editor_item.set_metadata(0, {"type": "Editor", "info": editor})
+			editor_item.set_metadata(0, {"type":"Editor", "info":editor})
 			editor_item.set_meta("filter_button", %Filter_Editors)
 			editor_item.visible = %Filter_Editors.button_pressed
 
 		module_item.collapsed = %Collapse.button_pressed
 
 	_on_search_text_changed(%Search.text)
-	if %Tree.get_root().get_child_count():
-		%Tree.set_selected(%Tree.get_root().get_child(0), 0)
+	if %Tree.get_root().get_child_count(): %Tree.set_selected(%Tree.get_root().get_child(0), 0)
 
 
-func _on_tree_button_clicked(
-	item: TreeItem, _column: int, id: int, _mouse_button_index: int
-) -> void:
+func _on_tree_button_clicked(item:TreeItem, _column:int, id:int, _mouse_button_index:int) -> void:
 	match item.get_metadata(0)["type"]:
 		"Module":
 			item.collapsed = false
@@ -250,12 +217,10 @@ func _on_tree_button_clicked(
 		"Event":
 			# Visibility item clicked
 			if id == 0:
-				var meta: Dictionary = item.get_metadata(0)
+				var meta: Dictionary= item.get_metadata(0)
 				if meta["hidden"]:
 					item.set_button(0, 0, get_theme_icon("GuiVisibilityVisible", "EditorIcons"))
-					item.get_parent().set_button_color(
-						0, item.get_index(), item.get_icon_modulate(0)
-					)
+					item.get_parent().set_button_color(0, item.get_index(), item.get_icon_modulate(0))
 					if item == %Tree.get_selected():
 						%VisibilityToggle.button_pressed = true
 				else:
@@ -298,20 +263,11 @@ func _on_tree_item_selected() -> void:
 				%Icon.texture = metadata.event._get_icon()
 				if not metadata.event.disable_editor_button:
 					%VisibilityToggle.show()
-					%VisibilityToggle.button_pressed = !(
-						metadata.event.event_name
-						in DialogicUtil.get_editor_setting(
-							"hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT
-						)
-					)
+					%VisibilityToggle.button_pressed = !metadata.event.event_name in DialogicUtil.get_editor_setting("hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT)
 					if %VisibilityToggle.button_pressed:
-						%VisibilityToggle.icon = get_theme_icon(
-							"GuiVisibilityVisible", "EditorIcons"
-						)
+						%VisibilityToggle.icon = get_theme_icon("GuiVisibilityVisible", "EditorIcons")
 					else:
-						%VisibilityToggle.icon = get_theme_icon(
-							"GuiVisibilityHidden", "EditorIcons"
-						)
+						%VisibilityToggle.icon = get_theme_icon("GuiVisibilityHidden", "EditorIcons")
 
 			# -------------------------------------------------
 			"Subsystem":
@@ -344,24 +300,17 @@ func _on_tree_item_selected() -> void:
 				%ShowInFileSystem.disabled = true
 				%Open.disabled = true
 	if %Open.disabled == false:
-		%Open.icon = (
-			get_theme_icon("CodeHighlighter", "EditorIcons")
-			if get_element_path().ends_with(".gd")
-			else get_theme_icon("PackedScene", "EditorIcons")
-		)
+		%Open.icon = get_theme_icon("CodeHighlighter", "EditorIcons") if get_element_path().ends_with(".gd") else get_theme_icon("PackedScene", "EditorIcons")
 	%Documentation.disabled = not get_element_path().ends_with(".gd")
-
 
 func _on_external_link_pressed() -> void:
 	if %ExternalLink.has_meta("url"):
 		OS.shell_open(%ExternalLink.get_meta("url"))
 
 
-func change_event_visibility(event: DialogicEvent, visibility: bool) -> void:
+func change_event_visibility(event:DialogicEvent, visibility:bool) -> void:
 	if event:
-		var list: Array = DialogicUtil.get_editor_setting(
-			"hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT
-		)
+		var list: Array= DialogicUtil.get_editor_setting("hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT)
 		if visibility:
 			list.erase(event.event_name)
 		else:
@@ -370,33 +319,23 @@ func change_event_visibility(event: DialogicEvent, visibility: bool) -> void:
 		force_event_button_list_update()
 
 
-func _on_visibility_toggle_toggled(button_pressed: bool) -> void:
+func _on_visibility_toggle_toggled(button_pressed:bool) -> void:
 	change_event_visibility(%Tree.get_selected().get_metadata(0).event, button_pressed)
 
 	if button_pressed:
 		%VisibilityToggle.icon = get_theme_icon("GuiVisibilityVisible", "EditorIcons")
 		%Tree.get_selected().set_button(0, 0, get_theme_icon("GuiVisibilityVisible", "EditorIcons"))
-		%Tree.get_selected().get_parent().set_button_color(
-			0, %Tree.get_selected().get_index(), %Tree.get_selected().get_icon_modulate(0)
-		)
+		%Tree.get_selected().get_parent().set_button_color(0, %Tree.get_selected().get_index(), %Tree.get_selected().get_icon_modulate(0))
 	else:
 		%VisibilityToggle.icon = get_theme_icon("GuiVisibilityHidden", "EditorIcons")
 		%Tree.get_selected().set_button(0, 0, get_theme_icon("GuiVisibilityHidden", "EditorIcons"))
 		var color: Color = %Tree.get_selected().get_icon_modulate(0)
 		color.a = 0.5
-		%Tree.get_selected().get_parent().set_button_color(
-			0, %Tree.get_selected().get_index(), color
-		)
+		%Tree.get_selected().get_parent().set_button_color(0, %Tree.get_selected().get_index(), color)
 
 
 func force_event_button_list_update() -> void:
-	(
-		find_parent("EditorsManager")
-		. editors["Timeline"]
-		. node
-		. get_node("%VisualEditor")
-		. load_event_buttons()
-	)
+	find_parent("EditorsManager").editors["Timeline"].node.get_node("%VisualEditor").load_event_buttons()
 
 
 func _on_show_in_file_system_pressed() -> void:
@@ -411,17 +350,15 @@ func _on_documentation_pressed() -> void:
 	var the_class_name := dir.get_file_script_class_name(dir.find_file_index(msg.get_file()))
 	#print(the_class_name)
 	if the_class_name:
-		EditorInterface.get_script_editor().goto_help("class_name:" + the_class_name)
+		EditorInterface.get_script_editor().goto_help("class_name:"+the_class_name)
 		return
 	#if msg.contains("/"):
-	#msg='"'+msg.replace("res://","").replace('"',"").replace("'","")+'"'
+		#msg='"'+msg.replace("res://","").replace('"',"").replace("'","")+'"'
 	#msg='class'+'_name:'+msg.replace('class'+'_name:',"")
 	##print(msg)
 	#EditorInterface.get_script_editor().get_current_editor().go_to_help.emit(msg)
 	#print('class_name:"'+get_element_path().trim_prefix("res://")+'"')
-	EditorInterface.get_script_editor().goto_help(
-		'class_name:"' + get_element_path().trim_prefix("res://") + '"'
-	)
+	EditorInterface.get_script_editor().goto_help('class_name:"'+get_element_path().trim_prefix("res://")+'"')
 
 
 func _on_open_pressed() -> void:
@@ -452,35 +389,31 @@ func get_element_path() -> String:
 				return metadata.info
 	return ""
 
-
 #region EVENT DEFAULT SETTINGS
 ################################################################################
 
 var customization_editor_info := {}
 
-
-func load_event_settings(event: DialogicEvent) -> void:
+func load_event_settings(event:DialogicEvent) -> void:
 	for child in %EventDefaults.get_children():
 		child.get_parent().remove_child(child)
 		child.queue_free()
 
 	customization_editor_info.clear()
 
-	var event_default_overrides: Dictionary = ProjectSettings.get_setting(
-		"dialogic/event_default_overrides", {}
-	)
+	var event_default_overrides: Dictionary = ProjectSettings.get_setting("dialogic/event_default_overrides", {})
 
 	var params := event.get_shortcode_parameters()
 	var property_list := event.get_property_list()
 	for prop in params:
-		var orig_value: Variant = params[prop].default
+		var orig_value : Variant = params[prop].default
 		var current_value: Variant = orig_value
 		var prop_name: String = params[prop].property
 
 		if event_default_overrides.get(event.event_name, {}).has(prop_name):
 			current_value = event_default_overrides.get(event.event_name, {}).get(prop_name)
 
-		customization_editor_info[prop_name] = {"orig": orig_value, "current": current_value}
+		customization_editor_info[prop_name] = {"orig":orig_value, "current":current_value}
 
 		# Label
 		var label := Label.new()
@@ -498,10 +431,7 @@ func load_event_settings(event: DialogicEvent) -> void:
 
 		# Editing field
 		var editor_node: Node = DialogicUtil.setup_script_property_edit_node(
-			property_list.filter(func(x): return x.name == prop_name)[0],
-			current_value,
-			set_event_default_override
-		)
+			property_list.filter(func(x): return x.name == prop_name)[0], current_value, set_event_default_override)
 		editor_node.size_flags_horizontal = SIZE_EXPAND_FILL
 		customization_editor_info[prop_name]["node"] = editor_node
 		%EventDefaults.add_child(editor_node)
@@ -509,11 +439,9 @@ func load_event_settings(event: DialogicEvent) -> void:
 	%EventDefaultsPanel.visible = %EventDefaults.get_child_count() > 0
 
 
-func set_event_default_override(prop: String, value: Variant) -> void:
+func set_event_default_override(prop:String, value:Variant) -> void:
 	value = str_to_var(value)
-	var event_default_overrides: Dictionary = ProjectSettings.get_setting(
-		"dialogic/event_default_overrides", {}
-	)
+	var event_default_overrides: Dictionary = ProjectSettings.get_setting("dialogic/event_default_overrides", {})
 	var event: DialogicEvent = %Tree.get_selected().get_metadata(0).event
 
 	if not event_default_overrides.has(event.event_name):
@@ -529,10 +457,8 @@ func set_event_default_override(prop: String, value: Variant) -> void:
 	ProjectSettings.set_setting("dialogic/event_default_overrides", event_default_overrides)
 
 
-func _on_export_override_reset(property_name: String) -> void:
-	var event_default_overrides: Dictionary = ProjectSettings.get_setting(
-		"dialogic/event_default_overrides", {}
-	)
+func _on_export_override_reset(property_name:String) -> void:
+	var event_default_overrides: Dictionary = ProjectSettings.get_setting("dialogic/event_default_overrides", {})
 	var event: DialogicEvent = %Tree.get_selected().get_metadata(0).event
 	if event.event_name in event_default_overrides:
 		event_default_overrides[event.event_name].erase(property_name)
@@ -542,7 +468,7 @@ func _on_export_override_reset(property_name: String) -> void:
 		set_customization_value(property_name, customization_editor_info[property_name]["orig"])
 
 
-func set_customization_value(property_name: String, value: Variant) -> void:
+func set_customization_value(property_name:String, value:Variant) -> void:
 	var node: Node = customization_editor_info[property_name]["node"]
 	if node is CheckBox:
 		node.button_pressed = value
@@ -556,5 +482,6 @@ func set_customization_value(property_name: String, value: Variant) -> void:
 		node.select(value)
 	elif node is SpinBox:
 		node.value = value
+
 
 #endregion

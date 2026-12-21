@@ -8,11 +8,22 @@ extends Node
 ## - Provides access to all the subsystems.[br]
 ## - Has methods to start/end timelines.[br]
 
+
 ## States indicating different phases of dialog.
-enum States { IDLE, REVEALING_TEXT, ANIMATING, AWAITING_CHOICE, WAITING }  ## Dialogic is awaiting input to advance.  ## Dialogic is currently revealing text.  ## Some animation is happening.  ## Dialogic awaits the selection of a choice  ## Dialogic is currently awaiting something.
+enum States {
+	IDLE, 				## Dialogic is awaiting input to advance.
+	REVEALING_TEXT, 	## Dialogic is currently revealing text.
+	ANIMATING, 			## Some animation is happening.
+	AWAITING_CHOICE, 	## Dialogic awaits the selection of a choice
+	WAITING 			## Dialogic is currently awaiting something.
+	}
 
 ## Flags indicating what to clear when calling [method clear].
-enum ClearFlags { FULL_CLEAR = 0, KEEP_VARIABLES = 1, TIMELINE_INFO_ONLY = 2 }  ## Clears all subsystems  ## Clears all subsystems and info except for variables  ## Doesn't clear subsystems but current timeline and index
+enum ClearFlags {
+	FULL_CLEAR = 0, 		## Clears all subsystems
+	KEEP_VARIABLES = 1, 	## Clears all subsystems and info except for variables
+	TIMELINE_INFO_ONLY = 2 	## Doesn't clear subsystems but current timeline and index
+	}
 
 ## Reference to the currently executed timeline.
 var current_timeline: DialogicTimeline = null
@@ -31,7 +42,7 @@ var current_state := States.IDLE:
 		state_changed.emit(new_state)
 
 ## Emitted when [member current_state] change.
-signal state_changed(new_state: States)
+signal state_changed(new_state:States)
 
 ## When `true`, many dialogic processes won't continue until it's `false` again.
 var paused := false:
@@ -60,6 +71,7 @@ signal dialogic_paused
 ## Emitted when [member paused] changes to `false`.
 signal dialogic_resumed
 
+
 ## Emitted when a timeline starts by calling either [method start]
 ## or [method start_timeline].
 signal timeline_started
@@ -71,116 +83,92 @@ signal timeline_ended
 signal event_handled(resource: DialogicEvent)
 
 ## Emitted when a [class SignalEvent] event was reached.
-@warning_ignore("unused_signal")  # This is emitted by the signal event.
+@warning_ignore("unused_signal") # This is emitted by the signal event.
 signal signal_event(argument: Variant)
 
 ## Emitted when a signal event gets fired from a [class TextEvent] event.
-@warning_ignore("unused_signal")  # This is emitted by the text subsystem.
+@warning_ignore("unused_signal") # This is emitted by the text subsystem.
 signal text_signal(argument: String)
+
 
 # Careful, this section is repopulated automatically at certain moments.
 #region SUBSYSTEMS
 
 const AnimationSubsystem = preload("res://addons/dialogic/Modules/Core/subsystem_animation.gd")
 var Animations: AnimationSubsystem:
-	get:
-		return get_subsystem("Animations")
+	get: return get_subsystem("Animations")
 
 const AudioSubsystem = preload("res://addons/dialogic/Modules/Audio/subsystem_audio.gd")
 var Audio: AudioSubsystem:
-	get:
-		return get_subsystem("Audio")
+	get: return get_subsystem("Audio")
 
-const BackgroundsSubsystem = preload(
-	"res://addons/dialogic/Modules/Background/subsystem_backgrounds.gd"
-)
+const BackgroundsSubsystem = preload("res://addons/dialogic/Modules/Background/subsystem_backgrounds.gd")
 var Backgrounds: BackgroundsSubsystem:
-	get:
-		return get_subsystem("Backgrounds")
+	get: return get_subsystem("Backgrounds")
 
 const ChoicesSubsystem = preload("res://addons/dialogic/Modules/Choice/subsystem_choices.gd")
 var Choices: ChoicesSubsystem:
-	get:
-		return get_subsystem("Choices")
+	get: return get_subsystem("Choices")
 
 const ExpressionSubsystem = preload("res://addons/dialogic/Modules/Core/subsystem_expression.gd")
 var Expressions: ExpressionSubsystem:
-	get:
-		return get_subsystem("Expressions")
+	get: return get_subsystem("Expressions")
 
 const GlossarySubsystem = preload("res://addons/dialogic/Modules/Glossary/subsystem_glossary.gd")
 var Glossary: GlossarySubsystem:
-	get:
-		return get_subsystem("Glossary")
+	get: return get_subsystem("Glossary")
 
 const HistorySubsystem = preload("res://addons/dialogic/Modules/History/subsystem_history.gd")
 var History: HistorySubsystem:
-	get:
-		return get_subsystem("History")
+	get: return get_subsystem("History")
 
 const InputsSubsystem = preload("res://addons/dialogic/Modules/Core/subsystem_input.gd")
 var Inputs: InputsSubsystem:
-	get:
-		return get_subsystem("Inputs")
+	get: return get_subsystem("Inputs")
 
 const JumpSubsystem = preload("res://addons/dialogic/Modules/Jump/subsystem_jump.gd")
 var Jump: JumpSubsystem:
-	get:
-		return get_subsystem("Jump")
+	get: return get_subsystem("Jump")
 
-const PortraitContainersSubsystem = preload(
-	"res://addons/dialogic/Modules/Character/subsystem_containers.gd"
-)
+const PortraitContainersSubsystem = preload("res://addons/dialogic/Modules/Character/subsystem_containers.gd")
 var PortraitContainers: PortraitContainersSubsystem:
-	get:
-		return get_subsystem("PortraitContainers")
+	get: return get_subsystem("PortraitContainers")
 
 const PortraitsSubsystem = preload("res://addons/dialogic/Modules/Character/subsystem_portraits.gd")
 var Portraits: PortraitsSubsystem:
-	get:
-		return get_subsystem("Portraits")
+	get: return get_subsystem("Portraits")
 
 const SaveSubsystem = preload("res://addons/dialogic/Modules/Save/subsystem_save.gd")
 var Save: SaveSubsystem:
-	get:
-		return get_subsystem("Save")
+	get: return get_subsystem("Save")
 
 const SettingsSubsystem = preload("res://addons/dialogic/Modules/Settings/subsystem_settings.gd")
 var Settings: SettingsSubsystem:
-	get:
-		return get_subsystem("Settings")
+	get: return get_subsystem("Settings")
 
 const StylesSubsystem = preload("res://addons/dialogic/Modules/Style/subsystem_styles.gd")
 var Styles: StylesSubsystem:
-	get:
-		return get_subsystem("Styles")
+	get: return get_subsystem("Styles")
 
 const TextSubsystem = preload("res://addons/dialogic/Modules/Text/subsystem_text.gd")
 var Text: TextSubsystem:
-	get:
-		return get_subsystem("Text")
+	get: return get_subsystem("Text")
 
-const TextInputSubsystem = preload(
-	"res://addons/dialogic/Modules/TextInput/subsystem_text_input.gd"
-)
+const TextInputSubsystem = preload("res://addons/dialogic/Modules/TextInput/subsystem_text_input.gd")
 var TextInput: TextInputSubsystem:
-	get:
-		return get_subsystem("TextInput")
+	get: return get_subsystem("TextInput")
 
 const VARSubsystem = preload("res://addons/dialogic/Modules/Variable/subsystem_variables.gd")
 var VAR: VARSubsystem:
-	get:
-		return get_subsystem("VAR")
+	get: return get_subsystem("VAR")
 
 const VoiceSubsystem = preload("res://addons/dialogic/Modules/Voice/subsystem_voice.gd")
 var Voice: VoiceSubsystem:
-	get:
-		return get_subsystem("Voice")
+	get: return get_subsystem("Voice")
 
 const WaitSubsystem = preload("res://addons/dialogic/Modules/Wait/subsystem_wait.gd")
 var Wait: WaitSubsystem:
-	get:
-		return get_subsystem("Wait")
+	get: return get_subsystem("Wait")
 
 #endregion
 
@@ -200,11 +188,10 @@ func _ready() -> void:
 #region TIMELINE & EVENT HANDLING
 ################################################################################
 
-
 ## Method to start a timeline AND ensure that a layout scene is present.
 ## For argument info, checkout [method start_timeline].
 ## -> returns the layout node
-func start(timeline: Variant, label_or_idx: Variant = "") -> Node:
+func start(timeline:Variant, label_or_idx:Variant="") -> Node:
 	# If we don't have a style subsystem, default to just start_timeline()
 	if not has_subsystem("Styles"):
 		printerr("[Dialogic] You called Dialogic.start() but the Styles subsystem is missing!")
@@ -234,7 +221,7 @@ func start(timeline: Variant, label_or_idx: Variant = "") -> Node:
 ## Method to start a timeline without adding a layout scene.
 ## [param timeline] can be either a loaded timeline resource or a path to a timeline file.
 ## [param label_or_idx] can be a label (string) or index (int) to skip to immediatly.
-func start_timeline(timeline: Variant, label_or_idx: Variant = "") -> void:
+func start_timeline(timeline:Variant, label_or_idx:Variant = "") -> void:
 	# load the resource if only the path is given
 	if typeof(timeline) in [TYPE_STRING, TYPE_STRING_NAME]:
 		#check the lookup table if it's not a full file name
@@ -244,9 +231,7 @@ func start_timeline(timeline: Variant, label_or_idx: Variant = "") -> void:
 			timeline = DialogicResourceUtil.get_timeline_resource(timeline)
 
 	if timeline == null:
-		printerr(
-			"[Dialogic] There was an error loading this timeline. Check the filename, and the timeline for errors"
-		)
+		printerr("[Dialogic] There was an error loading this timeline. Check the filename, and the timeline for errors")
 		return
 
 	(timeline as DialogicTimeline).process()
@@ -260,10 +245,10 @@ func start_timeline(timeline: Variant, label_or_idx: Variant = "") -> void:
 	if typeof(label_or_idx) in [TYPE_STRING, TYPE_STRING_NAME]:
 		if label_or_idx:
 			if has_subsystem("Jump"):
-				Jump.jump_to_label(label_or_idx as String)
+				Jump.jump_to_label((label_or_idx as String))
 	elif typeof(label_or_idx) == TYPE_INT:
-		if label_or_idx > -1:
-			current_event_idx = label_or_idx - 1
+		if label_or_idx >-1:
+			current_event_idx = label_or_idx -1
 
 	if not current_timeline == dialog_ending_timeline:
 		timeline_started.emit()
@@ -273,7 +258,7 @@ func start_timeline(timeline: Variant, label_or_idx: Variant = "") -> void:
 
 ## Preloader function, prepares a timeline and returns an object to hold for later
 ## [param timeline_resource] can be either a path (string) or a loaded timeline (resource)
-func preload_timeline(timeline_resource: Variant) -> Variant:
+func preload_timeline(timeline_resource:Variant) -> Variant:
 	# I think ideally this should be on a new thread, will test
 	if typeof(timeline_resource) in [TYPE_STRING, TYPE_STRING_NAME]:
 		if "://" in timeline_resource:
@@ -282,9 +267,7 @@ func preload_timeline(timeline_resource: Variant) -> Variant:
 			timeline_resource = DialogicResourceUtil.get_timeline_resource(timeline_resource)
 
 		if timeline_resource == null:
-			printerr(
-				"[Dialogic] There was an error preloading this timeline. Check the filename, and the timeline for errors"
-			)
+			printerr("[Dialogic] There was an error preloading this timeline. Check the filename, and the timeline for errors")
 			return null
 
 	(timeline_resource as DialogicTimeline).process()
@@ -314,7 +297,7 @@ func end_timeline(skip_ending := false) -> void:
 
 ## Method to check if timeline exists.
 ## @timeline can be either a loaded timeline resource or a path to a timeline file.
-func timeline_exists(timeline: Variant) -> bool:
+func timeline_exists(timeline:Variant) -> bool:
 	if typeof(timeline) in [TYPE_STRING, TYPE_STRING_NAME]:
 		if "://" in timeline and ResourceLoader.exists(timeline):
 			return load(timeline) is DialogicTimeline
@@ -326,12 +309,12 @@ func timeline_exists(timeline: Variant) -> bool:
 
 ## Handles the next event.
 func handle_next_event(_ignore_argument: Variant = "") -> void:
-	handle_event(current_event_idx + 1)
+	handle_event(current_event_idx+1)
 
 
 ## Handles the event at the given index [param event_index].
 ## You can call this manually, but if another event is still executing, it might have unexpected results.
-func handle_event(event_index: int) -> void:
+func handle_event(event_index:int) -> void:
 	if not current_timeline:
 		return
 
@@ -348,9 +331,7 @@ func handle_event(event_index: int) -> void:
 	#actually process the event now, since we didnt earlier at runtime
 	#this needs to happen before we create the copy DialogicEvent variable, so it doesn't throw an error if not ready
 	if current_timeline_events[event_index].event_node_ready == false:
-		current_timeline_events[event_index]._load_from_string(
-			current_timeline_events[event_index].event_node_as_text
-		)
+		current_timeline_events[event_index]._load_from_string(current_timeline_events[event_index].event_node_as_text)
 
 	current_event_idx = event_index
 
@@ -394,8 +375,8 @@ func _cleanup_previous_event():
 		event._clear_state()
 		remove_meta("previous_event")
 
-
 #endregion
+
 
 #region SAVING & LOADING
 ################################################################################
@@ -424,7 +405,7 @@ func get_full_state() -> DialogicSaveState:
 ## This method tries to load the state from the given [param state_info].
 ## Will automatically start a timeline and add a layout if a timeline was running when
 ## the dictionary was retrieved with [method get_full_state].
-func load_full_state(state: DialogicSaveState) -> void:
+func load_full_state(state:DialogicSaveState) -> void:
 	clear()
 
 	if state == null:
@@ -458,12 +439,11 @@ func load_full_state(state: DialogicSaveState) -> void:
 	else:
 		end_timeline.call_deferred(true)
 
-
 #endregion
+
 
 #region SUB-SYTSEMS
 ################################################################################
-
 
 func _collect_subsystems() -> void:
 	var subsystem_nodes := [] as Array[DialogicSubsystem]
@@ -477,17 +457,17 @@ func _collect_subsystems() -> void:
 
 
 ## Returns `true` if a subystem with the given [param subsystem_name] exists.
-func has_subsystem(subsystem_name: String) -> bool:
+func has_subsystem(subsystem_name:String) -> bool:
 	return has_node(subsystem_name)
 
 
 ## Returns the subsystem node of the given [param subsystem_name] or null if it doesn't exist.
-func get_subsystem(subsystem_name: String) -> DialogicSubsystem:
+func get_subsystem(subsystem_name:String) -> DialogicSubsystem:
 	return get_node(subsystem_name)
 
 
 ## Adds a subsystem node with the given [param subsystem_name] and [param script_path].
-func add_subsystem(subsystem_name: String, script_path: String) -> DialogicSubsystem:
+func add_subsystem(subsystem_name:String, script_path:String) -> DialogicSubsystem:
 	var existing_subsystem_node = get_node_or_null(subsystem_name)
 
 	# If two Subsystem have the same name, we override the existing one with the new one
@@ -508,28 +488,22 @@ func add_subsystem(subsystem_name: String, script_path: String) -> DialogicSubsy
 
 #endregion
 
+
 #region HELPERS
 ################################################################################
-
 
 func print_debug_moment() -> void:
 	if not current_timeline:
 		return
 
-	printerr(
-		(
-			"\t> On line {line} of {timeline_identifier} ({timeline_path}) at event {event_idx} ({event_name} Event)."
-			. format(
-				{
-					"event_idx": current_event_idx + 1,
-					"event_name": current_timeline_events[current_event_idx].event_name,
-					"timeline_identifier": current_timeline.get_identifier(),
-					"timeline_path": current_timeline.resource_path,
-					"line": current_timeline.get_text_line_from_index(current_event_idx + 1)
-				}
-			)
-		)
-	)
+	printerr("\t> On line {line} of {timeline_identifier} ({timeline_path}) at event {event_idx} ({event_name} Event).".format(
+		{
+			"event_idx": current_event_idx+1,
+			"event_name":current_timeline_events[current_event_idx].event_name,
+			"timeline_identifier": current_timeline.get_identifier(),
+			"timeline_path":current_timeline.resource_path,
+			"line":current_timeline.get_text_line_from_index(current_event_idx+1)
+		}))
 	print("\n")
 
 #endregion

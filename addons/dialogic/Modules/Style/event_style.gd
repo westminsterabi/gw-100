@@ -4,14 +4,15 @@ extends DialogicEvent
 
 ## Event that allows changing the currently displayed style.
 
+
 ### Settings
 
 ## The name of the style to change to. Can be set on the DialogicNode_Style.
 @export var style_name := ""
 
+
 #region EXECUTE
 ################################################################################
-
 
 func _execute() -> void:
 	dialogic.Styles.change_style(style_name)
@@ -19,20 +20,18 @@ func _execute() -> void:
 	await dialogic.get_tree().process_frame
 	finish()
 
-
 #endregion
+
 
 #region INITIALIZE
 ################################################################################
 
-
 func _init() -> void:
 	event_name = "Change Style"
 	event_description = "Changes to one of the styles configured in the style editor."
-	set_default_color("Color8")
+	set_default_color('Color8')
 	event_category = "Visuals"
 	event_sorting_index = 1
-
 
 #endregion
 
@@ -46,38 +45,32 @@ func get_shortcode() -> String:
 func get_shortcode_parameters() -> Dictionary:
 	return {
 		#param_name : property_info
-		"name": {"property": "style_name", "default": "", "suggestions": get_style_suggestions},
+		"name" 		: {"property": "style_name", "default": "", 'suggestions':get_style_suggestions},
 	}
 
-
 #endregion
+
 
 #region EDITOR REPRESENTATION
 ################################################################################
 
-
 func build_event_editor() -> void:
-	add_header_edit(
-		"style_name",
-		ValueType.DYNAMIC_OPTIONS,
-		{
-			"left_text": "Use style",
-			"placeholder": "Default",
-			"suggestions_func": get_style_suggestions,
-			"editor_icon": ["PopupMenu", "EditorIcons"],
-			"autofocus": true
-		}
-	)
+	add_header_edit('style_name', ValueType.DYNAMIC_OPTIONS, {
+			'left_text'			:'Use style',
+			'placeholder'		: 'Default',
+			'suggestions_func' 	: get_style_suggestions,
+			'editor_icon' 		: ["PopupMenu", "EditorIcons"],
+			'autofocus'			: true})
 
 
 func get_style_suggestions(_filter := "") -> Dictionary:
-	var styles: Array = ProjectSettings.get_setting("dialogic/layout/style_list", [])
+	var styles: Array = ProjectSettings.get_setting('dialogic/layout/style_list', [])
 
 	var suggestions := {}
-	suggestions["<Default Style>"] = {"value": "", "editor_icon": ["MenuBar", "EditorIcons"]}
+	suggestions['<Default Style>'] = {'value':'', 'editor_icon':["MenuBar", "EditorIcons"]}
 	for i in styles:
 		var style: DialogicStyle = load(i)
-		suggestions[style.name] = {"value": style.name, "editor_icon": ["PopupMenu", "EditorIcons"]}
+		suggestions[style.name] = {'value': style.name, 'editor_icon': ["PopupMenu", "EditorIcons"]}
 	return suggestions
 
 #endregion

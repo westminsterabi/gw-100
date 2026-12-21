@@ -4,7 +4,7 @@ extends DialogicEvent
 
 ## Event that allows branching a timeline based on a condition.
 
-enum ConditionTypes { IF, ELIF, ELSE }
+enum ConditionTypes {IF, ELIF, ELSE}
 
 ### Settings
 
@@ -13,17 +13,16 @@ enum ConditionTypes { IF, ELIF, ELSE }
 ## The condition as a string. Will be executed as an Expression.
 @export var condition := ""
 
+
 #region EXECUTE
 ################################################################################
-
 
 func _execute() -> void:
 	if condition_type == ConditionTypes.ELSE:
 		finish()
 		return
 
-	if condition.is_empty():
-		condition = "true"
+	if condition.is_empty(): condition = "true"
 
 	var result: bool = dialogic.Expressions.execute_condition(condition)
 	if not result:
@@ -35,17 +34,16 @@ func _execute() -> void:
 func _is_branch_starter() -> bool:
 	return condition_type == ConditionTypes.IF
 
-
 #endregion
+
 
 #region INITIALIZE
 ################################################################################
 
-
 func _init() -> void:
 	event_name = "Condition"
 	event_description = "Allows playing the contained events only if the condition is true."
-	set_default_color("Color3")
+	set_default_color('Color3')
 	event_category = "Flow"
 	event_sorting_index = 1
 	can_contain_events = true
@@ -53,53 +51,42 @@ func _init() -> void:
 
 # return a control node that should show on the END BRANCH node
 func _get_end_branch_control() -> Control:
-	return (
-		load(get_script().resource_path.get_base_dir().path_join("ui_condition_end.tscn"))
-		. instantiate()
-	)
-
+	return load(get_script().resource_path.get_base_dir().path_join('ui_condition_end.tscn')).instantiate()
 
 #endregion
 
+
 #region SAVING/LOADING
 ################################################################################
-
 
 func to_text() -> String:
 	var result_string := ""
 
 	match condition_type:
 		ConditionTypes.IF:
-			result_string = "if " + condition + ":"
+			result_string = 'if '+condition+':'
 		ConditionTypes.ELIF:
-			result_string = "elif " + condition + ":"
+			result_string = 'elif '+condition+':'
 		ConditionTypes.ELSE:
-			result_string = "else:"
+			result_string = 'else:'
 
 	return result_string
 
 
-func from_text(string: String) -> void:
-	if string.strip_edges().begins_with("if"):
-		condition = string.strip_edges().trim_prefix("if ").trim_suffix(":").strip_edges()
+func from_text(string:String) -> void:
+	if string.strip_edges().begins_with('if'):
+		condition = string.strip_edges().trim_prefix('if ').trim_suffix(':').strip_edges()
 		condition_type = ConditionTypes.IF
-	elif string.strip_edges().begins_with("elif"):
-		condition = string.strip_edges().trim_prefix("elif ").trim_suffix(":").strip_edges()
+	elif string.strip_edges().begins_with('elif'):
+		condition = string.strip_edges().trim_prefix('elif ').trim_suffix(':').strip_edges()
 		condition_type = ConditionTypes.ELIF
-	elif string.strip_edges().begins_with("else"):
+	elif string.strip_edges().begins_with('else'):
 		condition = ""
 		condition_type = ConditionTypes.ELSE
 
 
-func is_valid_event(string: String) -> bool:
-	if (
-		string.strip_edges() in ["if", "elif", "else"]
-		or (
-			string.strip_edges().begins_with("if ")
-			or string.strip_edges().begins_with("elif ")
-			or string.strip_edges().begins_with("else")
-		)
-	):
+func is_valid_event(string:String) -> bool:
+	if string.strip_edges() in ['if', 'elif', 'else'] or (string.strip_edges().begins_with('if ') or string.strip_edges().begins_with('elif ') or string.strip_edges().begins_with('else')):
 		return true
 	return false
 
@@ -108,81 +95,60 @@ func is_valid_event(string: String) -> bool:
 func get_shortcode_parameters() -> Dictionary:
 	return {
 		#param_name 	: property_info
-		"condition": {"property": "condition", "default": ""},
+		"condition" 	: {"property": "condition", 			"default": ""},
 	}
 
-
 #endregion
+
 
 #region EDITOR REPRESENTATION
 ################################################################################
 
-
 func build_event_editor() -> void:
-	add_header_edit(
-		"condition_type",
-		ValueType.FIXED_OPTIONS,
-		{
-			"options":
-			[
-				{
-					"label": "IF",
-					"value": ConditionTypes.IF,
-				},
-				{
-					"label": "ELIF",
-					"value": ConditionTypes.ELIF,
-				},
-				{
-					"label": "ELSE",
-					"value": ConditionTypes.ELSE,
-				}
-			],
-			"disabled": true
-		}
-	)
-	add_header_edit(
-		"condition", ValueType.CONDITION, {}, "condition_type != %s" % ConditionTypes.ELSE
-	)
-
+	add_header_edit('condition_type', ValueType.FIXED_OPTIONS, {
+		'options': [
+			{
+				'label': 'IF',
+				'value': ConditionTypes.IF,
+			},
+			{
+				'label': 'ELIF',
+				'value': ConditionTypes.ELIF,
+			},
+			{
+				'label': 'ELSE',
+				'value': ConditionTypes.ELSE,
+			}
+		], 'disabled':true})
+	add_header_edit('condition', ValueType.CONDITION, {}, 'condition_type != %s'%ConditionTypes.ELSE)
 
 #endregion
+
 
 #region CODE COMPLETION
 ################################################################################
 
-
-func _get_code_completion(
-	CodeCompletionHelper: Node, TextNode: TextEdit, line: String, _word: String, symbol: String
-) -> void:
-	if (line.begins_with("if") or line.begins_with("elif")) and symbol == "{":
+func _get_code_completion(CodeCompletionHelper:Node, TextNode:TextEdit, line:String, _word:String, symbol:String) -> void:
+	if (line.begins_with('if') or line.begins_with('elif')) and symbol == '{':
 		CodeCompletionHelper.suggest_variables(TextNode)
 
 
-func _get_start_code_completion(_CodeCompletionHelper: Node, TextNode: TextEdit) -> void:
-	TextNode.add_code_completion_option(
-		CodeEdit.KIND_PLAIN_TEXT, "if", "if ", TextNode.syntax_highlighter.code_flow_color
-	)
-	TextNode.add_code_completion_option(
-		CodeEdit.KIND_PLAIN_TEXT, "elif", "elif ", TextNode.syntax_highlighter.code_flow_color
-	)
-	TextNode.add_code_completion_option(
-		CodeEdit.KIND_PLAIN_TEXT, "else", "else:\n	", TextNode.syntax_highlighter.code_flow_color
-	)
-
+func _get_start_code_completion(_CodeCompletionHelper:Node, TextNode:TextEdit) -> void:
+	TextNode.add_code_completion_option(CodeEdit.KIND_PLAIN_TEXT, 'if', 'if ', TextNode.syntax_highlighter.code_flow_color)
+	TextNode.add_code_completion_option(CodeEdit.KIND_PLAIN_TEXT, 'elif', 'elif ', TextNode.syntax_highlighter.code_flow_color)
+	TextNode.add_code_completion_option(CodeEdit.KIND_PLAIN_TEXT, 'else', 'else:\n	', TextNode.syntax_highlighter.code_flow_color)
 
 #endregion
+
 
 #region SYNTAX HIGHLIGHTING
 ################################################################################
 
 
-func _get_syntax_highlighting(
-	Highlighter: SyntaxHighlighter, dict: Dictionary, line: String
-) -> Dictionary:
-	var word := line.get_slice(" ", 0)
-	dict[line.find(word)] = {"color": Highlighter.code_flow_color}
-	dict[line.find(word) + len(word)] = {"color": Highlighter.normal_color}
+func _get_syntax_highlighting(Highlighter:SyntaxHighlighter, dict:Dictionary, line:String) -> Dictionary:
+	var word := line.get_slice(' ', 0)
+	dict[line.find(word)] = {"color":Highlighter.code_flow_color}
+	dict[line.find(word)+len(word)] = {"color":Highlighter.normal_color}
 	dict = Highlighter.color_condition(dict, line)
 	return dict
 

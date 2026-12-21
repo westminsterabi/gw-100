@@ -6,6 +6,7 @@ class_name DialogicTimeline
 ## Resource that defines a list of events.
 ## It can store them as text and load them from text too.
 
+
 var events: Array = []
 var events_processed := false
 var text_lines_indexed := {}
@@ -21,7 +22,7 @@ func _get_resource_name() -> String:
 
 
 ## Helper method
-func get_event(index: int) -> Variant:
+func get_event(index:int) -> Variant:
 	if index >= len(events):
 		return null
 	return events[index]
@@ -29,8 +30,8 @@ func get_event(index: int) -> Variant:
 
 ## Parses the lines as seperate events and insert them in an array,
 ## so they can be converted to DialogicEvent's when processed later
-func from_text(text: String) -> void:
-	events = text.split("\n", true)
+func from_text(text:String) -> void:
+	events = text.split('\n', true)
 	events_processed = false
 
 	## Take an initial guess about the indentation format
@@ -50,41 +51,36 @@ func as_text() -> String:
 		for idx in range(0, len(events)):
 			var event: DialogicEvent = events[idx]
 
-			if event.event_name == "End Branch":
+			if event.event_name == 'End Branch':
 				indent -= 1
 				continue
 
 			if event != null:
 				for i in event.empty_lines_above:
-					result += indent_format.repeat(indent) + "\n"
-				result += (
-					indent_format.repeat(indent)
-					+ event.event_node_as_text.replace("\n", "\n" + indent_format.repeat(indent))
-					+ "\n"
-				)
+					result += indent_format.repeat(indent)+"\n"
+				result += indent_format.repeat(indent)+event.event_node_as_text.replace('\n', "\n"+indent_format.repeat(indent)) + "\n"
 			if event.can_contain_events:
 				indent += 1
 			if indent < 0:
 				indent = 0
 	else:
 		for event in events:
-			result += str(event) + "\n"
+			result += str(event)+"\n"
 
-		result.trim_suffix("\n")
+		result.trim_suffix('\n')
 
 	return result.strip_edges()
 
 
 ## Returns the index of the event that corresponds to a specific line
-func get_index_from_text_line(text: String, line) -> int:
+func get_index_from_text_line(text:String, line) -> int:
 	from_text(text)
 	process()
 	return text_lines_indexed[line]
 
-
 ## Returns the line index of the previously loaded text corresponding to the given event index.
 ## For events that span multiple lines, it might be random which line is returned.
-func get_text_line_from_index(index: int) -> int:
+func get_text_line_from_index(index:int) -> int:
 	var line: Variant = text_lines_indexed.find_key(index)
 	return line if typeof(line) is int else -1
 
@@ -117,7 +113,7 @@ func process() -> void:
 	var lines := events
 	var idx := -1
 	var empty_lines := 0
-	while idx < len(lines) - 1:
+	while idx < len(lines)-1:
 		idx += 1
 		text_lines_indexed[idx] = len(processed_events)
 
@@ -135,22 +131,15 @@ func process() -> void:
 			continue
 
 		## Add an end event if the indent is smaller then previously
-		var indent: String = line.substr(0, len(line) - len(line_stripped))
+		var indent: String = line.substr(0,len(line)-len(line_stripped))
 		if indent and ((not indent_format) or not (indent_format in indent)):
 			if not indent_format.is_empty():
-				printerr(
-					(
-						"Timeline contains varying indentation. Found {0} instead of expected {1}."
-						. format([indent, indent_format])
-					)
-				)
+				printerr("Timeline contains varying indentation. Found {0} instead of expected {1}.".format([indent, indent_format]))
 			else:
 				indent_format = indent
 		if len(indent) < len(prev_indent):
 			@warning_ignore("integer_division")
-			for i in range(
-				len(prev_indent) / len(indent_format) - len(indent) / len(indent_format)
-			):
+			for i in range(len(prev_indent)/len(indent_format)-len(indent)/len(indent_format)):
 				processed_events.append(end_event.duplicate())
 		## Add an end event if the indent is the same but the previous was an opener
 		## (so for example choice that is empty)
@@ -177,7 +166,7 @@ func process() -> void:
 			if following_line_stripped.is_empty():
 				break
 
-			event_content += "\n" + following_line_stripped
+			event_content += "\n"+following_line_stripped
 
 		event.event_node_as_text = event_content
 		event._load_from_string(event_content)
@@ -197,6 +186,7 @@ func process() -> void:
 		indent_format = "\t"
 
 
+
 ## This method makes sure that all events in a timeline are correctly reset
 func clean() -> void:
 	if not events_processed:
@@ -206,7 +196,7 @@ func clean() -> void:
 	# are disconnected before they can disconnect themselves.
 	await Engine.get_main_loop().process_frame
 
-	for event: DialogicEvent in events:
+	for event:DialogicEvent in events:
 		for con_in in event.get_incoming_connections():
 			con_in.signal.disconnect(con_in.callable)
 
@@ -216,7 +206,7 @@ func clean() -> void:
 	unreference()
 
 
-static func event_from_string(event_content: String, event_cache: Array) -> DialogicEvent:
+static func event_from_string(event_content:String, event_cache:Array) -> DialogicEvent:
 	for i in event_cache:
 		if i._test_event_string(event_content):
 			return i.duplicate()
